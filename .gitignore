@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+
+# Logs
+*.log
+
+# Local environment (Mapbox token lives in the VITE_MAPBOX_TOKEN repo variable)
+.env
+*.local
+
+# Editor and OS files
+.vscode/
+.idea
+.DS_Store
+.claude/
+* 2.*

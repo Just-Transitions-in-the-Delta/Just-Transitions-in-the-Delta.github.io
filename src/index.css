@@ -1,0 +1,34 @@
+:root {
+  /* Font families referenced by the remaining plain CSS files.
+     All other design tokens (colors, spacing, type) live in the MUI theme. */
+  --font-heading: 'Hammersmith One', sans-serif;
+  --font-body:
+    'proxima-nova', 'Nunito Sans Variable', 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
