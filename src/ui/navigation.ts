@@ -144,7 +144,7 @@ export const navItems: NavItem[] = [
   },
   {
     label: 'Governance',
-    disabled: true,
+    href: '/pages/governance',
   },
   {
     label: 'Co-Learning',

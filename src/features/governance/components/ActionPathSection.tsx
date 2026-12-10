@@ -71,7 +71,14 @@ export default function ActionPathSection() {
 
   return (
     <Section id={PATH_SECTION.id}>
-      <SectionHead eyebrow={PATH_SECTION.eyebrow} title={PATH_SECTION.title} />
+      <SectionHead title={PATH_SECTION.title} />
+      <Stack spacing={jtSpacing.gap.md} sx={{ maxWidth: '70ch' }}>
+        {PATH_SECTION.howToRead.map((sentence) => (
+          <Typography key={sentence} variant="body1" sx={{ color: 'base.100' }}>
+            {sentence}
+          </Typography>
+        ))}
+      </Stack>
 
       {/* The scenario pin, then the key to colors and shapes. */}
       <Stack spacing={jtSpacing.gap.md} sx={{ mt: jtSpacing.section.sm }}>
