@@ -123,14 +123,15 @@ export const RECREATION: TeamData = {
   seaLevelRiseStatus: 'loaded',
   text: {
     takeaways: [
-      'Our main "recreation" score floats around zero, showing that, at a grand scale, no perceived changes would sway Delta recreation to happen less or more under salinity and temperature changes. However, because the score averages regional and seasonal differences, it acts as a muffling step.',
-      'In reality, scores and metrics interact with each other and with regional thresholds, showing that **potential recreation displacement from one region to another** could happen based on days above our selected thresholds, which in turn would affect the mosaic of recreational access at different times for Delta regions.',
+      '++New Green Watershed++ and ++Eco Machine++ perform the best for recreation overall, driven by **habitat restoration.** This restoration not only increases recreational access, but also increases the economic value of wetland landscapes.',
+      '++A Tunnel++ and ++Bolster & Fortify++ scores are pulled in the negative direction by the **infrastructure impact** associated with them. ++A Tunnel++ would compromise recreation with increased traffic, construction noise, and decade-long construction timelines; ++Bolster & Fortify++ hinders boat traffic and navigation with the salinity gates near Franks Tract.',
+      'Temperature and salinity stress is negligible across scenarios, as they relate to recreation. Temperature exceedances occur more often in the North and South Delta, whereas salinity exceedances occur more often in western Suisun and the Central Delta.',
     ],
     caveats: [
-      'Component scores: Salinity stress and Temperature stress score 0 for every adaptation scenario. Increased Delta outflow scores +1 for Salinity stress and 0 for Temperature stress. Habitat Restoration and Recreation Economy score +3 for ++Eco Machine++, +5 for ++New Green Watershed++, and 0 otherwise.',
-      'Infrastructure impacts: Infrastructure impacts affect only ++Bolster & Fortify++ and ++A Tunnel++ because of their anticipated future changes, expanding on the caveat scores’ reasoning for Habitat Restoration based on infrastructural changes. Their scores, ++Bolster & Fortify++ (-1) and ++A Tunnel++ (-3), imply that for ++Bolster & Fortify++, the building of salinity gates surrounding Franks Tract would be detrimental to boaters, blocking access to waterways during dry periods to prevent salinity encroachment, while ++A Tunnel++ would impact recreation economies throughout Delta towns that depend on recreation and tourism and would also make certain areas inaccessible for extended periods of time.',
-      'Restored acres: Restored acres for ++Eco Machine++ and ++New Green Watershed++ are positive (+) changes relative to ++Business as Usual++’s existing protected areas (current inventory, accessible and non-accessible: 108,301 acres). ++Eco Machine++’s +43,100 acres would bring the total to 151,401 acres; ++New Green Watershed++’s +458,948 acres, without upland restoration, to about 567,249 acres.',
-      'Sea level rise columns: The sea level rise columns reuse current-conditions acres and dollars, so restoration and economy weren’t re-modeled for sea level rise.',
+      'Restored acres: Restored acres for ++Eco Machine++ and ++New Green Watershed++ are positive (+) changes relative to ++Business as Usual++ (existing Protected Areas). In some instances, however, these are not new acres but repurposed ones. Land may be converted from managed wetland to tidal wetland (for instance, in Suisun Marsh) or from agricultural production specifically to wet soil agriculture (rice production). However, while conversion of habitat may seem harmful to specific recreational opportunities, the restoration overall yields ecological and species benefits (therefore increasing potential for other recreational activities) and overall increased access. For example, the transition from managed wetland to tidal wetland in Suisun Marsh may be detrimental to waterfowl hunting, but overall increases opportunities for other recreational uses.',
+      'Sea level rise: Because restored habitat acres do not change under sea-level rise conditions, the sea-level rise analysis uses current-conditions acres and dollars, and reflects the same results as the non-sea-level rise analysis.',
+      'Regional averages: The overall recreation score averages across regions, which can hide offsetting regional changes.',
+      'Double weighting: Because habitat restoration is the largest driver of recreational opportunities, it is double-weighted, or “counted twice,” in the overall score.',
     ],
     criterion: {
       metrics: [
@@ -144,9 +145,9 @@ export const RECREATION: TeamData = {
         'The mean of the five listed metrics, with **Habitat Restoration counted twice**, rounded to a whole point. The same rule applies with sea level rise.',
     },
     periodWhy:
-      'Visitation to state parks for day use and boating peaks in the summer season (April–September) when temperatures are highest and water-dependent activities are most in demand, whereas birding and waterfowl hunting at wildlife reserves peak in the winter (October–March) when migratory populations overwinter and when permits are issued for harvests. In the summer, boating depends directly on expected hydrological conditions, including those associated with fisheries, while land-based day use depends indirectly on hydrological conditions as they relate to scenery and near-riverine recreational activities. In the winter, access for birders is directly dependent on hydrological conditions, and waterfowl hunting is indirectly dependent, as permit systems set a take quota that is independent of expected hydrological conditions.',
+      'Understanding how the wet and dry seasons affect different recreational opportunities is important to understand accessibility to those activities, and possible times of displacement.',
     placeWhy:
-      'Tidal geography, salinity, and regional hydrological differences influence Delta regions (Andrews et al., 2017), while roadways and regional attractions drive access to recreational opportunities throughout the Legal Delta (Delta Plan, 2013).',
+      'Recreation considers regions based on environmental and infrastructural factors: tidal geography and salinity, as well as where highways to main recreational locations serve as regional boundary breaks.',
     placeNames: { 'Delta-wide': 'All together' },
   },
   // The By criterion table's rows, top to bottom
@@ -198,7 +199,10 @@ export const RECREATION: TeamData = {
         },
         info: {
           takeaway: {
-            lead: 'Salinity generally affects recreation most **in the western regions (Suisun, Central Delta),** especially during the winter seasons, for four out of five activities. Angling thresholds are crossed more in summer under ++Business as Usual++ and shift to more salinity days in winter under sea-level-rise scenarios.',
+            lead: 'Salinity effects have **minor regional differences,** which can be exacerbated by seasonality.',
+            details: [
+              'However, salinity stress overall had a negligible effect for recreational activities for all scenarios except ++Increased Delta Outflow++.',
+            ],
           },
           measures: 'How often the water is too salty for each activity.',
           computed:
@@ -321,10 +325,7 @@ export const RECREATION: TeamData = {
         },
         info: {
           takeaway: {
-            lead: '**Overall temperature differences are minimal across scenarios.**',
-            details: [
-              'The South Delta is the hottest for waterfowl (with about 41 to 44% threshold days crossed in summer compared to 10% in Suisun), while cold-water days that hinder Day Use are present nearly the whole winter season in the North Delta.',
-            ],
+            lead: 'While regional differences can fluctuate, **temperature stress overall had a negligible effect** for recreational activities for all scenarios.',
           },
           measures:
             'How often the water is too warm (or, for cold-water use, too cold) for each activity.',
@@ -458,9 +459,9 @@ export const RECREATION: TeamData = {
         },
         info: {
           takeaway: {
-            lead: 'Habitat restoration would create **net acreage benefits** for currently available Delta land inventories.',
+            lead: 'Habitat restoration is **the single most impactful metric for recreation,** which is why it is double-weighted (or “counted twice”) in the overall score.',
             details: [
-              'Increasing current protected area acres (108,301 acres) under ++Eco Machine++ (+43,100 acres) at Suisun and Franks Tract, and ++New Green Watershed++ (+458,948 acres) Delta-wide through transitional, managed wetlands and tidal areas.',
+              'Changes to landscape through habitat addition or conversion benefit specific species important to recreational activities, and have the potential to increase recreation access.',
             ],
           },
           measures: 'How much land a scenario restores for recreation.',
@@ -516,15 +517,9 @@ export const RECREATION: TeamData = {
         },
         info: {
           takeaway: {
-            lead: 'The recreation economy is measured by **a conservative valuation of ecosystem services in dollars per acre per year,** encompassing the five activities.',
+            lead: 'Recreation economy is specifically tied to habitat restoration, as this metric is **a conservative valuation of ecosystem services provided by wetlands.**',
             details: [
-              'In short, we calculate four ecosystem service scenarios for restored acres from the Ecology criterion (separate from the Habitat Restoration Metric), assigning monetary values to the following measures:',
-            ],
-            rows: [
-              ['Recreational fishing', 'Angling'],
-              ['Amenity', 'Day Use and Boating combined'],
-              ['Biodiversity', 'Birding'],
-              ['Recreational Hunting', 'Waterfowl Hunting'],
+              'Thus, ++Eco Machine++ and ++New Green Watershed++ are the only scenarios that observe perceived recreation economy benefits, as they are the only two scenarios that incorporate habitat restoration.',
             ],
           },
           measures: 'The yearly value of recreation on restored land.',
@@ -852,7 +847,27 @@ export const RECREATION: TeamData = {
         note: 'The outflow run restores no habitat.',
         places: [{ key: '*', label: 'Not broken out' }],
         periods: [{ key: '*', label: 'Not broken out' }],
-        notApplicable: ['more', 'less', 'hist'],
+        notApplicable: ['less', 'hist'],
+        children: [
+          {
+            id: 'rec-restoration-acres',
+            label: 'Restored acres',
+            level: 'entity',
+            edge: 'measures',
+            provenance: 'reported',
+            unit: 'acres',
+            betterHigher: true,
+            note: 'Acres as the Recreation tab of Ranking Table Final_V2 gives them: New Green Watershed at its middle (50%) bound; Eco Machine (NA in the North and South Delta); Business as Usual as existing protected areas. The workbook’s All together values are retained as published rather than recalculated from its rounded regional rows. Every New Green Watershed version exceeds the CVJV 2020 deficits of 21,454 shorebird and 21,336 waterfowl acres, which is why Recreation favours it.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            sources: [SOURCE_6, SOURCE_7],
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+        ],
       },
       {
         id: 'rec-economy',
@@ -865,7 +880,81 @@ export const RECREATION: TeamData = {
         note: 'The outflow run creates no recreation economy on restored land.',
         places: [{ key: '*', label: 'Not broken out' }],
         periods: [{ key: '*', label: 'Not broken out' }],
-        notApplicable: ['more', 'less', 'hist'],
+        notApplicable: ['less', 'hist'],
+        children: [
+          {
+            id: 'rec-economy-amenity',
+            label: 'Day use and boating',
+            level: 'entity',
+            edge: 'refines',
+            provenance: 'reported',
+            unit: 'usdValue',
+            betterHigher: true,
+            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_8],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+          {
+            id: 'rec-economy-biodiversity',
+            label: 'Birding',
+            level: 'entity',
+            edge: 'refines',
+            provenance: 'reported',
+            unit: 'usdValue',
+            betterHigher: true,
+            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_8],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+          {
+            id: 'rec-economy-hunting',
+            label: 'Waterfowl hunting',
+            level: 'entity',
+            edge: 'refines',
+            provenance: 'reported',
+            unit: 'usdValue',
+            betterHigher: true,
+            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_8],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+          {
+            id: 'rec-economy-fishing',
+            label: 'Angling',
+            level: 'entity',
+            edge: 'refines',
+            provenance: 'reported',
+            unit: 'usdValue',
+            betterHigher: true,
+            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_8],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+        ],
       },
       {
         id: 'rec-infrastructure',
@@ -878,7 +967,7 @@ export const RECREATION: TeamData = {
         note: 'The outflow run builds no infrastructure.',
         places: [{ key: '*', label: 'Not broken out' }],
         periods: [{ key: '*', label: 'Not broken out' }],
-        notApplicable: ['more', 'less', 'hist'],
+        notApplicable: ['less', 'hist'],
       },
     ],
   },
@@ -1144,15 +1233,19 @@ export const RECREATION: TeamData = {
     // Eco Machine
     em: {
       takeaway: {
-        lead: 'Eco Machine generally **moves salinity away from the Central Delta region (+1 to +3) and into Suisun Marsh (-2 to -5).**',
+        lead: 'Landscape changes deliver **the greatest net benefits:** restored landscapes, monetary ecosystem benefits by activity per acre per year, and acreage transformations and additions all support Eco Machine’s positive overall score for recreation. As a landscape-based scenario, Eco Machine’s changes at Suisun Marsh and Franks Tract would benefit species and recreationists alike.',
         points: [
           {
-            label: 'Angling',
-            text: 'This interaction raises our highest angling threshold (9,130 µS/cm), making Suisun saltier and affecting all activities in that region.',
+            label: 'Temperature and salinity',
+            text: 'For the specific recreational activities explored, temperature and salinity changes under Eco Machine are negligible Delta-wide.',
           },
           {
-            label: 'Temperature and sea level',
-            text: 'Temperature changes are negligible, while sea-level rise increases the total days above threshold for all of our EC thresholds.',
+            label: 'Infrastructure',
+            text: 'There are no incorporated infrastructural changes in Eco Machine.',
+          },
+          {
+            label: 'Recreation economy',
+            text: 'The recreation economy benefits from the landscape changes incorporated in Eco Machine.',
           },
         ],
       },
@@ -1327,15 +1420,23 @@ export const RECREATION: TeamData = {
     // New Green Watershed
     ngw: {
       takeaway: {
-        lead: 'New Green Watershed is **practically identical to Eco Machine,** with slightly more negative losses for summer-season birding at Suisun (slightly more threshold days crossed).',
+        lead: 'New Green Watershed restores Delta landscapes most extensively; its largest restored acreage footprint and higher ecosystem service returns per acre per year earn it **the highest positive overall score for recreation** across the scenarios.',
         points: [
           {
-            label: 'Sea level rise',
-            text: 'Under Sea-level rise, EC eases in Suisun, and birding conditions are better (fewer threshold days crossed) in the Central Delta.',
+            label: 'Restored acres',
+            text: 'The score reflects both additions of restored acreage and conversion of acreage, from managed wetlands and agriculture to a mosaic of tidal wetlands, managed wetlands, wet soil agriculture (rice production), and transitional habitat, each of which benefits species and recreationists differently. For example, more wet soil would benefit wintering waterfowl; managed wetlands support brooding wetland birds and waterfowl; and tidal wetlands benefit birding, because water protects species from land predators and trampling.',
           },
           {
-            label: 'Temperature',
-            text: 'No major discernible differences emerge across temperature scenarios under New Green Watershed.',
+            label: 'Temperature and salinity',
+            text: 'For the specific recreational activities explored, temperature and salinity changes under New Green Watershed are negligible Delta-wide.',
+          },
+          {
+            label: 'Infrastructure',
+            text: 'There are no incorporated infrastructural changes in New Green Watershed.',
+          },
+          {
+            label: 'Recreation economy',
+            text: 'The recreation economy benefits from the landscape changes incorporated in New Green Watershed.',
           },
         ],
       },
@@ -1512,7 +1613,21 @@ export const RECREATION: TeamData = {
     // Bolster & Fortify
     bf: {
       takeaway: {
-        lead: 'Bolster & Fortify is **very similar to Business as Usual,** for both salinity EC and temperature, scoring equal to or 0 change from Business as Usual nearly at every score.',
+        lead: 'The salinity gates on the eastern tributaries feeding Franks Tract yield **a negative infrastructure impact** for Bolster & Fortify. Opening and closing these gates would become a nuisance for boaters traveling east out of the tract and for those entering it from the eastern tributaries. Gate operations overall pose a hindrance to navigability through the region.',
+        points: [
+          {
+            label: 'Temperature and salinity',
+            text: 'For the specific recreational activities explored, temperature and salinity changes under Bolster & Fortify are negligible Delta-wide.',
+          },
+          {
+            label: 'Habitat restoration',
+            text: 'There are no incorporated habitat restoration changes in Bolster & Fortify.',
+          },
+          {
+            label: 'Recreation economy',
+            text: 'As there is no habitat restoration incorporated in Bolster & Fortify, there is no change to recreation economy.',
+          },
+        ],
       },
       scores: {
         // Recreation (score)
@@ -1687,11 +1802,11 @@ export const RECREATION: TeamData = {
     // Calling on Reserves
     cor: {
       takeaway: {
-        lead: 'Calling on Reserves **performs better than Business as Usual for EC salinity** (0 to +1, with +3 for winter seasons in the Central Delta Day Use).',
+        lead: 'Calling on Reserves has **neither a positive nor a negative effect on recreation** overall across the Delta as a whole; Delta-wide, temperature and salinity changes are negligible, and there are no habitat or infrastructure changes incorporated in Calling on Reserves.',
         points: [
           {
-            label: 'Temperature',
-            text: 'The effects of temperature are negligible alongside sea-level rise.',
+            label: 'Recreation economy',
+            text: 'As there is no habitat restoration incorporated in Calling on Reserves, there is no change to recreation economy.',
           },
         ],
       },
@@ -1868,11 +1983,19 @@ export const RECREATION: TeamData = {
     // A Tunnel
     tunnel: {
       takeaway: {
-        lead: 'The Delta Conveyance Project, or A Tunnel, is **the only scenario that worsens EC salinity intrusion** into both Suisun and the Central Delta (-1 to -3).',
+        lead: 'A Tunnel negatively impacts recreational opportunities due to **the large infrastructure impact** this scenario yields. A project of this magnitude would not only reshape landscapes, but also the economies of local towns through noise, road traffic, activity displacement, and aesthetic impacts. Together, these ecological and human-perceived losses create a negative infrastructure impact for A Tunnel.',
         points: [
           {
-            label: 'Temperature',
-            text: 'Warmer summer-season conditions for waterfowl during their brooding season diminish (-1 to -2) at both the baseline and sea-level-rise levels.',
+            label: 'Temperature and salinity',
+            text: 'For the specific recreational activities explored, temperature and salinity changes under A Tunnel are negligible Delta-wide.',
+          },
+          {
+            label: 'Habitat restoration',
+            text: 'There are no incorporated habitat restoration changes in A Tunnel.',
+          },
+          {
+            label: 'Recreation economy',
+            text: 'As there is no habitat restoration incorporated in A Tunnel, there is no change to recreation economy.',
           },
         ],
       },
@@ -2049,6 +2172,41 @@ export const RECREATION: TeamData = {
     // Historical Baseline
     hist: {
       measures: {
+        'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-economy-amenity': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-economy-biodiversity': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-economy-hunting': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-economy-fishing': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
         // Salinity stress › Day use (share of days, 0 to 1)
         'rec-salinity-dayUse': {
           delta: { run: 0.461382612966601, wet: 0.443636363636364, dry: 0.482238247863248 },
@@ -2161,11 +2319,19 @@ export const RECREATION: TeamData = {
     // Increased Delta outflow
     more: {
       takeaway: {
-        lead: 'Greater outflows **improve recreation conditions,** mainly by reducing salinity in the Central Delta and Suisun, where exceedances are otherwise most frequent.',
+        lead: 'Increased Delta Outflow benefits recreational activities by **decreasing salinity stress** overall across the Delta.',
         points: [
           {
-            label: 'Elsewhere',
-            text: 'North and South Delta regions are otherwise unchanged from baseline, as temperature and salinity do little to change them.',
+            label: 'Temperature',
+            text: 'For the specific recreational activities explored, temperature changes under Increased Delta Outflow are negligible Delta-wide.',
+          },
+          {
+            label: 'Habitat restoration and infrastructure',
+            text: 'There are no incorporated habitat restoration or infrastructure changes in Increased Delta Outflow.',
+          },
+          {
+            label: 'Recreation economy',
+            text: 'As there is no habitat restoration incorporated in Increased Delta Outflow, there is no change to recreation economy.',
           },
         ],
       },
@@ -2178,6 +2344,15 @@ export const RECREATION: TeamData = {
 
         // Temperature stress (score)
         'rec-temperature': 0,
+
+        // Habitat Restoration (score)
+        'rec-restoration': 0,
+
+        // Recreation economy (score)
+        'rec-economy': 0,
+
+        // Infrastructure impact (score)
+        'rec-infrastructure': 0,
       },
       measures: {
         // Salinity stress › Day use (share of days, 0 to 1)
@@ -2278,6 +2453,55 @@ export const RECREATION: TeamData = {
           northDelta: { run: 0.5462, wet: 0.907272727272727, dry: 0.121794871794872 },
           southDelta: { run: 0.5206, wet: 0.878383838383838, dry: 0.100189933523267 },
         },
+
+        // Habitat Restoration › Restored acres (acres)
+        'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
+        // Recreation economy › Day use and boating (dollars a year)
+        'rec-economy-amenity': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
+        // Recreation economy › Birding (dollars a year)
+        'rec-economy-biodiversity': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
+        // Recreation economy › Waterfowl hunting (dollars a year)
+        'rec-economy-hunting': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
+        // Recreation economy › Angling (dollars a year)
+        'rec-economy-fishing': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+      },
+      steps: {
+        // Infrastructure impact › Descriptive change from Business as Usual (score)
+        'rec-infrastructure-descriptive': 0,
       },
     },
   },
