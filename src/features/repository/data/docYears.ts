@@ -25,6 +25,8 @@ export interface Workshop {
   isoDate?: string
   date: string
   title: string
+  /** A shorter title for the section bar. */
+  shortTitle?: string
   tag?: string
   docs: DocItem[]
 }
@@ -96,6 +98,7 @@ export const DOC_YEARS: DocYear[] = [
         isoDate: '2024-12-03',
         date: 'December 3rd, 2024',
         title: 'Environmental Justice Workshop',
+        shortTitle: 'Environmental Justice',
         docs: [
           {
             badge: 'Report',

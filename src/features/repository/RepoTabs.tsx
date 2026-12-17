@@ -1,56 +1,23 @@
 // The strip under the navbar that switches between the four repository pages: numbered
-// segments, the current one filled green (the same pattern as the scenario story tabs).
-import { useLayoutEffect, useRef } from 'react'
+// segments, the current one filled green (the same pattern as the scenario story tabs). From lg
+// to xl it also carries the page's section bar; below lg the page shows RepoDock instead.
 import { Link } from 'react-router-dom'
 import { Box, Container, Typography } from '@mui/material'
 import { jtSpacing, navigation } from '@/theme'
+import { SectionBar, type NavRailItem } from '@/ui'
 import { focusRing } from '@/ui/focusRing'
-
-export type RepoTabKey = 'docs' | 'data' | 'learning' | 'resources'
-
-const REPO_TABS: { n: string; label: string; shortLabel: string; to: string; key: RepoTabKey }[] = [
-  {
-    n: '01',
-    label: 'Project Documentation',
-    shortLabel: 'Documentation',
-    to: '/pages/project-documentation',
-    key: 'docs',
-  },
-  {
-    n: '02',
-    label: 'Scenario Modeling Data',
-    shortLabel: 'Data',
-    to: '/pages/scenario-data',
-    key: 'data',
-  },
-  {
-    n: '03',
-    label: 'Service Learning',
-    shortLabel: 'Learning',
-    to: '/pages/service-learning',
-    key: 'learning',
-  },
-  {
-    n: '04',
-    label: 'References & Resources',
-    shortLabel: 'References',
-    to: '/pages/resources',
-    key: 'resources',
-  },
-]
+import { pageFrameSx } from './pageFrame'
+import { REPO_PAGES, type RepoTabKey } from './repoPages'
 
 /** Top-level switcher linking the four repository pages. */
-export default function RepoTabs({ current }: { current: RepoTabKey }) {
-  const stripRef = useRef<HTMLDivElement>(null)
-
-  // On a phone the strip scrolls sideways: bring the current page's tab into view.
-  useLayoutEffect(() => {
-    const strip = stripRef.current
-    const tab = strip?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (!strip || !tab) return
-    strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2
-  }, [current])
-
+export default function RepoTabs({
+  current,
+  sections,
+}: {
+  current: RepoTabKey
+  /** The page's sections, for the bar under the tabs. */
+  sections?: NavRailItem[]
+}) {
   return (
     <Box
       component="nav"
@@ -65,20 +32,8 @@ export default function RepoTabs({ current }: { current: RepoTabKey }) {
         boxShadow: (theme) => theme.navigation.dropdownShadow,
       }}
     >
-      <Container
-        ref={stripRef}
-        maxWidth={false}
-        sx={{
-          position: 'relative',
-          width: '90dvw',
-          px: 0,
-          display: 'flex',
-          overflowX: 'auto',
-          scrollbarWidth: 'none',
-          '&::-webkit-scrollbar': { display: 'none' },
-        }}
-      >
-        {REPO_TABS.map((tab) => {
+      <Container maxWidth={false} sx={{ ...pageFrameSx, display: 'flex' }}>
+        {REPO_PAGES.map((tab) => {
           const active = tab.key === current
           return (
             <Box
@@ -115,17 +70,13 @@ export default function RepoTabs({ current }: { current: RepoTabKey }) {
                 {tab.n}
               </Typography>
               <Typography component="span" variant="button">
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
-                  {tab.label}
-                </Box>
-                <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
-                  {tab.shortLabel}
-                </Box>
+                {tab.label}
               </Typography>
             </Box>
           )
         })}
       </Container>
+      {sections && <SectionBar sections={sections} />}
     </Box>
   )
 }

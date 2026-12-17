@@ -303,8 +303,8 @@ function DesktopNavbar() {
       {/* Primary desktop links and buttons that open the active dropdown. */}
       <Stack
         direction="row"
-        spacing={{ md: 0, lg: theme.jtSpacing.gap.xs }}
-        sx={{ alignItems: 'center', paddingLeft: { md: 0, lg: theme.jtSpacing.component.lg } }}
+        spacing={{ lg: 0, xl: theme.jtSpacing.gap.xs }}
+        sx={{ alignItems: 'center', paddingLeft: { xl: theme.jtSpacing.component.lg } }}
       >
         {navItems.map((item, i) =>
           item.disabled ? (
@@ -313,7 +313,7 @@ function DesktopNavbar() {
               disabled
               sx={{
                 minWidth: 0,
-                paddingInline: { md: 0.75, lg: 1.25 },
+                paddingInline: { lg: 1, xl: 1.25 },
                 whiteSpace: 'nowrap',
                 '&.Mui-disabled': { color: 'base.300' },
               }}
@@ -327,7 +327,7 @@ function DesktopNavbar() {
               to={item.href}
               sx={{
                 minWidth: 0,
-                paddingInline: { md: 0.75, lg: 1.25 },
+                paddingInline: { lg: 1, xl: 1.25 },
                 whiteSpace: 'nowrap',
                 color: 'common.white',
               }}
@@ -341,7 +341,7 @@ function DesktopNavbar() {
               aria-expanded={desktopMenuIndex === i ? 'true' : undefined}
               sx={{
                 minWidth: 0,
-                paddingInline: { md: 0.75, lg: 1.25 },
+                paddingInline: { lg: 1, xl: 1.25 },
                 whiteSpace: 'nowrap',
                 color: 'common.white',
                 borderRadius: 999,
@@ -356,16 +356,16 @@ function DesktopNavbar() {
                   bgcolor: 'translucent.primaryGreen',
                 },
                 '& .MuiButton-endIcon': {
-                  marginLeft: { md: 0.125, lg: 0.375 },
-                  marginRight: { md: -0.5, lg: -0.25 },
+                  marginLeft: 0.375,
+                  marginRight: -0.25,
                 },
               }}
               endIcon={
                 <KeyboardArrowDownIcon
                   sx={{
                     // An icon's box, not text: sized directly rather than through fontSize.
-                    width: { md: 15, lg: 18 },
-                    height: { md: 15, lg: 18 },
+                    width: 18,
+                    height: 18,
                     transform: desktopMenuIndex === i ? 'rotate(180deg)' : 'rotate(0deg)',
                     transition: 'transform 180ms ease',
                   }}
@@ -682,9 +682,9 @@ function MobileNavbar() {
                 if (event.key === 'Escape') closeMobileMenu()
               },
               sx: {
-                top: theme.navigation.barHeight.xs,
+                top: theme.navigation.barHeight,
                 width: '100%',
-                height: theme.navigation.belowBar('100dvh').xs,
+                height: theme.navigation.belowBar('100dvh'),
                 zIndex: theme.navigation.mobileMenuZIndex,
                 border: 0,
                 bgcolor: theme.navigation.drawerPanelBackground,
@@ -789,14 +789,14 @@ function MobileNavbar() {
 // The UC seal and the site wordmark at the navbar's left.
 function Brand() {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, md: 1, lg: 2 } }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, lg: 1.5, xl: 2 } }}>
       <Box
         component="img"
         src={assetUrl('/images/uc-logo-white.png')}
         alt="University of California"
         sx={{
           display: 'block',
-          width: { xs: 48, sm: 58, md: 44, lg: 76 },
+          width: { xs: 48, sm: 58, xl: 76 },
           height: 'auto',
           flex: 'none',
         }}
@@ -808,8 +808,8 @@ function Brand() {
 
 export default function Navbar() {
   const theme = useTheme()
-  const isDesktopNav = useMediaQuery(theme.breakpoints.up('md'))
-  const navHeight = isDesktopNav ? theme.navigation.barHeight.md : theme.navigation.barHeight.xs
+  // The six items and the wordmark need lg's width; below it they move into the phone menu.
+  const isDesktopNav = useMediaQuery(theme.breakpoints.up('lg'), { noSsr: true })
 
   return (
     <AppBar
@@ -820,14 +820,21 @@ export default function Navbar() {
       sx={{ height: 'auto', overflow: 'hidden', bgcolor: 'base.900' }}
     >
       {/* Shared navigation shell with the brand at left and one breakpoint-specific menu at right. */}
-      <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', height: navHeight }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          width: '100%',
+          height: theme.navigation.barHeight,
+        }}
+      >
         <Toolbar
           sx={{
             maxWidth: '1400px',
             margin: '0 auto',
             width: '100%',
             height: '100%',
-            paddingInline: { md: 1, lg: 3 },
+            paddingInline: { lg: 3 },
           }}
         >
           <Box
@@ -836,7 +843,7 @@ export default function Navbar() {
               alignItems: 'center',
               justifyContent: 'space-between',
               width: '100%',
-              gap: { md: 0.5, lg: 2 },
+              gap: { lg: 2 },
             }}
           >
             <Brand />

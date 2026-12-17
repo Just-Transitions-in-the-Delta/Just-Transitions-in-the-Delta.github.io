@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { ScrollReveal } from '@/ui'
 import { jtSpacing } from '@/theme'
 import { assetUrl } from '@/utils/baseUrl'
+import { HERO_ID, pageFrameSx } from './pageFrame'
 
 interface RepoHeroProps {
   title: ReactNode
@@ -20,7 +21,7 @@ export default function RepoHero({ title, lede, image, actions }: RepoHeroProps)
   return (
     <Box
       component="header"
-      id="top"
+      id={HERO_ID}
       sx={{
         position: 'relative',
         isolation: 'isolate',
@@ -44,9 +45,10 @@ export default function RepoHero({ title, lede, image, actions }: RepoHeroProps)
         }),
       }}
     >
-      <Container maxWidth={false} sx={{ width: '90dvw', px: 0 }}>
+      <Container maxWidth={false} sx={pageFrameSx}>
         <ScrollReveal>
-          <Typography variant="h1" component="h1" sx={{ maxWidth: '24ch' }}>
+          {/* On phones the h2 size, so "Documentation" fits on the screen */}
+          <Typography component="h1" sx={{ maxWidth: '24ch', typography: { xs: 'h2', sm: 'h1' } }}>
             {title}
           </Typography>
         </ScrollReveal>

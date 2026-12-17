@@ -29,8 +29,12 @@ export default function StudioShowcase() {
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 480px), 1fr))',
-          gap: jtSpacing.gap.xl,
+          gridTemplateColumns: {
+            xs: 'minmax(0, 1fr)',
+            sm: 'repeat(2, minmax(0, 1fr))',
+            xxl: 'repeat(4, minmax(0, 1fr))',
+          },
+          gap: { xs: jtSpacing.gap.lg, md: jtSpacing.gap.xl },
         }}
       >
         {STUDIOS.map((studio, index) => (
@@ -52,12 +56,12 @@ export default function StudioShowcase() {
           <Box
             sx={{
               height: '100%',
-              minHeight: 320,
+              minHeight: { sm: 320 },
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
               gap: jtSpacing.gap.sm,
-              p: jtSpacing.component.xl,
+              p: { xs: jtSpacing.component.lg, md: jtSpacing.component.xl },
               border: '1.5px dashed',
               borderColor: 'border.strong',
               borderRadius: 2,

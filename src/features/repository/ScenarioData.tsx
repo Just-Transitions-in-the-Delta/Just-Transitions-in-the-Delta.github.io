@@ -23,7 +23,7 @@ const cardSx = {
   display: 'flex',
   flexDirection: 'column',
   height: '100%',
-  p: jtSpacing.component.lg,
+  p: { xs: jtSpacing.component.md, sm: jtSpacing.component.lg },
   bgcolor: 'surface',
   border: 1,
   borderColor: 'border.subtle',
@@ -72,8 +72,12 @@ export default function ScenarioData() {
                       key={term}
                       sx={{
                         display: 'grid',
-                        gridTemplateColumns: '8.5rem minmax(0, 1fr)',
-                        gap: jtSpacing.gap.sm,
+                        // On phones each label sits above its value
+                        gridTemplateColumns: {
+                          xs: 'minmax(0, 1fr)',
+                          sm: '8.5rem minmax(0, 1fr)',
+                        },
+                        gap: { xs: jtSpacing.gap.xs / 2, sm: jtSpacing.gap.sm },
                         py: jtSpacing.gap.sm,
                         borderTop: 1,
                         borderColor: 'border.default',
@@ -133,16 +137,23 @@ export default function ScenarioData() {
         title="Compare each scenario with its own baseline"
         intro="The scenarios were modeled in three groups, each with its own baseline. For a sea level rise file, use the sea level rise version of the same baseline."
       >
+        {/* On phones each row stacks; the roles keep it a table for screen readers */}
         <Box
           component="table"
+          role="table"
           sx={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', mb: 4 }}
         >
-          <thead>
-            <tr>
+          <Box
+            component="thead"
+            role="rowgroup"
+            sx={{ display: { xs: 'none', sm: 'table-header-group' } }}
+          >
+            <tr role="row">
               {['Scenarios', 'Compare with'].map((head) => (
                 <Box
                   key={head}
                   component="th"
+                  role="columnheader"
                   scope="col"
                   sx={{ typography: 'columnHead', pb: jtSpacing.gap.sm, pr: jtSpacing.gap.md }}
                 >
@@ -150,20 +161,24 @@ export default function ScenarioData() {
                 </Box>
               ))}
             </tr>
-          </thead>
-          <tbody>
+          </Box>
+          <tbody role="rowgroup">
             {BASELINE_PAIRS.map((pair) => (
               <Box
                 component="tr"
+                role="row"
                 key={pair.baseline}
                 sx={{ borderTop: 1, borderColor: 'border.strong' }}
               >
                 <Box
                   component="td"
+                  role="cell"
                   sx={{
+                    display: { xs: 'block', sm: 'table-cell' },
                     typography: 'body1',
-                    py: jtSpacing.component.md,
-                    pr: jtSpacing.gap.md,
+                    pt: jtSpacing.component.md,
+                    pb: { xs: 0, sm: jtSpacing.component.md },
+                    pr: { xs: 0, sm: jtSpacing.gap.md },
                     verticalAlign: 'top',
                   }}
                 >
@@ -171,12 +186,22 @@ export default function ScenarioData() {
                 </Box>
                 <Box
                   component="td"
+                  role="cell"
                   sx={{
+                    display: { xs: 'block', sm: 'table-cell' },
                     typography: 'cardTitle',
-                    py: jtSpacing.component.md,
+                    pt: { xs: jtSpacing.component.sm, sm: jtSpacing.component.md },
+                    pb: jtSpacing.component.md,
                     verticalAlign: 'top',
                   }}
                 >
+                  <Typography
+                    variant="columnHead"
+                    component="span"
+                    sx={{ display: { xs: 'block', sm: 'none' }, mb: jtSpacing.gap.xs / 2 }}
+                  >
+                    Compare with
+                  </Typography>
                   {pair.baseline}
                 </Box>
               </Box>

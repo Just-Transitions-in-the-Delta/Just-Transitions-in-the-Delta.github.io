@@ -1,17 +1,19 @@
 // Repository page for project documents, reports, and outreach materials, laid out as a timeline.
 import { Box } from '@mui/material'
-import type { NavRailItem } from '@/ui'
 import { jtSpacing } from '@/theme'
 import RepoLayout from './RepoLayout'
 import Timeline from './Timeline'
 import { DOC_YEARS } from './data/docYears'
+import type { RepoSection } from './repoPages'
 
 // The rail lists each year and, under it, its workshops.
-const rail: NavRailItem[] = DOC_YEARS.flatMap((year) => [
+const rail: RepoSection[] = DOC_YEARS.flatMap((year) => [
   { id: `year-${year.year}`, label: year.year },
   ...year.workshops.map((workshop) => ({
     id: workshop.id,
     label: workshop.title,
+    barLabel: workshop.shortTitle,
+    detail: workshop.isoDate && workshop.day,
     indent: true,
   })),
 ])

@@ -17,7 +17,7 @@ type LogoWordmarkProps = {
 function useActiveLogoVariant(): LogoVariant {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
-  const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md'))
+  const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'lg'))
 
   if (isMobile) {
     return 'mobile'

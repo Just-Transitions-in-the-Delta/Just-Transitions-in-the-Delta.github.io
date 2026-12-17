@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Box, Typography } from '@mui/material'
 import { ScrollReveal } from '@/ui'
-import { jtSpacing, navigation } from '@/theme'
+import { jtSpacing } from '@/theme'
+import { sectionScrollMargin } from './pageFrame'
 
 /** One section of a repository page: a heading, an optional intro, then its content. */
 export default function PageSection({
@@ -21,7 +22,7 @@ export default function PageSection({
       id={id}
       aria-labelledby={`${id}-title`}
       sx={{
-        scrollMarginTop: `${navigation.pageRailTop}px`,
+        scrollMarginTop: sectionScrollMargin,
         pt: { xs: jtSpacing.section.sm, md: jtSpacing.section.md },
       }}
     >

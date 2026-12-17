@@ -5,8 +5,9 @@ import { Box, Typography } from '@mui/material'
 import type { BoxProps } from '@mui/material'
 import { motion, useReducedMotion, useScroll, useSpring, type MotionProps } from 'framer-motion'
 import { ResourceReportCard, ScrollReveal } from '@/ui'
-import { jtSpacing, navigation } from '@/theme'
+import { jtSpacing } from '@/theme'
 import { DOC_YEARS, type Workshop } from './data/docYears'
+import { sectionScrollMargin } from './pageFrame'
 
 type MotionBoxProps = Omit<BoxProps, keyof MotionProps> & MotionProps
 const MotionBox = motion.create(Box) as ComponentType<MotionBoxProps>
@@ -61,7 +62,7 @@ function TimelineRow({
           md: `${DATE_COLUMN} ${SPINE_COLUMN} minmax(0, 1fr)`,
         },
         columnGap: { xs: jtSpacing.gap.sm, md: jtSpacing.gap.md },
-        scrollMarginTop: `${navigation.pageRailTop}px`,
+        scrollMarginTop: sectionScrollMargin,
       }}
     >
       <Box
@@ -209,8 +210,12 @@ function WorkshopRow({
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-            gap: jtSpacing.gap.lg,
+            gridTemplateColumns: {
+              xs: 'minmax(0, 1fr)',
+              sm: 'repeat(2, minmax(0, 1fr))',
+              xxl: 'repeat(3, minmax(0, 1fr))',
+            },
+            gap: { xs: jtSpacing.gap.lg, sm: jtSpacing.gap.md, md: jtSpacing.gap.lg },
           }}
         >
           {workshop.docs.map((doc, index) => (

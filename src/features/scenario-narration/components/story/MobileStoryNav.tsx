@@ -163,7 +163,7 @@ export default function MobileStoryNav({
           sx={{
             ...raisedPanelSx,
             position: 'fixed',
-            zIndex: 1100,
+            zIndex: bottomDock.zIndex,
             left: bottomDock.inset,
             right: bottomDock.inset,
             bottom: bottomDock.inset * 2 + bottomDock.height,
@@ -238,7 +238,7 @@ export default function MobileStoryNav({
         sx={{
           ...raisedPanelSx,
           position: 'fixed',
-          zIndex: 1100,
+          zIndex: bottomDock.zIndex,
           left: bottomDock.inset,
           right: bottomDock.inset,
           bottom: bottomDock.inset,

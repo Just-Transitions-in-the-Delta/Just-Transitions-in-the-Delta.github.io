@@ -70,11 +70,12 @@ export const navigation = {
     md: navigationBarHeight.md + sectionTabsHeight,
   },
   /**
-   * The story pages' bottom dock below lg, which stands in for their rail and tabs: its
-   * height and its inset from the screen's edges, in px. `clearance` is the room a page
-   * leaves under its last content so the dock never covers it.
+   * The story and repository pages' bottom dock below lg, which stands in for their rail and
+   * tabs: its height and its inset from the screen's edges, in px. `clearance` is the room a
+   * page leaves under its last content so the dock never covers it. `zIndex` keeps the dock
+   * above the page and below the open phone menu (mobileMenuZIndex).
    */
-  bottomDock: { height: 64, inset: 12, clearance: 64 + 2 * 12 },
+  bottomDock: { height: 64, inset: 12, clearance: 64 + 2 * 12, zIndex: 97 },
   /** Where an in-page "On this page" rail pins: below the navbar and a sticky tab bar. */
   pageRailTop: 148,
   /**
@@ -385,7 +386,8 @@ export const logoWordmark = {
   fontSize: {
     mobile: 'clamp(1.05rem, 4vw, 1.2rem)',
     tablet: 'clamp(1.1rem, 2.4vw, 1.25rem)',
-    desktop: { md: 'clamp(0.9rem, 1.2vw, 1.05rem)', lg: 'clamp(1.35rem, 1.35vw, 1.5rem)' },
+    // Smaller at lg, where the whole menu shares the row
+    desktop: { lg: '1.1rem', xl: 'clamp(1.35rem, 1.35vw, 1.5rem)' },
   },
   footerFontSize: 'clamp(1.05rem, 1.4vw, 1.35rem)',
 } as const
