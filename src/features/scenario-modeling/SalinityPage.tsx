@@ -1,6 +1,6 @@
 import { Box, Container } from '@mui/material'
 import { jtSpacing } from '@/theme'
-import { Footer, Navbar, PageHero } from '@/ui'
+import { ActionButton, Footer, Navbar, PageHero } from '@/ui'
 import MethodLinkSection from './components/salinity/MethodLinkSection'
 import ModeledSalinitySection from './components/salinity/ModeledSalinitySection'
 import NextStepSection from './components/salinity/NextStepSection'
@@ -17,7 +17,11 @@ export default function SalinityPage() {
           summary="See which places in the Delta get saltier or fresher under each outflow variation and adaptation scenario, in which seasons and water years, with and without sea level rise."
           summaryVariant="body1"
           image="/images/scenarios/web/cover.webp"
-        />
+        >
+          <Box>
+            <ActionButton label="Get the data" href="/pages/scenario-data" />
+          </Box>
+        </PageHero>
 
         <Container maxWidth={false} sx={{ width: '90dvw', px: 0, py: 0 }}>
           {/* The results lead; the method and the next step follow as two cards. */}

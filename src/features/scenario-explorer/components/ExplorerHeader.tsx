@@ -263,7 +263,7 @@ export default function ExplorerHeader({
         <Button
           component={Link}
           to="/pages/scenario-data"
-          variant="outlined"
+          variant="contained"
           sx={{
             alignSelf: 'center',
             gridArea: 'data',
