@@ -286,7 +286,7 @@ export const recreation: Criterion = {
             'Report the recreation services on their own: recreational fishing, recreational hunting, and amenity and recreation.',
           ],
           caveats: [
-            'Water conditions are only part of the picture: bird viewing and hunting opportunities depend on habitat, management, migration, and regulations, as well as water conditions.',
+            'Water conditions are only part of the picture: bird viewing and hunting opportunities depend on habitat, management, migration, and regulations, as well as private versus public access.',
           ],
         },
         {

@@ -16,7 +16,8 @@ export default function RankingSection({
   sectionId: string
   eyebrow?: string
   title: ReactNode
-  introduction?: string
+  /** One paragraph, or a list of them. */
+  introduction?: string | ReactNode[]
   background: 'base.700' | 'base.800'
   singleLineTitle?: boolean
   /** 'h1' where the section opens a page that has no banner. */
@@ -54,12 +55,16 @@ export default function RankingSection({
               {title}
             </Typography>
             {introduction && (
-              <Typography
-                variant="body1"
+              <Stack
+                spacing={jtSpacing.gap.md}
                 sx={{ color: 'base.100', maxWidth: jtSpacing.paragraphMaxWidth.default }}
               >
-                {introduction}
-              </Typography>
+                {[introduction].flat().map((paragraph, index) => (
+                  <Typography key={index} variant="body1" sx={{ color: 'inherit' }}>
+                    {paragraph}
+                  </Typography>
+                ))}
+              </Stack>
             )}
           </Stack>
           <Box sx={{ minWidth: 0 }}>{children}</Box>

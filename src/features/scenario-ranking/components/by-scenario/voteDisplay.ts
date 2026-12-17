@@ -62,7 +62,7 @@ export interface VotePlace {
   tally: VoteTally
 }
 
-/** The glass every tank and the jar are drawn with. */
+/** The glass every tank is drawn with. */
 export const glassSx = {
   position: 'relative',
   boxSizing: 'border-box',

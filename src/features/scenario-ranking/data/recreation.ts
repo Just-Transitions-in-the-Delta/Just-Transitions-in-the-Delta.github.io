@@ -128,7 +128,7 @@ export const RECREATION: TeamData = {
       'Temperature and salinity stress is negligible across scenarios, as they relate to recreation. Temperature exceedances occur more often in the North and South Delta, whereas salinity exceedances occur more often in western Suisun and the Central Delta.',
     ],
     caveats: [
-      'Restored acres: Restored acres for ++Eco Machine++ and ++New Green Watershed++ are positive (+) changes relative to ++Business as Usual++ (existing Protected Areas). In some instances, however, these are not new acres but repurposed ones. Land may be converted from managed wetland to tidal wetland (for instance, in Suisun Marsh) or from agricultural production specifically to wet soil agriculture (rice production). However, while conversion of habitat may seem harmful to specific recreational opportunities, the restoration overall yields ecological and species benefits (therefore increasing potential for other recreational activities) and overall increased access. For example, the transition from managed wetland to tidal wetland in Suisun Marsh may be detrimental to waterfowl hunting, but overall increases opportunities for other recreational uses.',
+      'Restored acres: Restored acres for ++Eco Machine++ and ++New Green Watershed++ are positive (+) changes relative to ++Business as Usual++ (existing Protected Areas), since habitat restoration will provide new and additional recreational opportunities. Most restored areas proposed in these scenarios involve conversion from other land uses, such as farming, and thus are counted as additional restored habitat. In some instances, land may be converted from one type of restored habitat to another, such as from managed wetland to tidal wetland, as proposed in Suisun Marsh. Such conversion of habitat will likely result in changes in both ecological and recreational benefits. For example, transition from managed wetland to tidal wetland in Suisun Marsh may reduce waterfowl hunting and income derived from private duck clubs but will likely also create new ecological benefits and more public opportunities for recreational uses. Given that we cannot accurately predict exactly what the overall net value changes of these habitat conversions on recreation will be, areas of converted habitat were counted as the same (no additional economic value added) and areas of converted habitat are specified in the habitat restoration totals.',
       'Sea level rise: Because restored habitat acres do not change under sea-level rise conditions, the sea-level rise analysis uses current-conditions acres and dollars, and reflects the same results as the non-sea-level rise analysis.',
       'Regional averages: The overall recreation score averages across regions, which can hide offsetting regional changes.',
       'Double weighting: Because habitat restoration is the largest driver of recreational opportunities, it is double-weighted, or “counted twice,” in the overall score.',
@@ -519,12 +519,12 @@ export const RECREATION: TeamData = {
           takeaway: {
             lead: 'Recreation economy is specifically tied to habitat restoration, as this metric is **a conservative valuation of ecosystem services provided by wetlands.**',
             details: [
-              'Thus, ++Eco Machine++ and ++New Green Watershed++ are the only scenarios that observe perceived recreation economy benefits, as they are the only two scenarios that incorporate habitat restoration.',
+              '++Eco Machine++ and ++New Green Watershed++ are the only scenarios that provide potential new recreation economy benefits, through proposed habitat restoration.',
             ],
           },
           measures: 'The yearly value of recreation on restored land.',
           computed:
-            'The value of four recreation services on restored land, with day use and boating sharing the amenity values, added on top of Business as Usual’s existing protected land.',
+            'The value of four recreation services on restored land, with day use and boating sharing the amenity values, added on top of Business as Usual’s existing protected land. Areas of converted existing restored habitat are not counted as additional benefit.',
           scored:
             'Each 1% increase in annual value from Business as Usual changes the score by +1; each 1% decrease changes it by −1, capped at ±5.',
           scale: { step: '%', axis: 'Value vs Business as Usual' },

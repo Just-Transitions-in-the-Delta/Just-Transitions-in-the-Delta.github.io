@@ -289,8 +289,14 @@ export const ranking = {
     imageRatio: '4 / 3',
     /** Lines of room every summary keeps, so the story links across a row line up. */
     summaryLines: 3,
-    jar: { width: 180, height: 220, radius: '24px 24px 36px 36px' },
-    neck: { width: 96, height: 20, radius: '6px 6px 0 0' },
+    /** The jar's drawing: its outline, the light on its side and on the water's surface. */
+    jar: {
+      width: 180,
+      height: 238,
+      glass: 'rgba(190,236,236,0.8)',
+      shine: 'rgba(255,255,255,0.55)',
+      surface: 'rgba(255,255,255,0.35)',
+    },
     tank: { height: 112, radius: '4px 4px 16px 16px' },
     /** Above this share of a tank, your pour's label hangs under its line instead of over it. */
     markerLabelFlip: 0.6,

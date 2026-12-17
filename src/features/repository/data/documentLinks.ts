@@ -16,9 +16,6 @@ export interface DocumentLink {
 /** The shared folder, "Just Transitions in the Delta Website Resources". */
 const BOX_FOLDER = 'https://ucdavis.app.box.com/s/nhxlwbn847rx0ogcww6za9bu532n21r4'
 
-/** A folder inside the shared folder, opened by the number that ends its Box address. */
-export const boxFolder = (folderId: string) => `${BOX_FOLDER}/folder/${folderId}`
-
 export const onBox = (fileId: string, label = 'View'): DocumentLink => ({
   label,
   kind: 'view',

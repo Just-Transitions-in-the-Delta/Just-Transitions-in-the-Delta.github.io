@@ -1,13 +1,19 @@
 // What the Scenario Modeling Data page offers and where it lives on Box.
-import { boxFolder, onBox } from './documentLinks'
+import { onBox } from './documentLinks'
+
+/**
+ * The "Scenario Modeling Data" folder's own share link. Going through the parent folder's link
+ * takes people signed in to Box to the parent instead.
+ */
+const DATA_FOLDER = 'https://ucdavis.app.box.com/s/a1xdrst3p0p0whj715miavcrrt71w0t0'
 
 /** Links into the "Scenario Modeling Data" folder on Box. */
 export const DATA_LINKS = {
-  folder: boxFolder('448036698797'),
+  folder: DATA_FOLDER,
   guide: onBox('2659852818109').href,
   notebook: onBox('2659854877210').href,
-  adaptation: boxFolder('448140042016'),
-  outflow: boxFolder('448136769078'),
+  adaptation: `${DATA_FOLDER}/folder/448140042016`,
+  outflow: `${DATA_FOLDER}/folder/448136769078`,
 }
 
 export const DATASETS = [

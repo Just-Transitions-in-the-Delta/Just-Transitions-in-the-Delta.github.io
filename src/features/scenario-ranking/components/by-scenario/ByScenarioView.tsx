@@ -157,7 +157,7 @@ export default function ByScenarioView() {
         <RankingSection
           sectionId="vote-invite"
           eyebrow="Have your say"
-          title="Which futures get your water?"
+          title="What Future Scenario gets your vote?"
           introduction="You have one jar of fresh water. Pour it into the futures you would choose, then see where everyone’s water went."
           background="base.800"
         >

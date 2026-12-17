@@ -4,6 +4,7 @@ import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded'
 import { Box, Button, ButtonBase, Stack, Typography } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { adaptationScenarios, baseline } from '@/content/scenarios'
 import { scenarioSlug } from '@/content/names'
 import { jtSpacing, navigation, ranking } from '@/theme'
@@ -16,6 +17,7 @@ import { TEAMS } from '../../model/teams'
 import { voteBackend } from '../../model/voteBackend'
 import { VOTE_POINTS, emptyAllocation, isZipcode, pointsUsed, toShares } from '../../model/votes'
 import type { Allocation, VoteDetails, VoteKey, VoteShares, VoteTally } from '../../model/votes'
+import Jar from './Jar'
 import PartsRow from './PartsRow'
 import RankingSection from './RankingSection'
 import VoteDetailsFields from './VoteDetailsFields'
@@ -55,6 +57,44 @@ const CRITERIA = new Intl.ListFormat('en', { type: 'conjunction' }).format(
   TEAMS.map((team) => team.name),
 )
 
+/** A link inside a sentence, in bold green. */
+function ProseLink({ to, children }: { to: string; children: string }) {
+  return (
+    <Box
+      component={Link}
+      to={to}
+      sx={{
+        color: 'primary.main',
+        fontWeight: 700,
+        textDecoration: 'underline',
+        textUnderlineOffset: '0.15em',
+        '&:hover': { color: 'common.white' },
+        '&:focus-visible': focusRing,
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
+
+/** How the vote works, one entry per paragraph. */
+const INTRODUCTION: ReactNode[] = [
+  <>
+    Once you are familiar with the <ProseLink to="/scenarios">scenarios</ProseLink> and how they
+    were <ProseLink to="/scenarios/evaluation">evaluated</ProseLink>, this feature allows you to
+    cast your vote for your most preferred adaptation scenario, and see how your vote compares with
+    all others who participate.
+  </>,
+  'Below, you are provided with a virtual allocation of fresh water equal in quantity to all other participants. You can vote for your preferred scenario by ‘allocating’ that water into the scenario you most prefer. You can also distribute that allocation across more than one scenario if you have more than one preference or would like to combine elements of different scenarios.',
+  <>
+    Once you have allocated all your water, you have the option to provide the zip code for where
+    you reside and to briefly explain why you prefer the scenario (or multiple scenarios) and then
+    be sure to press <strong>“send your water”</strong> to have your vote counted with everyone
+    else’s.
+  </>,
+  'Over time, we will provide updates on this site showing how the scenarios are ranking through this public voting process.',
+]
+
 interface SentVote {
   shares: VoteShares
 }
@@ -86,37 +126,6 @@ function TankReading({ parts }: { parts: number }) {
         {parts === 1 ? 'part' : 'parts'}
       </Typography>
     </Stack>
-  )
-}
-
-/** The jar drawn as glass: a neck over a rounded body, the water left inside. */
-function Jar({ left }: { left: number }) {
-  return (
-    <Box aria-hidden sx={{ flexShrink: 0 }}>
-      <Box
-        sx={{
-          width: vote.neck.width,
-          height: vote.neck.height,
-          mx: 'auto',
-          boxSizing: 'border-box',
-          border: vote.glassWidth,
-          borderStyle: 'solid',
-          borderColor: vote.glass,
-          borderBottom: 0,
-          borderRadius: vote.neck.radius,
-        }}
-      />
-      <Box
-        sx={{
-          ...glassSx,
-          width: vote.jar.width,
-          height: vote.jar.height,
-          borderRadius: vote.jar.radius,
-        }}
-      >
-        <Water fill={left / VOTE_POINTS} seconds={vote.motion.drainSeconds} />
-      </Box>
-    </Box>
   )
 }
 
@@ -584,12 +593,13 @@ export default function VoteSection() {
     <RankingSection
       sectionId="vote"
       eyebrow="Have your say"
-      title="Which futures get your water?"
+      title="What Future Scenario gets your vote?"
       titleComponent="h1"
+      singleLineTitle
       introduction={
         sent
           ? 'Your water is in. Each tank now holds its share of everyone’s water; the dashed line marks your own pour. Pick a tank to see where that future is favored and what people said about it.'
-          : 'You have one jar of fresh water. Pour it into the futures you would choose: all into one, or split across several. Once you send it, you’ll see where everyone’s water went.'
+          : INTRODUCTION
       }
       background="base.800"
     >
