@@ -128,8 +128,7 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Plenary Session Live Recording',
             img: IMG + 'plenary.png',
             desc: 'Research team presentation with interview and scenario overviews.',
-            // The recording is on Google Drive but not shared publicly; add its link once it is.
-            actions: [{ label: 'View', kind: 'view' }],
+            actions: [onBox('2661242548634')],
           },
           {
             badge: 'Report',
