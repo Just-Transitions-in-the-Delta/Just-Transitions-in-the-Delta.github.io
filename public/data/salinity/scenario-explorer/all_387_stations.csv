@@ -226,6 +226,7 @@ station_id,region,long_name,short_name,origin,archive_index,x,y,latitude,longitu
 245,North Delta,South Mokelumne River at Hog Slough,EJ43,EJ,,632079.56,4225194.3,38.1649815,-121.4922887
 246,North Delta,New Hope Tract,53786.0,ECON,364.0,632446.4867,4233228.109,38.2373078,-121.4866036
 247,North Delta,North Mokelumne River at McCormack Williamson Tract,EJ44,EJ,,632549.07,4236657.49,38.2681892,-121.4847903
+248,North Delta,Mokelumne River at McCormack Williamson Tract,,ECON,,633122.7,4234185.4,38.2458328,-121.4786999
 249,North Delta,South Mokelumne River at Beaver Slough,EJ45,EJ,,633232.1,4228486.4,38.1944719,-121.4785197
 250,North Delta,Glanville,52113.0,ECON,348.0,634690.1529,4235639.697,38.2587011,-121.4605165
 251,North Delta,Beaver Slough,EJ46,EJ,,634838.04,4229024.87,38.1990841,-121.4600841

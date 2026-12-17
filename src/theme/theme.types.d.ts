@@ -35,12 +35,14 @@ declare module '@mui/material/styles' {
     navigationSubLabel: CSSProperties
     sectionBarLabel: CSSProperties
     navigationShortcut: CSSProperties
+    stepNumber: CSSProperties
     captionProse: CSSProperties
     photoPanelText: CSSProperties
     controlValueSelected: CSSProperties
     chipLabel: CSSProperties
     chipQualifier: CSSProperties
     mapLabelStrong: CSSProperties
+    mapCount: CSSProperties
     factDate: CSSProperties
     citationMark: CSSProperties
     statNumberCompact: CSSProperties
@@ -154,12 +156,14 @@ declare module '@mui/material/Typography' {
     navigationSubLabel: true
     sectionBarLabel: true
     navigationShortcut: true
+    stepNumber: true
     captionProse: true
     photoPanelText: true
     controlValueSelected: true
     chipLabel: true
     chipQualifier: true
     mapLabelStrong: true
+    mapCount: true
     factDate: true
     citationMark: true
     statNumberCompact: true

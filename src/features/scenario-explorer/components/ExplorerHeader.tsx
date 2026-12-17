@@ -76,12 +76,12 @@ export default function ExplorerHeader({
           display: 'grid',
           gap: theme.jtSpacing.gap.sm,
           gridTemplateAreas: {
-            xs: '"title tutorial" "back back" "mode mode"',
-            lg: '"title back mode tutorial"',
+            xs: '"title tutorial" "back data" "mode mode"',
+            lg: '"title back mode data tutorial"',
           },
           gridTemplateColumns: {
             xs: 'minmax(0, 1fr) auto',
-            lg: 'max-content max-content minmax(20rem, 30rem) minmax(max-content, 1fr)',
+            lg: 'max-content max-content minmax(16rem, 30rem) minmax(max-content, 1fr) max-content',
           },
           width: '100%',
         })}
@@ -260,6 +260,20 @@ export default function ExplorerHeader({
             ))}
           </Tabs>
         )}
+        <Button
+          component={Link}
+          to="/pages/scenario-data"
+          variant="outlined"
+          sx={{
+            alignSelf: 'center',
+            gridArea: 'data',
+            height: explorerControl.headerHeight,
+            justifySelf: 'end',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          Get the data
+        </Button>
         <Button
           onClick={onTutorialOpen}
           variant="outlined"

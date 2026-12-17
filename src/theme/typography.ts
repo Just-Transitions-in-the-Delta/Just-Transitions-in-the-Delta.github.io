@@ -124,6 +124,14 @@ export const typography = {
     textTransform: 'uppercase',
     color: palette.brand.primaryGreen,
   },
+  // A step's number before a menu heading. Body type, because the heading font's 1 is a bare bar.
+  stepNumber: {
+    fontFamily: fontBody,
+    fontSize: 'clamp(0.8rem, 0.82rem + 0.2vw, 1rem)',
+    fontWeight: 700,
+    lineHeight: 1.2,
+    color: palette.brand.primaryGreen,
+  },
   // The full-screen loading screen's "Loading..." label: the eyebrow's tracking, set larger.
   loaderLabel: {
     fontFamily: fontHeading,
@@ -237,6 +245,8 @@ export const typography = {
     fontWeight: 700,
     lineHeight: 1.2,
   },
+  // The head count inside a circle on the vote map.
+  mapCount: { fontFamily: fontBody, fontSize: '0.94rem', fontWeight: 700, lineHeight: 1 },
   // A lighter qualifier after a TagChip's bold label ("Salmon · juvenile").
   chipQualifier: {
     fontFamily: fontBody,

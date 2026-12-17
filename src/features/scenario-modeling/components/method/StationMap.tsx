@@ -24,7 +24,7 @@ export default function StationMap({ model }: { model: StationModel }) {
     const { signal } = controller
     const request: Promise<FeatureCollection<Point>> =
       model === 'rma'
-        ? fetch(assetUrl('/data/salinity/scenario-explorer/all_386_unique_stations.csv'), {
+        ? fetch(assetUrl('/data/salinity/scenario-explorer/all_387_stations.csv'), {
             signal,
           })
             .then((response) => response.text())
@@ -54,7 +54,7 @@ export default function StationMap({ model }: { model: StationModel }) {
       role="img"
       aria-label={
         model === 'rma'
-          ? 'Map of the San Francisco Bay and Delta showing the 386 RMA stations and the Golden Gate salinity boundary.'
+          ? 'Map of the San Francisco Bay and Delta showing the 387 RMA stations and the Golden Gate salinity boundary.'
           : 'Map of the San Francisco Bay and Delta showing the SCHISM stations, a different set from the RMA stations.'
       }
       sx={{

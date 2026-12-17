@@ -28,6 +28,8 @@ export interface NavItem {
   dropdown?: DropdownItem[]
   /** Replaces the flat `dropdown` with headed groups and nested shortcuts. */
   groups?: DropdownGroup[]
+  /** Numbers the groups' headings (1 ·, 2 ·, …): they are steps to go through in order. */
+  numberedGroups?: boolean
   /** Disabled "coming soon" item — rendered greyed out, not navigable. */
   disabled?: boolean
 }
@@ -78,13 +80,14 @@ export const navItems: NavItem[] = [
   {
     label: 'Future Scenarios',
     caption: 'Explore possible futures, modeling, evaluation, and scenario performance.',
+    numberedGroups: true,
     groups: [
       {
         label: 'Start here',
         featured: true,
         items: [
           {
-            label: 'Choose a Future',
+            label: 'Choose a Future Scenario',
             href: '/scenarios',
             caption:
               'Understand what are current operations, outflow variations, and five adaptation scenarios.',
@@ -92,7 +95,7 @@ export const navItems: NavItem[] = [
         ],
       },
       {
-        label: 'Methods and Results',
+        label: 'Scenario Modeling',
         items: [
           {
             label: 'Where and When Gets Saltier',
@@ -111,6 +114,11 @@ export const navItems: NavItem[] = [
               },
             ],
           },
+        ],
+      },
+      {
+        label: 'Scenario Evaluation',
+        items: [
           {
             label: 'Evaluation Criteria',
             href: '/scenarios/evaluation',
@@ -138,6 +146,11 @@ export const navItems: NavItem[] = [
             href: '/scenarios/ranking/by-criterion',
             caption: 'See how each criterion score is built',
           },
+          {
+            label: 'Vote for your preferred scenario',
+            href: '/scenarios/ranking/vote',
+            caption: 'Pick one, or split your vote across several',
+          },
         ],
       },
     ],
@@ -161,6 +174,11 @@ export const navItems: NavItem[] = [
             label: 'Project Documentation',
             href: '/pages/project-documentation',
             caption: 'Workshop reports, findings and outreach materials',
+          },
+          {
+            label: 'Scenario Modeling Data',
+            href: '/pages/scenario-data',
+            caption: 'Download modeled salinity and temperature data',
           },
           {
             label: 'Service Learning',

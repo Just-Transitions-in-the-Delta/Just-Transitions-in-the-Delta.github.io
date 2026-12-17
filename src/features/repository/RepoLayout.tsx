@@ -1,4 +1,4 @@
-// Shared repository-page shell: navbar, the three-page tabs, the hero, the page body (beside
+// Shared repository-page shell: navbar, the page tabs, the hero, the page body (beside
 // an "On this page" rail when the page has sections) and the footer.
 import type { ReactNode } from 'react'
 import { Container } from '@mui/material'
@@ -13,6 +13,8 @@ interface RepoLayoutProps {
   current: RepoTabKey
   /** A photograph behind the hero. */
   heroImage?: string
+  /** The page's main links, in the hero. */
+  heroActions?: ReactNode
   /** The page's sections, listed in the "On this page" rail. */
   rail?: NavRailItem[]
   children: ReactNode
@@ -23,6 +25,7 @@ export default function RepoLayout({
   lede,
   current,
   heroImage,
+  heroActions,
   rail,
   children,
 }: RepoLayoutProps) {
@@ -30,7 +33,7 @@ export default function RepoLayout({
     <>
       <Navbar />
       <RepoTabs current={current} />
-      <RepoHero title={title} lede={lede} image={heroImage} />
+      <RepoHero title={title} lede={lede} image={heroImage} actions={heroActions} />
       <Container
         component="main"
         maxWidth={false}

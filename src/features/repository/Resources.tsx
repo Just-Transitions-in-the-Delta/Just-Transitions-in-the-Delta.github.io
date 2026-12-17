@@ -1,9 +1,9 @@
 // Repository page for references, research articles, and modeling resources.
-import type { ReactNode } from 'react'
 import { Box, Typography } from '@mui/material'
 import { ActionButton, ScrollReveal, type NavRailItem } from '@/ui'
 import { assetUrl } from '@/utils/baseUrl'
-import { jtSpacing, navigation } from '@/theme'
+import { jtSpacing } from '@/theme'
+import PageSection from './PageSection'
 import RepoLayout from './RepoLayout'
 import ReferenceTable from './ReferenceTable'
 import ArticleAccordion from './ArticleAccordion'
@@ -14,46 +14,6 @@ const rail: NavRailItem[] = [
   { id: 'articles', label: 'Research articles' },
   { id: 'modeling', label: 'Modeling resources' },
 ]
-
-/** One section of the page: a heading, an optional intro, then its content. */
-function PageSection({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id: string
-  title: string
-  intro?: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <Box
-      component="section"
-      id={id}
-      aria-labelledby={`${id}-title`}
-      sx={{
-        scrollMarginTop: `${navigation.pageRailTop}px`,
-        pt: { xs: jtSpacing.section.sm, md: jtSpacing.section.md },
-      }}
-    >
-      <ScrollReveal sx={{ mb: jtSpacing.component.xl }}>
-        <Typography id={`${id}-title`} variant="h2">
-          {title}
-        </Typography>
-        {intro && (
-          <Typography
-            variant="body1"
-            sx={{ mt: jtSpacing.component.md, maxWidth: '70ch', color: 'base.100' }}
-          >
-            {intro}
-          </Typography>
-        )}
-      </ScrollReveal>
-      {children}
-    </Box>
-  )
-}
 
 export default function Resources() {
   return (

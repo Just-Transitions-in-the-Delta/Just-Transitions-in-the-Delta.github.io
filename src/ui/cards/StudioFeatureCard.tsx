@@ -1,8 +1,9 @@
 // A design studio: a raised card with the studio's image and number across the top, then its
-// place, title, summary and a download link.
+// place, title, summary and a link to its file.
 import { Box, Button, Stack, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 import Icon from '../Icon'
+import { linkArrowName, newTabProps } from '../linkTarget'
 import { raisedCardSx } from '../surfaceStyles'
 import { assetUrl } from '@/utils/baseUrl'
 import { jtSpacing } from '@/theme'
@@ -14,8 +15,8 @@ export interface StudioFeatureCardProps {
   image: string
   imageAlt: string
   place?: string
-  actionLabel?: string
-  actionHref?: string
+  /** The studio's file. A download gets ↓; a view opens the file's own page. */
+  action?: { label: string; kind: 'download' | 'view'; href?: string }
 }
 
 export default function StudioFeatureCard({
@@ -25,9 +26,9 @@ export default function StudioFeatureCard({
   image,
   imageAlt,
   place,
-  actionLabel,
-  actionHref = '#',
+  action,
 }: StudioFeatureCardProps) {
+  const arrow = action?.kind === 'download' ? 'arrow-down' : linkArrowName(action?.href)
   return (
     <Box component="article" sx={raisedCardSx}>
       {/* The studio's image, its number over a shade at the foot */}
@@ -72,7 +73,7 @@ export default function StudioFeatureCard({
         </Typography>
       </Box>
 
-      {/* Place, title, summary and the download */}
+      {/* Place, title, summary and the file */}
       <Stack spacing={jtSpacing.gap.sm} sx={{ flex: 1, p: jtSpacing.component.lg }}>
         {place && (
           <Typography variant="eyebrow" component="p" sx={{ color: 'primary.main' }}>
@@ -85,16 +86,17 @@ export default function StudioFeatureCard({
         <Typography variant="body1" sx={{ color: 'base.100', maxWidth: '52ch' }}>
           {body}
         </Typography>
-        {actionLabel && (
+        {action?.href && (
           // Pinned to the card's foot, with clear space above it
           <Box sx={{ mt: 'auto', pt: jtSpacing.component.md }}>
             <Button
               component="a"
-              href={actionHref}
+              href={action.href}
+              {...(action.kind === 'view' && newTabProps(action.href))}
               variant="contained"
-              endIcon={<Icon name="arrow-down" size={18} />}
+              endIcon={arrow && <Icon name={arrow} size={18} />}
             >
-              {actionLabel}
+              {action.label}
             </Button>
           </Box>
         )}

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from '../features/home/HomePage'
 import ProjectDocumentation from '../features/repository/ProjectDocumentation'
 import Resources from '../features/repository/Resources'
+import ScenarioData from '../features/repository/ScenarioData'
 import ServiceLearning from '../features/repository/ServiceLearning'
 import ScenarioPlanningPage from '../features/background/ScenarioPlanningPage'
 import AboutPage from '../features/background/AboutPage'
@@ -20,6 +21,7 @@ const UpstreamRestorationPage = lazy(() => import('../features/watershed/Upstrea
 const CoDesignDashboard = lazy(() => import('../features/co-design/CoDesignDashboard'))
 const CriterionPage = lazy(() => import('../features/scenario-methodology/CriterionPage'))
 const RankingPage = lazy(() => import('../features/scenario-ranking/RankingPage'))
+const VotePage = lazy(() => import('../features/scenario-ranking/VotePage'))
 const EvaluationPage = lazy(() => import('../features/scenario-methodology/EvaluationPage'))
 const FamiliesPage = lazy(() => import('../features/scenario-methodology/FamiliesPage'))
 const GovernancePage = lazy(() => import('../features/governance/GovernancePage'))
@@ -39,9 +41,11 @@ export default function AppRouter() {
       <Route path="/scenarios/evaluation/families" element={deferred(<FamiliesPage />)} />
       <Route path="/scenarios/evaluation/:teamId" element={deferred(<CriterionPage />)} />
       <Route path="/scenarios/ranking" element={deferred(<RankingPage />)} />
+      <Route path="/scenarios/ranking/vote" element={deferred(<VotePage />)} />
       <Route path="/scenarios/ranking/:view" element={deferred(<RankingPage />)} />
       <Route path="/scenarios/:scenarioSlug" element={<StoryPage />} />
       <Route path="/pages/project-documentation" element={<ProjectDocumentation />} />
+      <Route path="/pages/scenario-data" element={<ScenarioData />} />
       <Route path="/pages/service-learning" element={<ServiceLearning />} />
       <Route path="/pages/resources" element={<Resources />} />
       <Route path="/pages/scenario-planning" element={<ScenarioPlanningPage />} />

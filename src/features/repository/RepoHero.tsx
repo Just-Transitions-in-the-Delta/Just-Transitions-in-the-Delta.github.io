@@ -11,10 +11,12 @@ interface RepoHeroProps {
   lede: string
   /** A photograph behind the title, shaded so the text stays readable. */
   image?: string
+  /** The page's main links, under the lede. */
+  actions?: ReactNode
 }
 
-/** Shared chrome across all three repository pages. */
-export default function RepoHero({ title, lede, image }: RepoHeroProps) {
+/** Shared chrome across all four repository pages. */
+export default function RepoHero({ title, lede, image, actions }: RepoHeroProps) {
   return (
     <Box
       component="header"
@@ -60,6 +62,7 @@ export default function RepoHero({ title, lede, image }: RepoHeroProps) {
           >
             {lede}
           </Typography>
+          {actions && <Box sx={{ mt: jtSpacing.component.lg }}>{actions}</Box>}
         </ScrollReveal>
       </Container>
     </Box>

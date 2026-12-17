@@ -42,7 +42,7 @@ export default function StudioShowcase() {
               body={studio.desc}
               image={studio.img}
               imageAlt={`${studio.title}, ${studio.place}`}
-              actionLabel="Download"
+              action={studio.file}
             />
           </ScrollReveal>
         ))}

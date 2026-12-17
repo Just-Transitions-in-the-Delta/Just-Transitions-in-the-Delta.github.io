@@ -3,42 +3,44 @@ import { TEAM_NAMES } from '../names'
 import { publishedScoresSource } from './publishedScores'
 import type { Criterion } from './types'
 
-const recreationNoCriterionScore = {
-  score: null,
-  summary:
-    'Recreation publishes a Delta-wide salinity score for each activity rather than one criterion score.',
-}
 const recreationRule =
-  'One point per percentage point of days over the activity’s salinity threshold, against Business as Usual.'
+  'Each criterion score is the rounded mean of five metrics, with habitat restoration counted twice. The same scores apply with 2 feet of sea-level rise.'
 
-/** Delta-wide, whole-run salinity scores: day use & boating, birding, waterfowl hunting, angling. */
-function recreationMetrics(
-  [dayUse, birding, hunting, angling]: [number, number, number, number],
-  temperature: { finding: string; score: number | null },
-) {
-  const activity = (name: string, threshold: string, score: number) => ({
-    name,
-    finding:
-      score === 0
-        ? `No change in days over ${threshold}.`
-        : `About ${-score} percentage point${score === -1 ? '' : 's'} more days over ${threshold}.`,
-    score,
-  })
+/** The team's published scores, the same ones the ranking page shows. Salinity and temperature score 0 throughout. */
+function recreationMetrics({
+  restoration,
+  infrastructure,
+}: {
+  restoration: { finding: string; score: number }
+  infrastructure: { finding: string; score: number }
+}) {
   return [
-    activity('Day use & boating', '1,000 µS/cm', dayUse),
-    activity('Birding', '2,640 µS/cm', birding),
-    activity('Waterfowl hunting', '3,600 µS/cm', hunting),
-    activity('Angling', '9,130 µS/cm', angling),
-    { name: 'Water temperature', ...temperature },
+    {
+      name: 'Salinity stress',
+      finding: 'Changes are negligible across the Delta as a whole.',
+      score: 0,
+    },
+    {
+      name: 'Water temperature stress',
+      finding: 'Changes are negligible across the Delta as a whole.',
+      score: 0,
+    },
+    { name: 'Habitat restoration', ...restoration },
+    {
+      name: 'Recreation economy',
+      finding:
+        restoration.score === 0
+          ? 'No change, because no habitat is restored.'
+          : 'Restored habitat adds recreation value each year.',
+      score: restoration.score,
+    },
+    { name: 'Infrastructure impact', ...infrastructure },
   ]
 }
-const recreationTemperatureUnchanged = {
-  finding: 'No change in days over any activity’s temperature threshold.',
+const recreationNoRestoration = { finding: 'No habitat is restored.', score: 0 }
+const recreationNoInfrastructure = {
+  finding: 'No built changes that affect access to recreation.',
   score: 0,
-}
-const recreationNoTemperatureRun = {
-  finding: 'No temperature run for this scenario.',
-  score: null,
 }
 
 export const recreation: Criterion = {
@@ -352,29 +354,51 @@ export const recreation: Criterion = {
     source: `${publishedScoresSource} ${recreationRule}`,
     findings: {
       'eco-machine': {
-        headline: 'Slightly saltier for anglers, birders, and hunters',
-        metrics: recreationMetrics([0, -1, -1, -2], recreationTemperatureUnchanged),
-        overall: recreationNoCriterionScore,
+        headline: 'Restored habitat improves recreation',
+        metrics: recreationMetrics({
+          restoration: { finding: 'Restores Suisun Marsh and Franks Tract.', score: 3 },
+          infrastructure: recreationNoInfrastructure,
+        }),
+        overall: { score: 2, summary: 'Better than Business as Usual' },
       },
       'new-green-watershed': {
-        headline: 'Slightly saltier for anglers, birders, and hunters',
-        metrics: recreationMetrics([0, -1, -1, -2], recreationTemperatureUnchanged),
-        overall: recreationNoCriterionScore,
+        headline: 'The largest gains, from the most restored habitat',
+        metrics: recreationMetrics({
+          restoration: { finding: 'Restores the most habitat of any scenario.', score: 5 },
+          infrastructure: recreationNoInfrastructure,
+        }),
+        overall: { score: 3, summary: 'The highest score of any adaptation scenario' },
       },
       'bolster-and-fortify': {
-        headline: 'No change in recreation conditions',
-        metrics: recreationMetrics([0, 0, 0, 0], recreationTemperatureUnchanged),
-        overall: recreationNoCriterionScore,
+        headline: 'Gates around Franks Tract make boating harder',
+        metrics: recreationMetrics({
+          restoration: recreationNoRestoration,
+          infrastructure: {
+            finding: 'Salinity gates block boaters’ access when they are closed.',
+            score: -1,
+          },
+        }),
+        overall: { score: -1, summary: 'Slightly worse than Business as Usual' },
       },
       'calling-on-reserves': {
-        headline: 'Saltier for every activity, most of all angling',
-        metrics: recreationMetrics([-2, -2, -2, -4], recreationNoTemperatureRun),
-        overall: recreationNoCriterionScore,
+        headline: 'No change in recreation conditions',
+        metrics: recreationMetrics({
+          restoration: recreationNoRestoration,
+          infrastructure: recreationNoInfrastructure,
+        }),
+        overall: { score: 0, summary: 'No change from Business as Usual' },
       },
       'a-tunnel': {
-        headline: 'The largest salinity losses for every activity',
-        metrics: recreationMetrics([-4, -4, -3, -5], recreationNoTemperatureRun),
-        overall: recreationNoCriterionScore,
+        headline: 'Construction disrupts recreation and Delta towns',
+        metrics: recreationMetrics({
+          restoration: recreationNoRestoration,
+          infrastructure: {
+            finding:
+              'Noise, traffic and displaced activities would affect recreation and local towns.',
+            score: -3,
+          },
+        }),
+        overall: { score: -1, summary: 'Slightly worse than Business as Usual' },
       },
     },
   },

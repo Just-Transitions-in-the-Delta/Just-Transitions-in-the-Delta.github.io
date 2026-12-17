@@ -1,4 +1,4 @@
-// The strip under the navbar that switches between the three repository pages: numbered
+// The strip under the navbar that switches between the four repository pages: numbered
 // segments, the current one filled green (the same pattern as the scenario story tabs).
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,7 +6,7 @@ import { Box, Container, Typography } from '@mui/material'
 import { jtSpacing, navigation } from '@/theme'
 import { focusRing } from '@/ui/focusRing'
 
-export type RepoTabKey = 'docs' | 'learning' | 'resources'
+export type RepoTabKey = 'docs' | 'data' | 'learning' | 'resources'
 
 const REPO_TABS: { n: string; label: string; shortLabel: string; to: string; key: RepoTabKey }[] = [
   {
@@ -18,13 +18,20 @@ const REPO_TABS: { n: string; label: string; shortLabel: string; to: string; key
   },
   {
     n: '02',
+    label: 'Scenario Modeling Data',
+    shortLabel: 'Data',
+    to: '/pages/scenario-data',
+    key: 'data',
+  },
+  {
+    n: '03',
     label: 'Service Learning',
     shortLabel: 'Learning',
     to: '/pages/service-learning',
     key: 'learning',
   },
   {
-    n: '03',
+    n: '04',
     label: 'References & Resources',
     shortLabel: 'References',
     to: '/pages/resources',
@@ -32,7 +39,7 @@ const REPO_TABS: { n: string; label: string; shortLabel: string; to: string; key
   },
 ]
 
-/** Top-level switcher linking the three repository pages. */
+/** Top-level switcher linking the four repository pages. */
 export default function RepoTabs({ current }: { current: RepoTabKey }) {
   const stripRef = useRef<HTMLDivElement>(null)
 

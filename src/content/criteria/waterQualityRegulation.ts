@@ -138,8 +138,7 @@ export const waterQualityRegulation: Criterion = {
       steps: [],
     },
     components: {
-      intro:
-        'Both metrics use the same nine D-1641 compliance stations in four groups, see above.',
+      intro: 'Both metrics use the same nine D-1641 compliance stations in four groups, see above.',
       items: [
         {
           name: salinityMetric,
@@ -157,7 +156,7 @@ export const waterQualityRegulation: Criterion = {
           method: [
             'Compute daily average EC values for each station.',
             'For each station, calculate the average EC for the scenario and its Business as Usual baseline. Compare those two averages to find the scenario’s percentage change in salinity.',
-            'For each station group, average the percentage changes across its stations separately for water year 2019 (October 2018–September 2019; dry year) and water year 2020 (October 2019–September 2020; wet year). Then average the two yearly results, giving the wet and dry years equal weight.',
+            'For each station group, average the percentage changes across its stations separately for water year 2019 (October 2018–September 2019; wet year) and water year 2020 (October 2019–September 2020; dry year). Then average the two yearly results, giving the wet and dry years equal weight.',
             'Use the intervals below to turn each objective’s percentage change into a score. Lower salinity receives a positive score. Average the scores across four groups to obtain the final Salinity change score for a scenario.',
           ],
           tables: [
@@ -196,8 +195,7 @@ export const waterQualityRegulation: Criterion = {
           ],
           tables: [
             {
-              caption:
-                'The tested D-1641 objectives',
+              caption: 'The tested D-1641 objectives',
               defaultOpen: true,
               columns: ['Group', 'Where', 'Objective', 'When it applies'],
               rows: [

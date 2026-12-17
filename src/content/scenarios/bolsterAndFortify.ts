@@ -8,6 +8,8 @@ export const bolsterAndFortify: ScenarioContent = {
   image: '/images/places/suisun-gates-sunset.webp',
   summary:
     'Engineered gates and reinforced levees create a more controlled and reliable freshwater corridor through the Delta connected to the southern pumping plants.',
+  shortSummary:
+    'Reinforcing levees and adding gates to protect a freshwater corridor through the Delta.',
   story: [
     {
       role: 'motivation',

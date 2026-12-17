@@ -1,16 +1,10 @@
 /* Project Documentation & Reports — content ported verbatim from the
-   design handoff (repo-docs.jsx `DOC_YEARS`). Action hrefs are
-   placeholders (`#`) until real PDFs/URLs are wired in. */
+   design handoff (repo-docs.jsx `DOC_YEARS`). Where each file is kept is
+   set with the helpers in documentLinks.ts. */
+import { onBox } from './documentLinks'
+import type { DocumentLink } from './documentLinks'
 
 const IMG = '/images/repo/'
-
-export type DocActionKind = 'dl' | 'view' | 'multi'
-
-export interface DocAction {
-  label: string
-  kind: DocActionKind
-  href?: string
-}
 
 export interface DocItem {
   badge: string
@@ -19,7 +13,7 @@ export interface DocItem {
   /** Solid-green title cover instead of an image (e.g. Executive Summary). */
   green?: boolean
   desc: string
-  actions: DocAction[]
+  actions: DocumentLink[]
 }
 
 export interface Workshop {
@@ -57,7 +51,7 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Full Report',
             img: IMG + 'report-cover.png',
             desc: 'Complete workshop documentation and summary of tribal feedback and findings.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659123575728')],
           },
         ],
       },
@@ -73,21 +67,21 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Executive Summary',
             green: true,
             desc: 'High-level overview of workshop findings and scenario rankings.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659381381332')],
           },
           {
             badge: 'Report',
             title: 'Full Report',
             img: IMG + 'report-cover.png',
             desc: 'Complete workshop documentation and summary of public feedback and findings.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659336669754')],
           },
           {
             badge: 'Appendix',
             title: 'Appendix',
             img: IMG + 'watershed.png',
             desc: 'Resources and tools utilized in the public workshop and exhibition.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659360811566')],
           },
         ],
       },
@@ -108,7 +102,7 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Full Report',
             img: IMG + 'report-cover.png',
             desc: 'Complete workshop documentation and summary of public feedback and findings.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659357730219')],
           },
         ],
       },
@@ -124,13 +118,14 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Executive Summary',
             green: true,
             desc: 'High-level overview of workshop findings and scenario rankings.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659371634954')],
           },
           {
             badge: 'Recording',
             title: 'Plenary Session Live Recording',
             img: IMG + 'plenary.png',
             desc: 'Research team presentation with interview and scenario overviews.',
+            // The recording is on Google Drive but not shared publicly; add its link once it is.
             actions: [{ label: 'View', kind: 'view' }],
           },
           {
@@ -138,31 +133,28 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Full Report',
             img: IMG + 'report-cover.png',
             desc: 'Complete workshop summary of findings and documentation.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659359608566')],
           },
           {
             badge: 'Workbooks',
             title: 'Breakout Session Workbooks',
             img: IMG + 'workbook.png',
             desc: 'Scanned copies of the breakout sessions workbook results (distilled in full report).',
-            actions: [
-              { label: 'Group 1.A', kind: 'multi' },
-              { label: 'Group 1.B', kind: 'multi' },
-            ],
+            actions: [onBox('2659340368487', 'Group 1.A'), onBox('2659372326514', 'Group 1.B')],
           },
           {
             badge: 'Slides',
             title: 'Presentation Slides',
             img: IMG + 'project-goals.png',
             desc: 'Introduction to the project objectives and workshop goals.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659373490736')],
           },
           {
             badge: 'Slides',
             title: 'Interview Presentation Slides',
             img: IMG + 'interview.png',
             desc: 'Extensive summary analysis of responses from the initial interviews.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659338712782')],
           },
         ],
       },
@@ -182,14 +174,14 @@ export const DOC_YEARS: DocYear[] = [
             title: 'Project Brochure',
             img: IMG + 'brochure.png',
             desc: 'Overview of the Just Transitions project and core objectives.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659334550473')],
           },
           {
             badge: 'Fact Sheet',
             title: 'Fact Sheet',
             img: IMG + 'factsheet.png',
             desc: 'The drivers of change and management strategies in the Delta.',
-            actions: [{ label: 'Download', kind: 'dl' }],
+            actions: [onBox('2659334788709')],
           },
         ],
       },

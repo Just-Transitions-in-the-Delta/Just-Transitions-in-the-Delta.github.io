@@ -335,13 +335,14 @@ export const ecology: Criterion = {
         overall: ecologyNoCriterionScore,
       },
       'a-tunnel': {
-        headline: 'No habitat change; species suitability not modeled',
+        headline: 'No habitat change; affects the most species',
         metrics: [
           { name: 'Landscape', finding: ecologyNoAcreage, score: 0 },
           { name: 'Food webs', finding: ecologyNoAcreage, score: 0 },
           {
             name: 'Species suitability',
-            finding: 'Not modeled for A Tunnel.',
+            finding:
+              'Less suitable for juvenile longfin smelt and the undesirable overbite clam; more suitable for the undesirable Brazilian waterweed and largemouth bass in 2020. Mixed results for juvenile Chinook salmon across the two years.',
             score: null,
           },
         ],

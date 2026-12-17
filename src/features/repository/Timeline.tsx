@@ -222,11 +222,7 @@ function WorkshopRow({
                 coverLabel={workshop.title}
                 description={doc.desc}
                 titleComponent="h4"
-                actions={doc.actions.map((action) => ({
-                  label: action.label,
-                  href: action.href,
-                  kind: action.kind === 'view' ? 'view' : 'download',
-                }))}
+                actions={doc.actions}
               />
             </ScrollReveal>
           ))}

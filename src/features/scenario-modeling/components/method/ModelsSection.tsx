@@ -15,7 +15,7 @@ const models = [
     name: 'RMA Bay-Delta',
     runs: 'adaptation scenarios',
     stationNote:
-      'RMA output is sampled at 386 stations spread across the Bay and the Delta. Its salinity boundary is at the Golden Gate, where ocean salinity enters the model.',
+      'RMA output is sampled at 387 stations spread across the Bay and the Delta. Its salinity boundary is at the Golden Gate, where ocean salinity enters the model.',
   },
 ] as const
 

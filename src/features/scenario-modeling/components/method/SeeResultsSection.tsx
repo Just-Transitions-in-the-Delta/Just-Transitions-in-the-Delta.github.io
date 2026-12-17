@@ -1,11 +1,11 @@
-import { Box, Typography } from '@mui/material'
+import { Box, Stack, Typography } from '@mui/material'
 import { jtSpacing } from '@/theme'
 import { ActionButton } from '@/ui'
 import { fullBleedBand } from '@/ui/surfaceStyles'
 import SaltierFresherTitle from '../shared/SaltierFresherTitle'
 import { textMaxWidth } from '../shared/sectionStyles'
 
-/** The method page's close: back to the results these models produce. */
+/** The method page's close: back to the results these models produce, or on to the data. */
 export default function SeeResultsSection() {
   return (
     <Box
@@ -33,11 +33,15 @@ export default function SeeResultsSection() {
         Each run is read against its baseline to show which places get saltier or fresher, and in
         which seasons and water years.
       </Typography>
-      <ActionButton
-        label="See the results"
-        href="/scenarios/modeling"
-        sx={{ mt: jtSpacing.component.lg }}
-      />
+      <Stack
+        direction="row"
+        useFlexGap
+        spacing={2}
+        sx={{ mt: jtSpacing.component.lg, flexWrap: 'wrap' }}
+      >
+        <ActionButton label="See the results" href="/scenarios/modeling" />
+        <ActionButton label="Get the data" href="/pages/scenario-data" variant="outlined" />
+      </Stack>
     </Box>
   )
 }

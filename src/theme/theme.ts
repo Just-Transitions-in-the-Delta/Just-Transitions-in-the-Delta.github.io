@@ -98,7 +98,7 @@ export const navigation = {
   panelBorder: `1px solid ${palette.translucent.primaryGreen}`,
   panelRadius: '8px',
   /** A grouped dropdown (headed sections, captions, nested shortcuts) needs a wider panel. */
-  groupedPanelWidth: { min: 400, max: 440 },
+  groupedPanelWidth: { min: 400, max: 500 },
   dropdownShadow: `0 20px 48px ${palette.translucent.cardShadow}`,
   /** The mobile menu's layer: just under the navbar, which the theme pins at 99 (MuiAppBar). */
   mobileMenuZIndex: 98,
@@ -255,6 +255,102 @@ export const ranking = {
     equal: `${rankWidth.sm} minmax(0, 1fr)`,
     /** The phone sheet's top three: rank · scenario · move · score, one track for every row. */
     topThree: `2.25rem minmax(0, 1fr) 2.5rem 2rem`,
+  },
+  /**
+   * The public vote: a jar of fresh water (ten parts) poured into one tank per scenario. Water
+   * and glass are the salinity teal; controls are the brand green. In the results, green water
+   * is the most: the leading future, and the places it won on the map. Sizes are px.
+   */
+  vote: {
+    /**
+     * The jar panel and the ballot cards. Below lg the panel spans the top, laid out in a row
+     * from sm; from lg it stands in its own column beside the cards and stays in view.
+     */
+    layout: {
+      xs: 'minmax(0, 1fr)',
+      lg: '320px minmax(0, 1fr)',
+      xl: '340px minmax(0, 1fr)',
+      xxl: '380px minmax(0, 1fr)',
+    },
+    /** Six cards in even rows at every size: 1, 2, 3, then 2 beside the panel, then 3. */
+    cardColumns: {
+      xs: 'minmax(0, 1fr)',
+      sm: 'repeat(2, minmax(0, 1fr))',
+      md: 'repeat(3, minmax(0, 1fr))',
+      lg: 'repeat(2, minmax(0, 1fr))',
+      xl: 'repeat(3, minmax(0, 1fr))',
+    },
+    /** The sent panel's columns while it spans the top (sm to lg): your split, then everyone's. */
+    sentColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', lg: 'minmax(0, 1fr)' },
+    checkIcon: 28,
+    /** The jar's controls beside it, when the panel spans the top: kept to a readable width. */
+    controlsMaxWidth: 440,
+    /** The story photo across the top of a ballot card. */
+    imageRatio: '4 / 3',
+    /** Lines of room every summary keeps, so the story links across a row line up. */
+    summaryLines: 3,
+    jar: { width: 180, height: 220, radius: '24px 24px 36px 36px' },
+    neck: { width: 96, height: 20, radius: '6px 6px 0 0' },
+    tank: { height: 112, radius: '4px 4px 16px 16px' },
+    /** Above this share of a tank, your pour's label hangs under its line instead of over it. */
+    markerLabelFlip: 0.6,
+    glass: 'rgba(119,214,215,0.5)',
+    glassWidth: 2,
+    /** The ripple on a water surface. */
+    waveHeight: 10,
+    /** Your pour, drawn over the public water after voting. */
+    marker: { width: 2, style: 'dashed' },
+    /** A row of "How you split your jar". */
+    splitBar: { height: 6, radius: 3 },
+    /** The results key's water swatch and dashed-line sample. */
+    legend: { swatchWidth: 18, swatchHeight: 12, lineWidth: 22 },
+    stepButton: { height: 44 },
+    /** The comment box opens at this many lines; the zipcode field is as wide as it needs. */
+    details: { commentRows: 3, zipcodeWidth: 130 },
+    /**
+     * After voting: the six tanks in a row over a full-width map. The visitor's vote and the
+     * comments share the column beside them from lg, the comments taking the height left over.
+     */
+    results: {
+      areas: {
+        xs: '"summary" "results" "comments"',
+        lg: '"summary results" "comments results"',
+      },
+      rows: { lg: 'auto minmax(320px, 1fr)' },
+      tileColumns: {
+        xs: 'repeat(2, minmax(0, 1fr))',
+        sm: 'repeat(3, minmax(0, 1fr))',
+        md: 'repeat(6, minmax(0, 1fr))',
+      },
+      tankHeight: 64,
+      /** Wide enough for the picked tile's outline to show beside the green one. */
+      tileBorder: 2,
+    },
+    places: {
+      mapHeight: { xs: 420, sm: 520, lg: 600, xl: 640 },
+      /**
+       * A place's circle: its width, from few voters to the most, and the icon over its count.
+       * Circles whose middles would be closer than `merge` are drawn as one.
+       */
+      circle: {
+        wide: { min: 44, max: 64, icon: 15, gap: 4, merge: 42 },
+        phone: { min: 36, max: 42, icon: 12, gap: 2, merge: 32 },
+      },
+      /** The circle and the icon in the key under the map. */
+      keyCircle: 16,
+      /**
+       * The list: over the map's left side on windows this wide, ending above Mapbox's logo;
+       * under the map below that, in two columns where they fit.
+       */
+      list: { overFrom: 1400, inset: 16, width: 336, logoClearance: 32, twoColumnsFrom: 560 },
+      /** Labels keep off the zoom buttons. */
+      zoomButtons: { width: 52, height: 80 },
+      /** A label's distance from its circle, its padding, and the room per line and character. */
+      label: { gap: 8, paddingX: 12, paddingY: 8, line: 18, character: 7.5 },
+      /** Comments shown before "Show all" below lg; from lg the whole list scrolls. */
+      commentsFirst: 5,
+    },
+    motion: { drainSeconds: 0.45, riseSeconds: 0.6 },
   },
 } as const
 

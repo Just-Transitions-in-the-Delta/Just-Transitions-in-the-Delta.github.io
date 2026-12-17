@@ -40,6 +40,8 @@ export const slrScenarioSlugs = [
   'eco-machine',
   'new-green-watershed',
   'bolster-and-fortify',
+  'calling-on-reserves',
+  'a-tunnel',
 ] as const
 
 export type { ChapterRole, ScenarioChapter, ScenarioContent, StoryPhoto } from './types'
