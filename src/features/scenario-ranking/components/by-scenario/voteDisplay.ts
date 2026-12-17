@@ -7,7 +7,7 @@ import { ranking } from '@/theme'
 
 /**
  * Business as Usual leads the ballot, as the future the others are measured against. Its
- * story page is not part of the vote, so its card's story link stays disabled.
+ * story page is not part of the vote, so its card has no story link.
  */
 export const BALLOT: readonly VoteKey[] = ['bau', ...VOTE_KEYS.filter((key) => key !== 'bau')]
 

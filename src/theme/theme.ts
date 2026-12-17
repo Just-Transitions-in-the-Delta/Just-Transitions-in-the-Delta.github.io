@@ -263,42 +263,46 @@ export const ranking = {
    * is the most: the leading future, and the places it won on the map. Sizes are px.
    */
   vote: {
-    /**
-     * The jar panel and the ballot cards. Below lg the panel spans the top, laid out in a row
-     * from sm; from lg it stands in its own column beside the cards and stays in view.
-     */
+    /** The results: the visitor's vote, then everyone's, side by side from lg. */
     layout: {
       xs: 'minmax(0, 1fr)',
       lg: '320px minmax(0, 1fr)',
       xl: '340px minmax(0, 1fr)',
       xxl: '380px minmax(0, 1fr)',
     },
-    /** Six cards in even rows at every size: 1, 2, 3, then 2 beside the panel, then 3. */
+    /**
+     * While voting, the jar stands beside the ballot from lg and stays in view. Below lg it is a
+     * bar that keeps to the bottom of the window until the last card has passed.
+     */
+    ballotLayout: {
+      lg: '264px minmax(0, 1fr)',
+      xl: '300px minmax(0, 1fr)',
+      xxl: '340px minmax(0, 1fr)',
+    },
+    /** Six cards in even rows at every size; from lg all six fit in a window about 900 tall. */
     cardColumns: {
       xs: 'minmax(0, 1fr)',
       sm: 'repeat(2, minmax(0, 1fr))',
       md: 'repeat(3, minmax(0, 1fr))',
-      lg: 'repeat(2, minmax(0, 1fr))',
-      xl: 'repeat(3, minmax(0, 1fr))',
     },
     /** The sent panel's columns while it spans the top (sm to lg): your split, then everyone's. */
     sentColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', lg: 'minmax(0, 1fr)' },
     checkIcon: 28,
-    /** The jar's controls beside it, when the panel spans the top: kept to a readable width. */
-    controlsMaxWidth: 440,
-    /** The story photo across the top of a ballot card. */
-    imageRatio: '4 / 3',
-    /** Lines of room every summary keeps, so the story links across a row line up. */
-    summaryLines: 3,
+    /** Below lg, the form after the last card: the fields, then Send. */
+    sendColumns: { xs: 'minmax(0, 1fr)', sm: 'minmax(0, 3fr) minmax(0, 2fr)' },
+    /** A card's photo: a thumbnail beside the name on phones, a strip across the top from sm. */
+    photo: { thumbnail: 84, height: { sm: 130, md: 100, lg: 112, xxl: 160 } },
     /** The jar's drawing: its outline, the light on its side and on the water's surface. */
     jar: {
-      width: 180,
-      height: 238,
+      width: 168,
+      /** In the bar below lg, and over the fields once it is empty. */
+      smallWidth: 42,
+      ratio: '200 / 264',
       glass: 'rgba(190,236,236,0.8)',
       shine: 'rgba(255,255,255,0.55)',
       surface: 'rgba(255,255,255,0.35)',
     },
-    tank: { height: 112, radius: '4px 4px 16px 16px' },
+    tank: { height: { xs: 52, sm: 64, xxl: 88 }, radius: '4px 4px 16px 16px' },
     /** Above this share of a tank, your pour's label hangs under its line instead of over it. */
     markerLabelFlip: 0.6,
     glass: 'rgba(119,214,215,0.5)',
@@ -311,7 +315,7 @@ export const ranking = {
     splitBar: { height: 6, radius: 3 },
     /** The results key's water swatch and dashed-line sample. */
     legend: { swatchWidth: 18, swatchHeight: 12, lineWidth: 22 },
-    stepButton: { height: 44 },
+    stepButton: { size: 44 },
     /** The comment box opens at this many lines; the zipcode field is as wide as it needs. */
     details: { commentRows: 3, zipcodeWidth: 130 },
     /**

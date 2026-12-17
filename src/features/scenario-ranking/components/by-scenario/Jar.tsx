@@ -6,7 +6,7 @@ import { VOTE_POINTS } from '../../model/votes'
 
 const { vote } = ranking
 
-// Drawn in a 200 × 264 box: an open mouth with a rolled lip, a threaded neck, then shoulders
+// Drawn in a 200 × 264 box: an open mouth with a rolled lip, a plain neck, then shoulders
 // widening into the body.
 const BODY =
   'M54 34 V58 C54 74 20 76 20 106 V226 Q20 254 50 254 H150 Q180 254 180 226 V106 C180 76 146 74 146 58 V34'
@@ -19,7 +19,7 @@ const FULL_LINE = 108
 const FLOOR = 247
 
 /** The jar of fresh water, seen from slightly above, holding the parts not yet poured. */
-export default function Jar({ left }: { left: number }) {
+export default function Jar({ left, small = false }: { left: number; small?: boolean }) {
   const inside = useId()
   const reduceMotion = useReducedMotion()
   const waterLine = FLOOR - (FLOOR - FULL_LINE) * (left / VOTE_POINTS)
@@ -32,11 +32,11 @@ export default function Jar({ left }: { left: number }) {
       sx={{
         display: 'block',
         flexShrink: 0,
-        width: vote.jar.width,
-        height: vote.jar.height,
+        width: small ? vote.jar.smallWidth : vote.jar.width,
+        aspectRatio: vote.jar.ratio,
         fill: 'none',
         strokeLinecap: 'round',
-        '& .glass': { stroke: vote.jar.glass, strokeWidth: 2.5 },
+        '& .glass': { stroke: vote.jar.glass, strokeWidth: small ? 6 : 2.5 },
         '& .dark': { fill: (theme) => theme.palette.base[900] },
         '& .shine': { stroke: vote.jar.shine, strokeWidth: 5 },
       }}
@@ -62,10 +62,9 @@ export default function Jar({ left }: { left: number }) {
         </Box>
       </g>
       <path className="glass" d={BODY} />
-      <path className="glass" d="M54 46 Q100 60 146 50 M54 58 Q100 72 146 62" />
       <path className="glass dark" d="M48 18 V28 C48 42 152 42 152 28 V18" />
       <ellipse className="glass dark" cx="100" cy="18" rx="52" ry="10" />
-      <path className="shine" d="M38 122 V196 M38 212 V218" />
+      {!small && <path className="shine" d="M38 122 V196 M38 212 V218" />}
     </Box>
   )
 }

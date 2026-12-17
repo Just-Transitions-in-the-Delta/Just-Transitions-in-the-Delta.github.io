@@ -1,7 +1,7 @@
 import AddRoundedIcon from '@mui/icons-material/AddRounded'
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded'
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded'
-import { Box, Button, ButtonBase, Stack, Typography } from '@mui/material'
+import { Box, Button, ButtonBase, Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -9,7 +9,6 @@ import { adaptationScenarios, baseline } from '@/content/scenarios'
 import { scenarioSlug } from '@/content/names'
 import { jtSpacing, navigation, ranking } from '@/theme'
 import { ActionButton, TextLink } from '@/ui'
-import { textLinkSx } from '@/ui/actionStyles'
 import { focusRing } from '@/ui/focusRing'
 import { borderedPanelSx, raisedCardSx } from '@/ui/surfaceStyles'
 import { assetUrl } from '@/utils/baseUrl'
@@ -49,7 +48,7 @@ const storyBySlug = Object.fromEntries(
   [baseline, ...adaptationScenarios].map((story) => [story.slug, story]),
 )
 
-/** Business as Usual has no story page in the vote, so its card's link stays disabled. */
+/** Business as Usual has no story page in the vote, so its card has no link. */
 const NO_STORY: ReadonlySet<VoteKey> = new Set<VoteKey>(['bau'])
 
 /** The ranking's criteria in a sentence: "Ecology, …, and Economy". */
@@ -129,20 +128,10 @@ function TankReading({ parts }: { parts: number }) {
   )
 }
 
-/**
- * The jar while pouring: the water left, the count, the optional fields and the two actions. Spanning the top
- * (sm to lg) it lies in a row, the jar beside its controls; in its own column it stacks.
- */
-function JarPanel({
-  left,
-  status,
-  details,
-  zipcodeError,
-  onDetails,
-  onZipcodeBlur,
-  onSend,
-  onReset,
-}: {
+/** Where the small-screen jar bar leads once the jar is empty. */
+const SEND_ID = 'vote-send'
+
+interface JarControls {
   left: number
   status: 'idle' | 'sending' | 'error'
   details: VoteDetails
@@ -151,93 +140,231 @@ function JarPanel({
   onZipcodeBlur: () => void
   onSend: () => void
   onReset: () => void
-}) {
+}
+
+function PartsLeft({ left }: { left: number }) {
   return (
     <Stack
-      direction={{ xs: 'column', sm: 'row', lg: 'column' }}
-      spacing={jtSpacing.gap.lg}
-      sx={{ alignItems: { xs: 'center', sm: 'flex-start', lg: 'stretch' } }}
+      direction="row"
+      spacing={jtSpacing.gap.xs}
+      sx={{ alignItems: 'baseline', whiteSpace: 'nowrap' }}
+      aria-live="polite"
     >
-      <Stack spacing={jtSpacing.gap.md} sx={{ alignItems: 'center' }}>
-        <Typography
-          variant="h5"
-          component="h3"
-          sx={{ alignSelf: { xs: 'center', lg: 'flex-start' } }}
-        >
-          Your jar
-        </Typography>
-        <Jar left={left} />
-      </Stack>
-      <Stack
-        spacing={jtSpacing.gap.md}
-        sx={{
-          flex: 1,
-          minWidth: 0,
-          width: '100%',
-          maxWidth: { sm: vote.controlsMaxWidth, lg: 'none' },
-        }}
-      >
-        <Stack
-          direction="row"
-          spacing={jtSpacing.gap.xs}
-          sx={{
-            alignItems: 'baseline',
-            justifyContent: { xs: 'center', sm: 'flex-start', lg: 'center' },
-          }}
-          aria-live="polite"
-        >
-          <Typography variant="statNumber" component="p" sx={{ color: 'salinity.teal' }}>
-            {left}
-          </Typography>
-          <Typography variant="body2" component="p">
-            of {VOTE_POINTS} parts left
-          </Typography>
+      <Typography variant="statNumber" component="p" sx={{ color: 'salinity.teal' }}>
+        {left}
+      </Typography>
+      <Typography variant="body2" component="p">
+        of {VOTE_POINTS} parts left
+      </Typography>
+    </Stack>
+  )
+}
+
+function StartOver({ left, onReset }: Pick<JarControls, 'left' | 'onReset'>) {
+  return (
+    <Button
+      variant="outlined"
+      color="inherit"
+      disabled={left === VOTE_POINTS}
+      onClick={onReset}
+      sx={{ borderColor: 'border.strong', whiteSpace: 'nowrap' }}
+    >
+      Start over
+    </Button>
+  )
+}
+
+function SendButton({ left, status, onSend }: Pick<JarControls, 'left' | 'status' | 'onSend'>) {
+  return (
+    <Button
+      variant="contained"
+      disabled={left !== 0 || status === 'sending'}
+      onClick={onSend}
+      sx={{ whiteSpace: 'nowrap' }}
+    >
+      {status === 'sending' ? 'Sending…' : 'Send your water'}
+    </Button>
+  )
+}
+
+function SendError() {
+  return (
+    <Typography variant="captionSmall" component="p" role="alert" sx={{ color: 'error.main' }}>
+      Your water didn’t go through. Check your connection and try again.
+    </Typography>
+  )
+}
+
+function OneJarNote() {
+  return (
+    <Typography variant="captionProse" component="p" sx={{ color: 'base.100' }}>
+      One jar per visitor. Once sent, your water stays where you poured it.
+    </Typography>
+  )
+}
+
+/**
+ * From lg, the jar beside the ballot, in view throughout. Once it is empty, the optional
+ * fields take the large jar's place.
+ */
+function JarPanel(controls: JarControls) {
+  const { left, status, details, zipcodeError, onDetails, onZipcodeBlur } = controls
+  const panelRef = useRef<HTMLElement>(null)
+  const stickyTop = useStickyTop(panelRef)
+  const empty = left === 0
+
+  return (
+    <Box
+      component="aside"
+      ref={panelRef}
+      aria-label="Your jar"
+      sx={{
+        ...borderedPanelSx,
+        minWidth: 0,
+        borderRadius: 2,
+        position: 'sticky',
+        top: stickyTop,
+        alignSelf: 'start',
+      }}
+    >
+      <Stack spacing={jtSpacing.gap.md}>
+        {empty ? (
+          <>
+            <Stack
+              direction="row"
+              spacing={jtSpacing.gap.sm}
+              role="status"
+              sx={{ alignItems: 'center' }}
+            >
+              <Jar left={left} small />
+              <Typography variant="h5" component="h3">
+                Your jar is empty. Ready to send?
+              </Typography>
+            </Stack>
+            <VoteDetailsFields
+              details={details}
+              zipcodeError={zipcodeError}
+              onChange={onDetails}
+              onZipcodeBlur={onZipcodeBlur}
+            />
+          </>
+        ) : (
+          <>
+            <Typography variant="h5" component="h3">
+              Your jar
+            </Typography>
+            <Stack spacing={jtSpacing.gap.md} sx={{ alignItems: 'center' }}>
+              <Jar left={left} />
+              <PartsLeft left={left} />
+            </Stack>
+            <Typography variant="captionProse" component="p" sx={{ color: 'base.100' }}>
+              Your jar holds {VOTE_POINTS} parts. Tap a tank or + to pour one part. Start over takes
+              all your water back.
+            </Typography>
+          </>
+        )}
+        {status === 'error' && <SendError />}
+        <Stack spacing={jtSpacing.gap.xs}>
+          <SendButton {...controls} />
+          <StartOver {...controls} />
         </Stack>
+        <Box sx={{ pt: jtSpacing.gap.sm, borderTop: 1, borderColor: 'border.subtle' }}>
+          <OneJarNote />
+        </Box>
+      </Stack>
+    </Box>
+  )
+}
+
+/** Below lg, the jar as a bar along the bottom of the window while the ballot is in view. */
+function JarBar({ left, onReset }: Pick<JarControls, 'left' | 'onReset'>) {
+  return (
+    <Box
+      component="aside"
+      aria-label="Your jar"
+      sx={[
+        {
+          position: 'sticky',
+          bottom: 0,
+          zIndex: 2,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: jtSpacing.gap.sm,
+          pt: jtSpacing.component.xs,
+          pb: (theme) =>
+            `calc(${theme.spacing(jtSpacing.component.xs)} + env(safe-area-inset-bottom))`,
+        },
+        // A full-width band with a line along its top. A border image, unlike a wide shadow or
+        // pseudo-element, never makes the page scroll sideways.
+        (theme) => ({
+          borderImage: `linear-gradient(${vote.glass} 1px, ${theme.palette.base[900]} 1px) 0 fill / 0 / 0 100vmax`,
+        }),
+      ]}
+    >
+      <Stack direction="row" spacing={jtSpacing.gap.sm} sx={{ alignItems: 'center' }}>
+        <Jar left={left} small />
+        <PartsLeft left={left} />
+      </Stack>
+      {left === 0 ? (
+        <Button
+          variant="contained"
+          onClick={() => {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            document
+              .getElementById(SEND_ID)
+              ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+          }}
+        >
+          Finish
+        </Button>
+      ) : (
+        <StartOver left={left} onReset={onReset} />
+      )}
+    </Box>
+  )
+}
+
+/** Below lg, what comes after the last tank: the optional fields, then Send. */
+function SendForm(controls: JarControls) {
+  const { left, status, details, zipcodeError, onDetails, onZipcodeBlur } = controls
+  return (
+    <Box
+      component="section"
+      id={SEND_ID}
+      aria-labelledby={`${SEND_ID}-title`}
+      sx={{
+        ...borderedPanelSx,
+        borderRadius: 2,
+        display: 'grid',
+        gridTemplateColumns: vote.sendColumns,
+        alignItems: 'end',
+        gap: { xs: jtSpacing.gap.md, sm: jtSpacing.gap.xl },
+        scrollMarginTop: (theme) =>
+          `calc(${navigation.barHeight.md}px + ${theme.spacing(jtSpacing.gap.md)})`,
+      }}
+    >
+      <Stack spacing={jtSpacing.gap.sm} sx={{ minWidth: 0 }}>
+        <Typography id={`${SEND_ID}-title`} variant="h5" component="h3">
+          {left === 0 ? 'Your jar is empty. Ready to send?' : 'Then send your water'}
+        </Typography>
         <VoteDetailsFields
           details={details}
           zipcodeError={zipcodeError}
           onChange={onDetails}
           onZipcodeBlur={onZipcodeBlur}
         />
-        <Stack spacing={jtSpacing.gap.xs}>
-          <Button
-            variant="contained"
-            fullWidth
-            disabled={left !== 0 || status === 'sending'}
-            onClick={onSend}
-          >
-            {status === 'sending' ? 'Sending…' : 'Send your water'}
-          </Button>
-          <Button
-            variant="outlined"
-            color="inherit"
-            fullWidth
-            disabled={left === VOTE_POINTS}
-            onClick={onReset}
-            sx={{ borderColor: 'border.strong' }}
-          >
-            Start over
-          </Button>
-        </Stack>
-        <Typography variant="captionProse" component="p" sx={{ color: 'base.100' }}>
-          {left === 0
-            ? 'Your jar is empty. Ready to send?'
-            : `Your jar holds ${VOTE_POINTS} parts. Tap a tank or + to pour one part. Start over takes all your water back.`}
-        </Typography>
-        <Typography
-          variant="captionProse"
-          component="p"
-          sx={{
-            pt: jtSpacing.gap.sm,
-            borderTop: 1,
-            borderColor: 'border.subtle',
-            color: 'base.100',
-          }}
-        >
-          One jar per visitor. Once sent, your water stays where you poured it.
-        </Typography>
       </Stack>
-    </Stack>
+      <Stack spacing={jtSpacing.gap.sm} sx={{ minWidth: 0 }}>
+        {status === 'error' && <SendError />}
+        <Stack spacing={jtSpacing.gap.xs}>
+          <SendButton {...controls} />
+          {/* Until the jar is empty, the bar just above offers this. */}
+          {left === 0 && <StartOver {...controls} />}
+        </Stack>
+        <OneJarNote />
+      </Stack>
+    </Box>
   )
 }
 
@@ -398,7 +525,7 @@ function SentPanel({
   )
 }
 
-/** Round-ended step button under a tank: − takes a part back, + pours one in. */
+/** Round step button beside a tank: − takes a part back, + pours one in. */
 function StepButton({
   label,
   disabled,
@@ -416,14 +543,21 @@ function StepButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      sx={{ flex: 1, minWidth: 0, height: vote.stepButton.height }}
+      sx={{
+        flexShrink: 0,
+        minWidth: 0,
+        width: vote.stepButton.size,
+        height: vote.stepButton.size,
+        // The theme sets button padding inside a breakpoint query.
+        '&&': { padding: 0 },
+      }}
     >
       {children}
     </Button>
   )
 }
 
-/** One future on the ballot: its photo, name, summary and story link, then its tank. */
+/** One future on the ballot: its photo, name, summary and story link, then its tank between − and +. */
 function BallotCard({
   scenario,
   poured,
@@ -439,82 +573,114 @@ function BallotCard({
   const name = SCENARIO_NAME[scenario]
   const story = storyBySlug[scenarioSlug(scenario)]
 
-  const tankSx = {
-    ...glassSx,
-    display: 'block',
-    width: '100%',
-    height: vote.tank.height,
-    borderRadius: vote.tank.radius,
-  }
+  const stepButton = (delta: 1 | -1, label: string, disabled: boolean) => (
+    <StepButton label={label} disabled={disabled} onClick={() => onStep(delta)}>
+      {delta > 0 ? <AddRoundedIcon /> : <RemoveRoundedIcon />}
+    </StepButton>
+  )
 
   return (
     <Box component="article" aria-labelledby={`vote-${scenario}`} sx={raisedCardSx}>
-      <Box sx={{ aspectRatio: vote.imageRatio, overflow: 'hidden' }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: `${vote.photo.thumbnail}px minmax(0, 1fr)`, sm: '100%' },
+          columnGap: jtSpacing.gap.sm,
+          p: { xs: jtSpacing.component.sm, sm: 0 },
+          pb: 0,
+        }}
+      >
         <Box
-          component="img"
-          className="raised-card-media"
-          src={assetUrl(story.image)}
-          alt=""
-          loading="lazy"
-          sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
-        />
+          sx={{
+            overflow: 'hidden',
+            height: { xs: vote.photo.thumbnail, ...vote.photo.height },
+            borderRadius: { xs: 1, sm: 0 },
+          }}
+        >
+          <Box
+            component="img"
+            className="raised-card-media"
+            src={assetUrl(story.image)}
+            alt=""
+            loading="lazy"
+            sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        </Box>
+        <Stack
+          spacing={0.75}
+          sx={{ minWidth: 0, p: { sm: jtSpacing.component.sm }, pb: { sm: 0 } }}
+        >
+          <Typography id={`vote-${scenario}`} variant="cardHeading" component="h3">
+            {name}
+          </Typography>
+          <Typography variant="cardBody" component="p" sx={{ color: 'base.100', lineHeight: 1.35 }}>
+            {story.shortSummary ?? story.summary}
+          </Typography>
+        </Stack>
       </Box>
-      <Stack spacing={jtSpacing.gap.sm} sx={{ flex: 1, p: jtSpacing.component.md }}>
-        <Typography id={`vote-${scenario}`} variant="cardHeading" component="h3">
-          {name}
-        </Typography>
-        <Typography
-          variant="body2"
+      <Box sx={{ flex: 1 }} />
+      <Stack spacing={0.75} sx={{ p: jtSpacing.component.sm, pt: jtSpacing.component.xs }}>
+        <Stack
+          direction="row"
           sx={{
-            // Side by side, every card keeps the same room so the story links line up.
-            minHeight: { sm: `${vote.summaryLines}lh` },
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: vote.stepButton.size,
           }}
         >
-          {story.shortSummary ?? story.summary}
-        </Typography>
-        {NO_STORY.has(scenario) ? (
-          <Box>
-            <Button variant="text" disabled sx={textLinkSx}>
-              Read the story
-            </Button>
-          </Box>
-        ) : (
-          <Box>
+          {NO_STORY.has(scenario) ? (
+            <span />
+          ) : (
             <TextLink label="Read the story" href={`/scenarios/${story.slug}`} />
-          </Box>
-        )}
-        <Box sx={{ flex: 1 }} />
-
-        <TankReading parts={poured} />
-        <ButtonBase
-          aria-label={`Pour one part of your jar into ${name} (now ${partsLabel(poured)})`}
-          disabled={!canPour}
-          onClick={() => onStep(1)}
-          sx={{
-            ...tankSx,
-            '&:hover': { borderColor: 'salinity.teal' },
-            '&.Mui-focusVisible': { ...focusRing, borderColor: 'salinity.teal' },
-          }}
-        >
-          <Water fill={poured / VOTE_POINTS} seconds={vote.motion.riseSeconds} />
-        </ButtonBase>
+          )}
+          <TankReading parts={poured} />
+        </Stack>
         <Stack direction="row" spacing={jtSpacing.gap.xs} sx={{ alignItems: 'center' }}>
-          <StepButton
-            label={`Take one part back from ${name}`}
-            disabled={poured === 0}
-            onClick={() => onStep(-1)}
-          >
-            <RemoveRoundedIcon sx={{ width: 22, height: 22 }} />
-          </StepButton>
-          <StepButton
-            label={`Pour one part of your jar into ${name}`}
+          {stepButton(-1, `Take one part back from ${name}`, poured === 0)}
+          <ButtonBase
+            aria-label={`Pour one part of your jar into ${name} (now ${partsLabel(poured)})`}
             disabled={!canPour}
             onClick={() => onStep(1)}
+            sx={{
+              ...glassSx,
+              flex: 1,
+              minWidth: 0,
+              height: vote.tank.height,
+              borderRadius: vote.tank.radius,
+              '&:hover': { borderColor: 'salinity.teal' },
+              '&.Mui-focusVisible': { ...focusRing, borderColor: 'salinity.teal' },
+            }}
           >
-            <AddRoundedIcon sx={{ width: 22, height: 22 }} />
-          </StepButton>
+            <Water fill={poured / VOTE_POINTS} seconds={vote.motion.riseSeconds} />
+          </ButtonBase>
+          {stepButton(1, `Pour one part of your jar into ${name}`, !canPour)}
         </Stack>
       </Stack>
+    </Box>
+  )
+}
+
+/** The third public workshop’s version of the vote, with real jars and tanks. Shown until the visitor votes. */
+function WorkshopPhoto() {
+  return (
+    <Box component="figure" sx={{ m: 0 }}>
+      <Box
+        component="img"
+        src={assetUrl('images/exhibition-vote.jpg')}
+        alt="A hand pours water from a jar labeled “What future? What Delta?” into a glass tank, in front of an exhibition panel with a map of California’s rivers and dams."
+        width={1160}
+        height={870}
+        loading="lazy"
+        sx={{ display: 'block', width: '100%', height: 'auto', borderRadius: 2 }}
+      />
+      <Typography
+        variant="captionProse"
+        component="figcaption"
+        sx={{ mt: jtSpacing.gap.sm, color: 'base.100' }}
+      >
+        At the third public workshop, participants voted by pouring a jar of fresh water into the
+        tank of the future they preferred.
+      </Typography>
     </Box>
   )
 }
@@ -526,10 +692,9 @@ export default function VoteSection() {
   const [allocation, setAllocation] = useState<Allocation>(emptyAllocation)
   const [details, setDetails] = useState<VoteDetails>({})
   const [zipcodeError, setZipcodeError] = useState(false)
-  const panelRef = useRef<HTMLElement>(null)
+  const jarBeside = useMediaQuery(useTheme().breakpoints.up('lg'), { noSsr: true })
   const ballotRef = useRef<HTMLDivElement>(null)
   const justSent = useRef(false)
-  const stickyTop = useStickyTop(panelRef)
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [tally, setTally] = useState<VoteTally | null>(null)
   const [failed, setFailed] = useState(false)
@@ -589,6 +754,20 @@ export default function VoteSection() {
     }
   }
 
+  const controls: JarControls = {
+    left,
+    status,
+    details,
+    zipcodeError,
+    onDetails: (next) => {
+      setDetails(next)
+      if (!next.zipcode || isZipcode(next.zipcode)) setZipcodeError(false)
+    },
+    onZipcodeBlur: () => setZipcodeError(!zipcodeOk),
+    onSend: send,
+    onReset: () => setAllocation(emptyAllocation()),
+  }
+
   return (
     <RankingSection
       sectionId="vote"
@@ -601,10 +780,16 @@ export default function VoteSection() {
           ? 'Your water is in. Each tank now holds its share of everyone’s water; the dashed line marks your own pour. Pick a tank to see where that future is favored and what people said about it.'
           : INTRODUCTION
       }
+      introductionMedia={sent ? undefined : <WorkshopPhoto />}
       background="base.800"
     >
       <Stack spacing={jtSpacing.section.sm}>
-        <Stack spacing={jtSpacing.gap.md}>
+        <Stack
+          spacing={jtSpacing.gap.md}
+          sx={
+            sent ? undefined : { pt: jtSpacing.gap.lg, borderTop: 1, borderColor: 'border.default' }
+          }
+        >
           <Typography
             variant="body1"
             sx={{ color: 'base.100', maxWidth: jtSpacing.paragraphMaxWidth.default }}
@@ -647,75 +832,40 @@ export default function VoteSection() {
               tally={tally}
             />
           ) : (
-            // The jar panel spans the top below lg, then stands in its own column and stays in view.
             <Box
               sx={{
                 display: 'grid',
-                gridTemplateColumns: vote.layout,
-                alignItems: 'start',
-                gap: jtSpacing.section.sm,
+                gridTemplateColumns: { xs: 'minmax(0, 1fr)', ...vote.ballotLayout },
+                gap: jtSpacing.gap.lg,
               }}
             >
-              <Box
-                component="aside"
-                ref={panelRef}
-                aria-label="Your jar"
-                sx={{
-                  ...borderedPanelSx,
-                  minWidth: 0,
-                  borderRadius: 2,
-                  position: { lg: 'sticky' },
-                  top: stickyTop,
-                  alignSelf: 'start',
-                }}
-              >
-                <JarPanel
-                  left={left}
-                  status={status}
-                  details={details}
-                  zipcodeError={zipcodeError}
-                  onDetails={(next) => {
-                    setDetails(next)
-                    if (!next.zipcode || isZipcode(next.zipcode)) setZipcodeError(false)
+              {jarBeside && <JarPanel {...controls} />}
+              <Stack spacing={jtSpacing.gap.md}>
+                <Box
+                  component="ul"
+                  sx={{
+                    display: 'grid',
+                    gridTemplateColumns: vote.cardColumns,
+                    gap: { xs: jtSpacing.gap.sm, sm: 2 },
+                    m: 0,
+                    p: 0,
+                    listStyle: 'none',
                   }}
-                  onZipcodeBlur={() => setZipcodeError(!zipcodeOk)}
-                  onSend={send}
-                  onReset={() => setAllocation(emptyAllocation())}
-                />
-                {status === 'error' && (
-                  <Typography
-                    variant="captionSmall"
-                    component="p"
-                    role="alert"
-                    sx={{ mt: jtSpacing.gap.md, color: 'error.main' }}
-                  >
-                    Your water didn’t go through. Check your connection and try again.
-                  </Typography>
-                )}
-              </Box>
-
-              <Box
-                component="ul"
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: vote.cardColumns,
-                  gap: jtSpacing.gap.md,
-                  m: 0,
-                  p: 0,
-                  listStyle: 'none',
-                }}
-              >
-                {BALLOT.map((key) => (
-                  <Box component="li" key={key} sx={{ minWidth: 0 }}>
-                    <BallotCard
-                      scenario={key}
-                      poured={allocation[key]}
-                      canPour={left > 0}
-                      onStep={(delta) => setAllocation((current) => step(current, key, delta))}
-                    />
-                  </Box>
-                ))}
-              </Box>
+                >
+                  {BALLOT.map((key) => (
+                    <Box component="li" key={key} sx={{ minWidth: 0 }}>
+                      <BallotCard
+                        scenario={key}
+                        poured={allocation[key]}
+                        canPour={left > 0}
+                        onStep={(delta) => setAllocation((current) => step(current, key, delta))}
+                      />
+                    </Box>
+                  ))}
+                </Box>
+                {!jarBeside && <JarBar left={left} onReset={controls.onReset} />}
+              </Stack>
+              {!jarBeside && <SendForm {...controls} />}
             </Box>
           )}
         </Box>
