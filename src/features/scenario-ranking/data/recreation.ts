@@ -72,6 +72,23 @@ const SOURCE_8: Source = {
     'AMENITY/RECREATION (SP Day Use & Boating) … BIODIVERSITY (Birding) … RECREATIONAL HUNTING (Waterfowl) … RECREATIONAL FISHING (Angling) … $/acre/yr (all islands): Recreational fishing 283.15, Amenity/recreation 372.49, Biodiversity 162.02, Recreational hunting 93.12',
 }
 
+/** data: Recreation's per-acre values without Suisun Marsh (A. DePew, Dec 2026) */
+const SOURCE_DEPEW: Source = {
+  doc: 'data',
+  where:
+    'Recreation team spreadsheet, Median Wetland monetary value per Acre $2025 Dollars (A. DePew, Dec 2026)',
+  quote:
+    'Uses total restored acreage minus Suisun, since Suisun already started as wetland. Acres in-Delta: Eco 1,380 (tidal wetland); NGW 128,262 (tidal and managed wetlands only, excluding Suisun). Eco Machine: Fishing $390,747.00, Day Use & Boating $514,036.20, Birding $223,587.60, Hunting $128,505.60. New Green Watershed: Fishing $36,317,385.30, Day Use & Boating $47,776,312.38, Birding $20,781,009.24, Hunting $11,943,757.44.',
+}
+
+/** data: Suisun Marsh conversion acres (A. DePew, Dec 2026) */
+const SOURCE_SUISUN: Source = {
+  doc: 'data',
+  where: 'Recreation team note on Suisun acreage (A. DePew, Dec 2026)',
+  quote:
+    'Suisun acreage, converting acreage FROM managed wetland TO tidal wetland in both ECO and NGW: 41,720 acres. FT is 1,380 acres (tidal wetland) in both scenarios, which sum to a round 43,100 acres for Eco Machine.',
+}
+
 /** data: Tiered Outflows Salinity Analyzed.xlsx · OVERALL (Recreation, 26 Oct 2026) · TOTAL RUN, WET SEASON and DRY SEASON SCORES; RUN 15/16/17 % EXCEEDANCES */
 const SOURCE_9: Source = {
   doc: 'data',
@@ -487,6 +504,41 @@ export const RECREATION: TeamData = {
               sources: [SOURCE_1],
             },
           },
+          {
+            id: 'rec-restoration-new',
+            label: 'Newly restored',
+            level: 'entity',
+            edge: 'measures',
+            provenance: 'reported',
+            unit: 'acres',
+            betterHigher: true,
+            note: 'The part of Restored acres that is not wetland today, so it is new wetland: Restored acres minus Suisun Marsh. Eco Machine’s is Franks Tract, 1,380 acres. Only these acres add recreation economy value, and for New Green Watershed only its tidal and managed wetland (128,262 acres); rice and transitional habitat are not valued.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            sources: [SOURCE_6, SOURCE_SUISUN],
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+          {
+            id: 'rec-restoration-converted',
+            label: 'Converted wetland in Suisun Marsh',
+            level: 'entity',
+            edge: 'measures',
+            provenance: 'reported',
+            unit: 'acres',
+            betterHigher: true,
+            note: 'The part of Restored acres that is already wetland today: Suisun Marsh’s managed wetland becomes tidal wetland, 41,720 acres in both Eco Machine and New Green Watershed. It is part of the total, but adds no recreation economy value, because the land already provides wetland services.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_SUISUN],
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_SUISUN],
+            },
+          },
         ],
       },
       {
@@ -497,11 +549,12 @@ export const RECREATION: TeamData = {
         provenance: 'reported',
         unit: 'score',
         betterHigher: true,
-        note: 'The yearly value of four recreation services on restored land, added on top of Business as Usual’s protected areas: Eco Machine +3 and New Green Watershed +5, with every other scenario at 0. Day use and boating share one amenity/recreation row. Open the row for each service’s dollars, by region for New Green Watershed and Delta-wide for Eco Machine.',
+        note: 'The yearly value of four recreation services on newly restored wetland, counted as added value with Business as Usual at 0. Suisun Marsh is left out because it is already wetland: its managed wetland becomes tidal wetland. That leaves 1,380 acres for Eco Machine (Franks Tract) and 128,262 acres of tidal and managed wetland for New Green Watershed (rice and transitional habitat are not valued). Scores: Eco Machine +1, a small gain where the other scenarios have none, and New Green Watershed +5, with every other scenario at 0. Day use and boating share one row because they draw on the same wetland value.',
         places: [{ key: '*', label: 'Not broken out' }],
         periods: [{ key: '*', label: 'Not broken out' }],
         sources: [
           SOURCE_1,
+          SOURCE_DEPEW,
           SOURCE_8,
           {
             doc: 'slides',
@@ -524,7 +577,7 @@ export const RECREATION: TeamData = {
           },
           measures: 'The yearly value of recreation on restored land.',
           computed:
-            'The value of four recreation services on restored land, with day use and boating sharing the amenity values, added on top of Business as Usual’s existing protected land. Areas of converted existing restored habitat are not counted as additional benefit.',
+            'The value of four recreation services on newly restored wetland, with day use and boating sharing one value. Land converted from one type of wetland to another, such as Suisun Marsh’s managed wetland becoming tidal wetland, is not counted as additional benefit.',
           scored:
             'Each 1% increase in annual value from Business as Usual changes the score by +1; each 1% decrease changes it by −1, capped at ±5.',
           scale: { step: '%', axis: 'Value vs Business as Usual' },
@@ -538,10 +591,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -556,10 +609,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -574,10 +627,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -592,10 +645,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -867,6 +920,41 @@ export const RECREATION: TeamData = {
               sources: [SOURCE_1],
             },
           },
+          {
+            id: 'rec-restoration-new',
+            label: 'Newly restored',
+            level: 'entity',
+            edge: 'measures',
+            provenance: 'reported',
+            unit: 'acres',
+            betterHigher: true,
+            note: 'The part of Restored acres that is not wetland today, so it is new wetland: Restored acres minus Suisun Marsh. Eco Machine’s is Franks Tract, 1,380 acres. Only these acres add recreation economy value, and for New Green Watershed only its tidal and managed wetland (128,262 acres); rice and transitional habitat are not valued.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            notApplicableAt: { em: ['northDelta', 'southDelta'] },
+            sources: [SOURCE_6, SOURCE_SUISUN],
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_1],
+            },
+          },
+          {
+            id: 'rec-restoration-converted',
+            label: 'Converted wetland in Suisun Marsh',
+            level: 'entity',
+            edge: 'measures',
+            provenance: 'reported',
+            unit: 'acres',
+            betterHigher: true,
+            note: 'The part of Restored acres that is already wetland today: Suisun Marsh’s managed wetland becomes tidal wetland, 41,720 acres in both Eco Machine and New Green Watershed. It is part of the total, but adds no recreation economy value, because the land already provides wetland services.',
+            places: PLACES_delta_suisun_centralDelta_and2More,
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_SUISUN],
+            seaLevelRise: {
+              note: 'The Recreation team reports the same value under sea level rise.',
+              sources: [SOURCE_SUISUN],
+            },
+          },
         ],
       },
       {
@@ -890,10 +978,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -908,10 +996,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -926,10 +1014,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -944,10 +1032,10 @@ export const RECREATION: TeamData = {
             provenance: 'reported',
             unit: 'usdValue',
             betterHigher: true,
-            note: 'Yearly value in 2025 dollars as Recreation’s “Overall $” sheet gives it: New Green Watershed at 50% restoration, Business as Usual as existing protected land. Eco Machine is Business as Usual plus what its restoration adds, Delta-wide only (“Recreation The Score.xlsx”, 26 Oct 2026). The score beside each value is the team’s, against Business as Usual: 1 point per 1% more value, capped at ±5. North Delta has no restoration at 50%, so the sheet carries its existing protected land and scores it 0.',
+            note: 'Yearly value added, in 2025 dollars: the median value per acre of wetland times the restored acres outside Suisun Marsh (1,380 for Eco Machine, all in Franks Tract; 128,262 acres of tidal and managed wetland for New Green Watershed; rice and transitional habitat are not valued). Suisun Marsh is 0 because it is already wetland. New Green Watershed’s other regions are waiting on the Recreation team’s regional acres.',
             places: PLACES_delta_suisun_centralDelta_and2More,
             periods: [{ key: '*', label: 'Not broken out' }],
-            sources: [SOURCE_8],
+            sources: [SOURCE_DEPEW],
             notApplicableAt: { em: ['northDelta', 'southDelta'] },
             seaLevelRise: {
               note: 'The Recreation team reports the same value under sea level rise.',
@@ -1077,6 +1165,20 @@ export const RECREATION: TeamData = {
 
         // Habitat Restoration › Restored acres (acres)
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },
@@ -1245,7 +1347,7 @@ export const RECREATION: TeamData = {
           },
           {
             label: 'Recreation economy',
-            text: 'The recreation economy benefits from the landscape changes incorporated in Eco Machine.',
+            text: 'Almost all of Eco Machine’s restoration is in Suisun Marsh, which is already wetland, so only Franks Tract’s 1,380 acres add recreation value: about $1.26M a year, a small gain that no scenario other than New Green Watershed has.',
           },
         ],
       },
@@ -1263,7 +1365,7 @@ export const RECREATION: TeamData = {
         'rec-restoration': 3,
 
         // Recreation economy (score)
-        'rec-economy': 3,
+        'rec-economy': 1,
 
         // Infrastructure impact (score)
         'rec-infrastructure': 0,
@@ -1375,38 +1477,56 @@ export const RECREATION: TeamData = {
           centralDelta: { '*': 1380 },
         },
 
+        // Habitat Restoration › Newly restored (acres)
+        'rec-restoration-new': {
+          delta: { '*': 1380 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 1380 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
+        // Habitat Restoration › Converted wetland in Suisun Marsh (acres)
+        'rec-restoration-converted': {
+          delta: { '*': 41720 },
+          suisun: { '*': 41720 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
-          delta: { '*': 16127000 },
-          suisun: { '*': 15613000 },
-          centralDelta: { '*': 514000 },
+          delta: { '*': 514036 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 514036 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
 
         // Recreation economy › Birding (dollars a year)
         'rec-economy-biodiversity': {
-          delta: { '*': 6363000 },
-          suisun: { '*': 6139000 },
-          centralDelta: { '*': 224000 },
+          delta: { '*': 223588 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 223588 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
 
         // Recreation economy › Waterfowl hunting (dollars a year)
         'rec-economy-hunting': {
-          delta: { '*': 4851000 },
-          suisun: { '*': 3903000 },
-          centralDelta: { '*': 948000 },
+          delta: { '*': 128506 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 128506 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
 
         // Recreation economy › Angling (dollars a year)
         'rec-economy-fishing': {
-          delta: { '*': 12259000 },
-          suisun: { '*': 11868000 },
-          centralDelta: { '*': 391000 },
+          delta: { '*': 390747 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 390747 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
@@ -1568,40 +1688,46 @@ export const RECREATION: TeamData = {
           southDelta: { '*': 197767 },
         },
 
+        // Habitat Restoration › Newly restored (acres)
+        'rec-restoration-new': {
+          delta: { '*': 417228 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 32692 },
+          northDelta: { '*': 186769 },
+          southDelta: { '*': 197767 },
+        },
+
+        // Habitat Restoration › Converted wetland in Suisun Marsh (acres)
+        'rec-restoration-converted': {
+          delta: { '*': 41720 },
+          suisun: { '*': 41720 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
-          delta: { '*': 75352000 },
-          suisun: { '*': 15613000 },
-          centralDelta: { '*': 15747000 },
-          northDelta: { '*': 20865000 },
-          southDelta: { '*': 23127000 },
+          delta: { '*': 47776312 },
+          suisun: { '*': 0 },
         },
 
         // Recreation economy › Birding (dollars a year)
         'rec-economy-biodiversity': {
-          delta: { '*': 32774000 },
-          suisun: { '*': 6791000 },
-          centralDelta: { '*': 6849000 },
-          northDelta: { '*': 9075000 },
-          southDelta: { '*': 10059000 },
+          delta: { '*': 20781009 },
+          suisun: { '*': 0 },
         },
 
         // Recreation economy › Waterfowl hunting (dollars a year)
         'rec-economy-hunting': {
-          delta: { '*': 18838000 },
-          suisun: { '*': 3903000 },
-          centralDelta: { '*': 3937000 },
-          northDelta: { '*': 5216000 },
-          southDelta: { '*': 5782000 },
+          delta: { '*': 11943757 },
+          suisun: { '*': 0 },
         },
 
         // Recreation economy › Angling (dollars a year)
         'rec-economy-fishing': {
-          delta: { '*': 57278000 },
-          suisun: { '*': 11868000 },
-          centralDelta: { '*': 11970000 },
-          northDelta: { '*': 15860000 },
-          southDelta: { '*': 17580000 },
+          delta: { '*': 36317385 },
+          suisun: { '*': 0 },
         },
       },
       steps: {
@@ -1750,6 +1876,20 @@ export const RECREATION: TeamData = {
 
         // Habitat Restoration › Restored acres (acres)
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },
@@ -1931,6 +2071,20 @@ export const RECREATION: TeamData = {
 
         // Habitat Restoration › Restored acres (acres)
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },
@@ -2126,6 +2280,20 @@ export const RECREATION: TeamData = {
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
 
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
@@ -2173,6 +2341,20 @@ export const RECREATION: TeamData = {
     hist: {
       measures: {
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },
@@ -2462,6 +2644,20 @@ export const RECREATION: TeamData = {
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
 
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
@@ -2611,6 +2807,20 @@ export const RECREATION: TeamData = {
 
         // Habitat Restoration › Restored acres (acres)
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },
@@ -2776,7 +2986,7 @@ export const RECREATION: TeamData = {
         'rec-restoration': 3,
 
         // Recreation economy (score)
-        'rec-economy': 3,
+        'rec-economy': 1,
 
         // Infrastructure impact (score)
         'rec-infrastructure': 0,
@@ -2888,38 +3098,56 @@ export const RECREATION: TeamData = {
           centralDelta: { '*': 1380 },
         },
 
+        // Habitat Restoration › Newly restored (acres)
+        'rec-restoration-new': {
+          delta: { '*': 1380 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 1380 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
+        // Habitat Restoration › Converted wetland in Suisun Marsh (acres)
+        'rec-restoration-converted': {
+          delta: { '*': 41720 },
+          suisun: { '*': 41720 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
-          delta: { '*': 16127000 },
-          suisun: { '*': 15613000 },
-          centralDelta: { '*': 514000 },
+          delta: { '*': 514036 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 514036 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
 
         // Recreation economy › Birding (dollars a year)
         'rec-economy-biodiversity': {
-          delta: { '*': 6363000 },
-          suisun: { '*': 6139000 },
-          centralDelta: { '*': 224000 },
+          delta: { '*': 223588 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 223588 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
 
         // Recreation economy › Waterfowl hunting (dollars a year)
         'rec-economy-hunting': {
-          delta: { '*': 4851000 },
-          suisun: { '*': 3903000 },
-          centralDelta: { '*': 948000 },
+          delta: { '*': 128506 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 128506 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
 
         // Recreation economy › Angling (dollars a year)
         'rec-economy-fishing': {
-          delta: { '*': 12259000 },
-          suisun: { '*': 11868000 },
-          centralDelta: { '*': 391000 },
+          delta: { '*': 390747 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 390747 },
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
@@ -3056,40 +3284,46 @@ export const RECREATION: TeamData = {
           southDelta: { '*': 197767 },
         },
 
+        // Habitat Restoration › Newly restored (acres)
+        'rec-restoration-new': {
+          delta: { '*': 417228 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 32692 },
+          northDelta: { '*': 186769 },
+          southDelta: { '*': 197767 },
+        },
+
+        // Habitat Restoration › Converted wetland in Suisun Marsh (acres)
+        'rec-restoration-converted': {
+          delta: { '*': 41720 },
+          suisun: { '*': 41720 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
-          delta: { '*': 75352000 },
-          suisun: { '*': 15613000 },
-          centralDelta: { '*': 15747000 },
-          northDelta: { '*': 20865000 },
-          southDelta: { '*': 23127000 },
+          delta: { '*': 47776312 },
+          suisun: { '*': 0 },
         },
 
         // Recreation economy › Birding (dollars a year)
         'rec-economy-biodiversity': {
-          delta: { '*': 32774000 },
-          suisun: { '*': 6791000 },
-          centralDelta: { '*': 6849000 },
-          northDelta: { '*': 9075000 },
-          southDelta: { '*': 10059000 },
+          delta: { '*': 20781009 },
+          suisun: { '*': 0 },
         },
 
         // Recreation economy › Waterfowl hunting (dollars a year)
         'rec-economy-hunting': {
-          delta: { '*': 18838000 },
-          suisun: { '*': 3903000 },
-          centralDelta: { '*': 3937000 },
-          northDelta: { '*': 5216000 },
-          southDelta: { '*': 5782000 },
+          delta: { '*': 11943757 },
+          suisun: { '*': 0 },
         },
 
         // Recreation economy › Angling (dollars a year)
         'rec-economy-fishing': {
-          delta: { '*': 57278000 },
-          suisun: { '*': 11868000 },
-          centralDelta: { '*': 11970000 },
-          northDelta: { '*': 15860000 },
-          southDelta: { '*': 17580000 },
+          delta: { '*': 36317385 },
+          suisun: { '*': 0 },
         },
       },
     },
@@ -3217,6 +3451,20 @@ export const RECREATION: TeamData = {
 
         // Habitat Restoration › Restored acres (acres)
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },
@@ -3391,6 +3639,20 @@ export const RECREATION: TeamData = {
           northDelta: { '*': 0 },
           southDelta: { '*': 0 },
         },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
 
         // Recreation economy › Day use and boating (dollars a year)
         'rec-economy-amenity': {
@@ -3553,6 +3815,20 @@ export const RECREATION: TeamData = {
 
         // Habitat Restoration › Restored acres (acres)
         'rec-restoration-acres': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-new': {
+          delta: { '*': 0 },
+          suisun: { '*': 0 },
+          centralDelta: { '*': 0 },
+          northDelta: { '*': 0 },
+          southDelta: { '*': 0 },
+        },
+        'rec-restoration-converted': {
           delta: { '*': 0 },
           suisun: { '*': 0 },
           centralDelta: { '*': 0 },

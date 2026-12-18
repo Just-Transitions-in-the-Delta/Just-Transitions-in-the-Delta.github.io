@@ -190,6 +190,8 @@ export const ranking = {
   zeroLine: { width: 2, style: 'solid', color: palette.base[300] },
   /** A bar in the breakout table (blue, orange or grey), softened so it sits behind its number. */
   barOpacity: 0.7,
+  /** A total's stacked bar (Recreation's restored acres): its height, and its second part's fade. */
+  stackBar: { height: 8, lightOpacity: 0.45 },
   /** The map view's region table: the width of its region-name column. */
   mapRegionLabel: 190,
   /** The map view's row of maps, when the region table sits beneath it. */

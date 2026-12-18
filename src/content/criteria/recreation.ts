@@ -10,9 +10,13 @@ const recreationRule =
 function recreationMetrics({
   restoration,
   infrastructure,
+  economy = restoration.score === 0
+    ? { finding: 'No change, because no habitat is restored.', score: 0 }
+    : { finding: 'Restored habitat adds recreation value each year.', score: restoration.score },
 }: {
   restoration: { finding: string; score: number }
   infrastructure: { finding: string; score: number }
+  economy?: { finding: string; score: number }
 }) {
   return [
     {
@@ -26,14 +30,7 @@ function recreationMetrics({
       score: 0,
     },
     { name: 'Habitat restoration', ...restoration },
-    {
-      name: 'Recreation economy',
-      finding:
-        restoration.score === 0
-          ? 'No change, because no habitat is restored.'
-          : 'Restored habitat adds recreation value each year.',
-      score: restoration.score,
-    },
+    { name: 'Recreation economy', ...economy },
     { name: 'Infrastructure impact', ...infrastructure },
   ]
 }
@@ -282,7 +279,7 @@ export const recreation: Criterion = {
             { label: 'Where', value: 'Whole Delta' },
           ],
           method: [
-            'Value restored wetland acres with per-acre estimates for wetland services (about $1,325 per acre per year across all services).',
+            'Value restored wetland acres with per-acre estimates for wetland services (about $911 per acre per year across all services), counting only land that is not already wetland.',
             'Report the recreation services on their own: recreational fishing, recreational hunting, and amenity and recreation.',
           ],
           caveats: [
@@ -358,6 +355,11 @@ export const recreation: Criterion = {
         metrics: recreationMetrics({
           restoration: { finding: 'Restores Suisun Marsh and Franks Tract.', score: 3 },
           infrastructure: recreationNoInfrastructure,
+          economy: {
+            finding:
+              'Only Franks Tract adds value, about $1.26M a year, since Suisun Marsh is already wetland.',
+            score: 1,
+          },
         }),
         overall: { score: 2, summary: 'Better than Business as Usual' },
       },

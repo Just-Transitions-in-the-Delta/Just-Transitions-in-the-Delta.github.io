@@ -104,6 +104,12 @@ const ECOCULTURAL_RESTORATION_SPLIT = new Set([
 /** One habitat type shown as two rows; its name and the sub-scenario sit on a row above them. */
 const ECOCULTURAL_RESTORATION_SPLIT_START = 'bk-ec-restoration-managed'
 
+/** Recreation's Restored acres: a total that opens, open at first, onto the two parts it adds up from. */
+const RECREATION_ACRES = 'rec-restoration-acres'
+const RECREATION_ACRES_PARTS = new Set(['rec-restoration-new', 'rec-restoration-converted'])
+/** A row's id without its table's prefix (`bk-`, `of-`). */
+const bareId = (id: string) => id.replace(/^[a-z]+-/, '')
+
 const hasRestorationHeading = (id: string) =>
   !!ECOCULTURAL_RESTORATION_GROUPS[id] || id === ECOCULTURAL_RESTORATION_SPLIT_START
 
@@ -140,7 +146,7 @@ export function Matrix({
   const lit = (scenario: ScenarioKey) => !!single || active.includes(scenario)
   const shown = <T extends { scenario: ScenarioKey }>(cells: T[]) =>
     single ? cells.filter((cell) => cell.scenario === single) : cells
-  const rows = state.rows.map((row) => {
+  const baseRows = state.rows.map((row) => {
     const cells = state.columns.map((scenario) => {
       const point = pointAt(state, row.node, scenario, state.period)
       const coords = {
@@ -154,6 +160,30 @@ export function Matrix({
     })
     return { ...row, cells }
   })
+  // Recreation's Restored acres reads as a sum: open, its name heads the parts and the
+  // total follows them under a sum line; closed, the total sits on the name's row.
+  const [acresOpen, setAcresOpen] = useState(true)
+  const acresParts = baseRows.filter(
+    (row) => row.depth === 1 && RECREATION_ACRES_PARTS.has(bareId(row.node.id)),
+  )
+  const rows: ((typeof baseRows)[number] & { acres?: AcresRole })[] = baseRows.flatMap((row) => {
+    if (row.depth === 1 && RECREATION_ACRES_PARTS.has(bareId(row.node.id))) return []
+    if (row.depth !== 1 || bareId(row.node.id) !== RECREATION_ACRES || !acresParts.length)
+      return [row]
+    if (!acresOpen) return [{ ...row, acres: 'closed' as const }]
+    return [
+      { ...row, acres: 'head' as const },
+      ...acresParts.map((part) => ({ ...part, acres: 'part' as const })),
+      { ...row, acres: 'sum' as const },
+    ]
+  })
+  /** Where each part's bar starts and ends, as shares of the total's scale, by scenario. */
+  const acresStack = (scenario: ScenarioKey) => {
+    const [first, second] = acresParts.map(
+      (part) => part.cells.find((cell) => cell.scenario === scenario)?.value ?? 0,
+    )
+    return { first: first ?? 0, second: second ?? 0 }
+  }
   const anyPlaceholder = rows.some((row) => row.cells.some((c) => c.why === PLACEHOLDER))
   // New Green Watershed shows its 50% wetland level; where a row has all three, its
   // header pill opens the column into 25%, 50% and 100% wetland.
@@ -425,11 +455,16 @@ export function Matrix({
           {rule('heads')}
         </>
       )}
-      {rows.map(({ node, depth, open, cells }, rowIndex) => {
+      {rows.map(({ node, depth, open, cells, acres }, rowIndex) => {
         const ranked = node.unit === 'score'
         const restorationGroup = ECOCULTURAL_RESTORATION_GROUPS[node.id]
         const inRestorationGroup = ECOCULTURAL_RESTORATION_GROUP_ROWS.has(node.id)
         const inRestorationSplit = ECOCULTURAL_RESTORATION_SPLIT.has(node.id)
+        const acresTotal = acres === 'head' || acres === 'closed'
+        const acresPart = acres === 'part'
+        const acresSum = acres === 'sum'
+        // The second part and the total carry + and =, so the rows read as an addition.
+        const acresSign = acresSum ? '=' : acresPart && node !== acresParts[0].node ? '+' : ''
         const canOpen = depth === 0 && node.level !== 'team' && !!node.children?.length
         // Only the criterion's own score opens a card (its takeaway); a metric's score
         // is read from its row and its info button, and its details from theirs.
@@ -548,7 +583,7 @@ export function Matrix({
             </Box>
           )
         return (
-          <Box key={node.id} sx={{ display: 'contents' }}>
+          <Box key={`${node.id}${acres ?? ''}`} sx={{ display: 'contents' }}>
             {depth === 0 && rowIndex > 0 && rule(`rule-${node.id}`)}
             {/* Headings take a row of their own, so a label stays level with its values. */}
             {restorationGroup && (
@@ -593,7 +628,11 @@ export function Matrix({
                 py: depth === 1 ? 0.25 : 0.375,
                 // Entities sit well in from their score, under its label.
                 pl: depth === 1 ? { xs: 3.5, xl: 5 } : 0,
-                ...(depth === 1 && inRestorationGroup ? restorationGroupSx : {}),
+                ...(depth === 1 && (inRestorationGroup || acresPart || acresSum)
+                  ? restorationGroupSx
+                  : {}),
+                // The total's chevron sits where a score's does, so its name lines up with theirs.
+                ...(acresTotal ? { pl: { xs: 0.5, xl: 2 } } : {}),
                 // One scenario's bar reaches into the name's column; the name keeps clear of it.
                 ...(single && extent !== undefined ? { pr: barReach } : {}),
               }}
@@ -618,6 +657,23 @@ export function Matrix({
                   {/* One chevron that turns, rather than two icons that swap. */}
                   <motion.span
                     animate={{ rotate: open ? 90 : 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.2, ease: EASE }}
+                    style={{ display: 'inline-flex' }}
+                  >
+                    <ChevronRightIcon fontSize="small" />
+                  </motion.span>
+                </IconButton>
+              )}
+              {acresTotal && (
+                <IconButton
+                  size="small"
+                  onClick={() => setAcresOpen((value) => !value)}
+                  aria-expanded={acresOpen}
+                  aria-label={`${acresOpen ? 'Close' : 'Open'} the parts of ${node.label}`}
+                  sx={{ p: 0.25, color: acresOpen ? 'primary.main' : 'base.100' }}
+                >
+                  <motion.span
+                    animate={{ rotate: acresOpen ? 90 : 0 }}
                     transition={{ duration: reduceMotion ? 0 : 0.2, ease: EASE }}
                     style={{ display: 'inline-flex' }}
                   >
@@ -711,13 +767,23 @@ export function Matrix({
                       sx={{
                         display: 'flex',
                         // A fitted row has one line: the name gives way, the info button stays.
-                        flexWrap: fit ? 'nowrap' : 'wrap',
+                        flexWrap: fit || acresPart || acresSum ? 'nowrap' : 'wrap',
                         alignItems: 'center',
                         columnGap: 1,
                         rowGap: 0.5,
                         minWidth: 0,
                       }}
                     >
+                      {(acresPart || acresSum) && (
+                        <Typography
+                          variant="body2"
+                          component="span"
+                          aria-hidden
+                          sx={{ width: '1ch', flex: 'none', color: 'base.200', fontWeight: 700 }}
+                        >
+                          {acresSign}
+                        </Typography>
+                      )}
                       <Typography
                         variant="body2"
                         title={placedMeasureLabel(node.id, state.place) ?? node.label}
@@ -725,9 +791,13 @@ export function Matrix({
                           ...labelLines(lines),
                           color: 'base.50',
                           ...(inRestorationSplit ? { pl: 1.5 } : {}),
+                          ...(acresSum || acresTotal ? { fontWeight: 700 } : {}),
                         }}
                       >
-                        {placedMeasureLabel(node.id, state.place) ?? lifeStage(node.label).name}
+                        {acresSum
+                          ? UI.acresTotal
+                          : (placedMeasureLabel(node.id, state.place) ??
+                            lifeStage(node.label).name)}
                       </Typography>
                       {lifeStage(node.label).stage && (
                         <StageChip label={capitalise(lifeStage(node.label).stage!)} plain />
@@ -747,7 +817,13 @@ export function Matrix({
             </MotionBox>
             {shown(cells).flatMap((cell) => [
               gap(cell.scenario),
-              node.steps || node.metBy ? (
+              acres === 'head' ? (
+                <MotionBox
+                  key={cell.scenario}
+                  {...motionFor(depth, order[rowIndex])}
+                  sx={{ minHeight: rowMin(depth), gridColumn: `span ${span(cell.scenario)}` }}
+                />
+              ) : node.steps || node.metBy ? (
                 <MotionBox
                   key={cell.scenario}
                   {...motionFor(depth, order[rowIndex], lit(cell.scenario) ? 1 : FADED)}
@@ -797,6 +873,12 @@ export function Matrix({
                   <Cell
                     bar={extent}
                     axis={single ? barAxis : undefined}
+                    stack={
+                      acres && extent !== undefined
+                        ? stackFor(acres, node, acresParts, acresStack(cell.scenario))
+                        : undefined
+                    }
+                    sum={acresSum}
                     narrow={!!single}
                     value={cell.value}
                     why={cell.why}
@@ -1149,6 +1231,8 @@ function percentageChange(value: number, baseline: number): string {
 function Cell({
   bar,
   axis,
+  stack,
+  sum,
   narrow,
   value,
   why,
@@ -1166,6 +1250,10 @@ function Cell({
   bar?: number
   /** One scenario's bar: zero this far in from the right, not mid-cell. */
   axis?: Axis
+  /** Parts of a total drawn as stacked segments (as values), the number above them. */
+  stack?: StackSegment[]
+  /** A total under a sum line: a rule above it and its number in bold. */
+  sum?: boolean
   /** One scenario's narrow column: a rank badge sits beside its value, not over it. */
   narrow?: boolean
   value: number | null
@@ -1235,6 +1323,41 @@ function Cell({
     </Box>
   )
 
+  if (stack && bar !== undefined && !empty) {
+    return (
+      <ButtonBase
+        disabled={!onClick}
+        onClick={onClick}
+        sx={{
+          flexDirection: 'column',
+          alignItems: 'stretch',
+          justifyContent: 'center',
+          gap: 0.375,
+          height: 1,
+          minHeight: 0,
+          px: { md: 0.75, xl: 1.25 },
+          borderTop: sum ? 2 : 0,
+          borderColor: 'base.200',
+          borderRadius: 0,
+          '&.Mui-focusVisible': focusRing,
+        }}
+      >
+        <Typography
+          variant="body2"
+          noWrap
+          sx={{
+            textAlign: 'left',
+            fontWeight: sum ? 700 : undefined,
+            color: tone ?? (quiet ? 'base.300' : 'base.50'),
+          }}
+        >
+          {text}
+        </Typography>
+        <StackTrack segments={stack} scale={bar} />
+      </ButtonBase>
+    )
+  }
+
   if (bar !== undefined && !empty) {
     // The bar runs in the room the rank badge leaves; −1…+1 of the half-cell.
     const reach = bar > 0 ? Math.max(-1, Math.min(1, value / bar)) : 0
@@ -1280,7 +1403,9 @@ function Cell({
         // N/A is plain, quiet text.
         border: score && empty && !versionOnly ? 1 : 0,
         borderBottom: score ? undefined : 1,
+        ...(sum ? { borderTop: 2, mx: { xs: 0.5, md: 1 } } : {}),
         borderColor: score ? 'border.default' : 'border.subtle',
+        ...(sum ? { borderTopColor: 'base.200' } : {}),
         bgcolor: fill ?? 'transparent',
         color:
           baseline && !empty
@@ -1310,7 +1435,7 @@ function Cell({
         <Typography
           variant={score && !empty ? 'chartValueLarge' : 'body2'}
           noWrap
-          sx={{ position: 'relative', color: 'inherit' }}
+          sx={{ position: 'relative', color: 'inherit', fontWeight: sum ? 700 : undefined }}
         >
           {text}
         </Typography>
@@ -1407,6 +1532,70 @@ function BarTrack({
           {text}
         </Typography>
       </Box>
+    </Box>
+  )
+}
+
+type AcresRole = 'head' | 'closed' | 'part' | 'sum'
+
+/** One piece of a stacked bar: from and to are values on the total's scale. */
+interface StackSegment {
+  from: number
+  to: number
+  /** The first part is solid; the second, lighter, so the two tell apart in the total. */
+  light: boolean
+}
+
+/** Each part's bar starts where the one before it ends; the total stacks them both. */
+function stackFor(
+  role: AcresRole,
+  node: CriterionNode,
+  parts: { node: CriterionNode }[],
+  { first, second }: { first: number; second: number },
+): StackSegment[] | undefined {
+  if (role === 'head') return undefined
+  if (role === 'sum' || role === 'closed')
+    return [
+      { from: 0, to: first, light: false },
+      { from: first, to: first + second, light: true },
+    ]
+  return node === parts[0]?.node
+    ? [{ from: 0, to: first, light: false }]
+    : [{ from: first, to: first + second, light: true }]
+}
+
+/** A bar from the cell's left edge, in segments that add up, all on one scale. */
+function StackTrack({ segments, scale }: { segments: StackSegment[]; scale: number }) {
+  const theme = useTheme()
+  const at = (value: number) => (scale > 0 ? Math.max(0, Math.min(1, value / scale)) * 100 : 0)
+  return (
+    <Box
+      aria-hidden
+      sx={{
+        position: 'relative',
+        height: ranking.stackBar.height,
+        borderRadius: 0.4,
+        bgcolor: 'translucent.200',
+        overflow: 'hidden',
+      }}
+    >
+      {segments.map((segment) => (
+        <Box
+          key={`${segment.from}-${segment.to}`}
+          sx={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: `${at(segment.from)}%`,
+            width: `${at(segment.to) - at(segment.from)}%`,
+            // A part too small to see still shows as a sliver.
+            minWidth: segment.to > segment.from ? 2 : 0,
+            bgcolor: theme.chart.voting.above,
+            opacity: segment.light ? ranking.stackBar.lightOpacity : 1,
+            transition: 'left 300ms ease, width 300ms ease',
+          }}
+        />
+      ))}
     </Box>
   )
 }

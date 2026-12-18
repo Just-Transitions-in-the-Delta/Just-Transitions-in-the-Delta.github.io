@@ -148,6 +148,7 @@ export const UI = {
   forthcoming: 'Forthcoming',
   restorationSplit: 'Managed wetlands and wet-soil agriculture',
   restorationSplitTag: '50/50 split',
+  acresTotal: 'Total restored acres',
   notRun: 'not run',
   /** A row that is one version of New Green Watershed, under the other scenarios. */
   versionOnly: 'NGW only',
