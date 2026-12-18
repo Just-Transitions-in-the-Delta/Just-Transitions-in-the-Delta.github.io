@@ -38,6 +38,27 @@ export interface DocYear {
 
 export const DOC_YEARS: DocYear[] = [
   {
+    year: '2026',
+    workshops: [
+      {
+        id: 'public-workshop-3',
+        day: 'Nov 05',
+        isoDate: '2026-11-05',
+        date: 'November 5th, 2026',
+        title: 'Public Workshop #3',
+        docs: [
+          {
+            badge: 'Report',
+            title: 'Full Report',
+            img: IMG + 'report-cover.png',
+            desc: 'Complete workshop documentation and summary of public feedback and findings.',
+            actions: [onBox('2661596800600')],
+          },
+        ],
+      },
+    ],
+  },
+  {
     year: '2025',
     workshops: [
       {
