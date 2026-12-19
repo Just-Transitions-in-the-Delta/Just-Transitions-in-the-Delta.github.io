@@ -5,14 +5,13 @@ import { Box, Typography, useMediaQuery, useTheme } from '@mui/material'
 import { ActionButton, ScrollReveal } from '@/ui'
 import { assetUrl } from '@/utils/baseUrl'
 import { textOverImage } from '@/theme'
-import type { HOME_PHOTOS } from '@/content/home'
+import type { HomePhoto } from '@/content/home'
 import PanelSlant from './PanelSlant'
 
 type ResponsiveValue<T> = T | Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', T>>
-type HomePhoto = (typeof HOME_PHOTOS)[keyof typeof HOME_PHOTOS]
 
 interface HomeImagePanelProps {
-  /** The photo, its text and its button, from src/content/home.ts. */
+  /** The photo, its text and its button (if it has one), from src/content/home.ts. */
   photo: HomePhoto
   backgroundPosition: object
   backgroundSize?: object | string
@@ -44,9 +43,11 @@ function PanelText({
       >
         {photo.text}
       </Typography>
-      <Box sx={{ mt: theme.jtSpacing.component.lg }}>
-        <ActionButton {...photo.link} />
-      </Box>
+      {photo.link && (
+        <Box sx={{ mt: theme.jtSpacing.component.lg }}>
+          <ActionButton {...photo.link} />
+        </Box>
+      )}
     </ScrollReveal>
   )
 }
@@ -64,7 +65,7 @@ function DesktopImagePanel({
     <Box
       component="section"
       id={photo.id}
-      aria-label={photo.link.label}
+      aria-label={photo.label}
       sx={{
         position: 'relative',
         zIndex: 4,
@@ -101,7 +102,7 @@ function MobileImagePanel({
     <Box
       component="section"
       id={photo.id}
-      aria-label={photo.link.label}
+      aria-label={photo.label}
       sx={{ position: 'relative', zIndex: 4, bgcolor: 'base.900' }}
     >
       {/* The photo, cropped by the panel's own small-screen position. */}

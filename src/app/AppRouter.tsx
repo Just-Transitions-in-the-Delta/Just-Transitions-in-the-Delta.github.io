@@ -7,6 +7,7 @@ import ScenarioData from '../features/repository/ScenarioData'
 import ServiceLearning from '../features/repository/ServiceLearning'
 import ScenarioPlanningPage from '../features/background/ScenarioPlanningPage'
 import AboutPage from '../features/background/AboutPage'
+import CoLearningPage from '../features/co-learning/CoLearningPage'
 import LandingPage from '../features/scenario-narration/LandingPage'
 import BackgroundPage from '../features/scenario-narration/BackgroundPage'
 import KeyParametersPage from '../features/scenario-narration/KeyParametersPage'
@@ -50,6 +51,7 @@ export default function AppRouter() {
       <Route path="/pages/resources" element={<Resources />} />
       <Route path="/pages/scenario-planning" element={<ScenarioPlanningPage />} />
       <Route path="/pages/about-us" element={<AboutPage />} />
+      <Route path="/pages/co-learning" element={<CoLearningPage />} />
       <Route path="/pages/governance" element={deferred(<GovernancePage />)} />
       <Route
         path="/pages/scenario-explorer"

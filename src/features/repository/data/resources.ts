@@ -45,6 +45,17 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    title:
+      'Varying Seasonal Runoff Drives the Timing and Volume of Water-Dependent Recreational Activities in the Sacramento-San Joaquin Delta',
+    source: 'Water Resources Research',
+    meta: 'Jeffrey S. Jenkins, Isaac T. Sanchez, Laurel G. Larsen, Daniel R. Cayan, Yu Cai, Brett Milligan, 2026',
+    kicker: 'Abstract',
+    paras: [
+      'Climate variations affect access to recreational opportunities through different mechanisms that influence the provisioning of water and ecosystem services. From 2000 to 2022, Northern and Central California experienced extreme climate fluctuations, with alternating multi-year dry spells and wet years causing highly variable runoff from the Sierra Nevada into the Sacramento-San Joaquin Delta. This study assesses how these hydroclimatic variations influence regional recreation by analyzing summer activities (boating, day use) alongside winter activities (birding, waterfowl hunting) at state parks and wildlife areas. The objective is to evaluate how monthly visitor volume and timing shift during drought versus wet conditions, distinguishing between activities directly or indirectly dependent on water resources. During summer droughts with critical low runoff, recreational activity declines sharply; boating drops by 65.8% and day use decreases by 13.8% at state park units. Conversely, winter droughts correlate with increased recreational engagement. Critical low runoff is associated with a 23.4% increase in birding observations and a 50.2% increase in waterfowl hunting takes. This winter increase occurs because restricted wetland resources concentrate waterfowl populations, making them more accessible to visitors. Activities directly dependent on water resources, including recreational fisheries, show the highest sensitivity to runoff fluctuations. We also find that visitor spending is highest during critical drought and wet runoff extremes, reflecting winter demand in drought years, and summer demand in the wettest years. These results highlight the vulnerability of water-dependent recreation and its economic contributions as climate change accelerates the frequency and magnitude of extreme wet and dry cycles.',
+    ],
+    href: 'https://doi.org/10.1029/2025WR043188',
+  },
+  {
     title: '2023 California Delta Residents Survey',
     source: 'OPENICPSR: Inter-university Consortium for Political and Social Research',
     meta: 'Jess Rudnick, Kenji Tomari, Kristin Dobbin, et. al, 2023',

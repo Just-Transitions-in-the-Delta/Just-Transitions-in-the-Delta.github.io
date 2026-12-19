@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material'
 import { jtSpacing } from '@/theme'
-import { ActionButton, NumberedHeading } from '@/ui'
+import { NumberedHeading } from '@/ui'
 import { CitedText } from './citations'
 import { type SectionProps, methodologyTextColumnSx, sectionSx } from './criterionLayout'
 
@@ -35,11 +35,6 @@ export default function WhatSection({ story, accent }: SectionProps) {
           </Typography>
         ))}
       </Stack>
-      <ActionButton
-        label="Read full documentation"
-        variant="outlined"
-        sx={{ gridColumn: 1, justifySelf: 'start', mt: jtSpacing.component.lg }}
-      />
     </Box>
   )
 }

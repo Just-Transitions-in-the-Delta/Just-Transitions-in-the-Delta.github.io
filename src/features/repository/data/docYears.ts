@@ -45,7 +45,7 @@ export const DOC_YEARS: DocYear[] = [
         day: 'Nov 05',
         isoDate: '2026-11-05',
         date: 'November 5th, 2026',
-        title: 'Public Workshop #3',
+        title: 'Final Public Workshop #3',
         docs: [
           {
             badge: 'Report',

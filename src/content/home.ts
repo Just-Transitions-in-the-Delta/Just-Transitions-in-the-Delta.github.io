@@ -85,27 +85,37 @@ export const WHAT_IF: {
   cta: { label: 'View Future Scenarios', href: '/scenarios' },
 }
 
+export interface HomePhoto {
+  id: string
+  image: string
+  /** The panel's name for screen readers; it isn't shown. */
+  label: string
+  text: string
+  link?: HomeLink
+}
+
 /** The full-bleed photo panels between the narrative panels, top to bottom. */
 export const HOME_PHOTOS = {
   justTransition: {
     id: 'futures-photo',
     image: 'images/community-fishing.jpg',
+    label: 'What is a just transition?',
     text: 'The term Just Transition is used in the domains of climate, energy, and environmental justice and refers to efforts to reduce inequity in society. This project seeks to advance such efforts by democratizing science and decision making in the Delta through a participatory scenario planning process.',
-    link: { label: 'What is a just transition?' },
   },
   scenarioPlanning: {
     id: 'stakes-photo',
     image: 'images/exhibit.jpg',
+    label: 'Participatory Scenario Planning',
     text: 'By envisioning diverse ways in which climate, governance, and ecosystems might co-evolve, scenario-based planning offers tools to reflect on current actions and goals, and in turn, fosters shared learning and socio-technical innovation.',
     link: { label: 'Participatory Scenario Planning', href: '/pages/scenario-planning' },
   },
-  deltaInTransition: {
+  longRangePlanning: {
     id: 'works-photo',
     image: 'images/tulare-basin.jpg',
+    label: 'Long-range salinity planning',
     text: 'Salinity management in the Delta during drought has historically been done on an emergency basis. However, with future droughts and sea-level rise more likely, long-range planning that creatively visions new futures for salinity management while holistically considering the tradeoffs associated with those futures is needed.',
-    link: { label: 'A Delta in Transition' },
   },
-} satisfies Record<string, { id: string; image: string; text: string; link: HomeLink }>
+} satisfies Record<string, HomePhoto>
 
 /** The "How it works?" panel's lead, before its steps. */
 export const WORKS_INTRO = {
@@ -208,6 +218,9 @@ export const WORK_STEPS: WorkStep[] = [
   {
     title: 'Governance & Co-Learning',
     text: 'Shared learning across community knowledge, research, and practice helps reveal what a just transition asks of planning in the Delta.',
-    links: [{ label: 'How to act' }, { label: 'Read the reflections' }],
+    links: [
+      { label: 'How to act', href: '/pages/governance' },
+      { label: 'Read the reflections', href: '/pages/co-learning' },
+    ],
   },
 ]

@@ -43,8 +43,8 @@ export const TEAM: {
   pendingNote: 'Their bios are forthcoming.',
   members: [
     {
-      name: 'Brett Milligan, MLA',
-      bio: ' is a landscape architect and professor of landscape architecture and environmental design at the University of California, Davis. He is a co-founder of the Dredge Research Collaborative, a nonprofit organization dedicated to exploring the human alteration and design of sedimentary landscapes, and at UC Davis, the director of the Metamorphic Landscapes Lab, dedicated to prototyping landscape-based adaptations to conditions of accelerated climatic and environmental change through transdisciplinary design research. Much of his work is based in California and the Bay-Delta region, undoing and reworking colonial legacies of land reclamation, water infrastructure, flood control and fire suppression.',
+      name: 'Brett Milligan',
+      bio: ' is professor of Landscape Architecture and Environmental Design in the Department of Human Ecology at UC Davis. He is the director of the Metamorphic Landscapes Lab and served as the lead investigator for the Just Transitions project.',
     },
     {
       name: 'Ana M. Zepeda, Ph.D.',

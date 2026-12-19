@@ -58,13 +58,6 @@ export const navItems: NavItem[] = [
     caption: 'Explore the project background and its approach to just transitions.',
     groups: [
       {
-        label: 'The Delta',
-        items: [
-          { label: 'A Delta in Transition', href: '#', disabled: true },
-          { label: 'What are current conditions?', href: '#', disabled: true },
-        ],
-      },
-      {
         label: 'The Project',
         items: [
           { label: 'Participatory Scenario Planning', href: '/pages/scenario-planning' },
@@ -161,7 +154,7 @@ export const navItems: NavItem[] = [
   },
   {
     label: 'Co-Learning',
-    disabled: true,
+    href: '/pages/co-learning',
   },
   {
     label: 'Resources',

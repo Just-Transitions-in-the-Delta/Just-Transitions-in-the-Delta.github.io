@@ -108,7 +108,7 @@ export default function HomePage() {
             <StakesPanel bg={panelBg.stakes} />
             <PanelSlant color={panelBg.stakes} attachment="after" tilt="up-right" />
             <HomeImagePanel
-              photo={HOME_PHOTOS.deltaInTransition}
+              photo={HOME_PHOTOS.longRangePlanning}
               textPositionY="50%"
               backgroundPosition={{ xs: '62% center', md: 'center 42%', lg: 'center bottom 10%' }}
               textWidth="75ch"

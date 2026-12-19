@@ -1,6 +1,6 @@
 // Repository page for references, research articles, and modeling resources.
 import { Box, Typography } from '@mui/material'
-import { ActionButton, ScrollReveal, type NavRailItem } from '@/ui'
+import { ScrollReveal, type NavRailItem } from '@/ui'
 import { assetUrl } from '@/utils/baseUrl'
 import { jtSpacing } from '@/theme'
 import PageSection from './PageSection'
@@ -70,14 +70,10 @@ export default function Resources() {
             <Typography variant="h3" sx={{ mb: jtSpacing.component.md }}>
               California Water &amp; Environmental Modeling Forum
             </Typography>
-            <Typography
-              variant="body1"
-              sx={{ mb: jtSpacing.component.lg, maxWidth: '52ch', color: 'base.100' }}
-            >
+            <Typography variant="body1" sx={{ maxWidth: '52ch', color: 'base.100' }}>
               This wiki serves as a collaborative platform for sharing information, resources, and
               documentation related to modeling efforts focused on the Delta ecosystem.
             </Typography>
-            <ActionButton label="Model inventory" />
           </Box>
         </ScrollReveal>
       </PageSection>
