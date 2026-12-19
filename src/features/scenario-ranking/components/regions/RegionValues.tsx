@@ -39,6 +39,8 @@ export interface RegionValuesProps {
   scenarios: ScenarioKey[]
   /** The cell behind a shapefile region under one scenario; null where nothing lines up. */
   coordsFor: (region: string, scenario: ScenarioKey) => Coords | null
+  /** The value a region's difference is read against: its scenario's own baseline. */
+  baseFor: (region: string, scenario: ScenarioKey) => number | null
   /** The subteam's own score under each map. Omit where the maps feed no score. */
   caption?: (scenario: ScenarioKey) => string
   /** What the fill measures, for the legend. */
@@ -76,6 +78,8 @@ export interface RegionValuesProps {
    * baseline itself is 0. Without it the panel's range is spread over the palette.
    */
   scorePerPoint?: number
+  /** With scorePerPoint, a point needs the full change: no rounding up to it. */
+  scoreFullSteps?: boolean
   /**
    * Number the regions on the maps and list every value in one table beneath,
    * a row per region under the maps' own columns. Picking a row outlines that
@@ -104,6 +108,7 @@ export function RegionValues({
   team,
   scenarios,
   coordsFor,
+  baseFor,
   caption,
   unitLabel,
   changeToggle,
@@ -118,6 +123,7 @@ export function RegionValues({
   scoreScale,
   onScale,
   scorePerPoint,
+  scoreFullSteps,
   regionTable,
   pickedRegion,
   onPickedRegionChange,
@@ -142,12 +148,10 @@ export function RegionValues({
     onPickedRegionChange?.(region)
   }
 
-  // Every cell in the panel, so one scale serves every map, and Business as
-  // Usual's even when it is not a column: a difference is read against it.
+  // Every cell in the panel, so one scale serves every map.
   const grid = useMemo(() => {
     const out = new Map<string, { coords: Coords; cell: Cell } | null>()
-    const read: ScenarioKey[] = scenarios.includes('bau') ? scenarios : [...scenarios, 'bau']
-    for (const scenario of read) {
+    for (const scenario of scenarios) {
       for (const shape of shapes) {
         const coords = coordsFor(shape.name, scenario)
         const cell = coords ? valueAt(coords) : null
@@ -162,7 +166,7 @@ export function RegionValues({
   const reads = (scenario: ScenarioKey, region: string): number | null => {
     const here = at(scenario, region)?.cell.value ?? null
     if (reading === 'level') return here
-    const base = at('bau', region)?.cell.value ?? null
+    const base = baseFor(region, scenario)
     return here === null || base === null ? null : here - base
   }
 
@@ -217,13 +221,17 @@ export function RegionValues({
     return { fill: theme.palette.salinity.teal, opacity: 0.12 + strength * 0.88 }
   }
 
-  // The team's own rule: the region's change from Business as Usual, in points.
+  // The team's own rule: the region's change from its scenario's baseline, in points.
   const ruled = !!scoreScale && !isScore && scorePerPoint !== undefined
   const ruleScore = (scenario: ScenarioKey, region: string): number | null => {
     const here = at(scenario, region)?.cell.value ?? null
-    const base = at('bau', region)?.cell.value ?? null
+    const base = baseFor(region, scenario)
     if (here === null || base === null || scorePerPoint === undefined) return null
-    const points = Math.round((direction * (here - base)) / scorePerPoint)
+    const change = (direction * (here - base)) / scorePerPoint
+    // The nudge keeps a change of exactly one step from falling short in floating point.
+    const points = scoreFullSteps
+      ? Math.trunc(change + Math.sign(change) * 1e-9)
+      : Math.round(change)
     return Math.max(-SCORE_SPAN, Math.min(SCORE_SPAN, points))
   }
   const paintAt = (scenario: ScenarioKey, region: string, value: number | null) => {
@@ -251,7 +259,7 @@ export function RegionValues({
           ? {
               worse: '−5',
               better: '+5',
-              note: `score: +1 per percentage point ${direction > 0 ? 'above' : 'below'} Business as Usual, ±5 at most`,
+              note: `score: +1 per ${scorePerPoint === 0.01 ? 'percentage point' : `${Math.round(scorePerPoint * 100)} percentage points`} ${direction > 0 ? 'above' : 'below'} Business as Usual, ±5 at most`,
             }
           : reading === 'change'
             ? {

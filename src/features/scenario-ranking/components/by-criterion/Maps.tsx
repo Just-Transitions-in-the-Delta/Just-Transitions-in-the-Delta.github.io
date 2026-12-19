@@ -165,8 +165,16 @@ export function Maps({
           sameStyleForChange
           plainValues={node.asPublished}
           scoreScale
-          // A share is scored one point per percentage point against Business as Usual.
-          scorePerPoint={node.unit === 'share' && !node.asPublished ? 0.01 : undefined}
+          // A share is scored one point per percentage point against Business as Usual;
+          // Recreation's, one point per full 5.
+          scorePerPoint={
+            node.unit === 'share' && !node.asPublished
+              ? team === 'recreation'
+                ? 0.05
+                : 0.01
+              : undefined
+          }
+          scoreFullSteps={team === 'recreation'}
           onScale={onScale}
           hideLegend
           fit
@@ -179,6 +187,13 @@ export function Maps({
                   period: year ?? state.period,
                   climate: state.climate,
                 }
+              : null
+          }
+          // The table's own baselines: CalSim's for its runs, the Historical for outflow.
+          baseFor={(region, scenario) =>
+            keys[region]
+              ? (pointAt({ ...state, place: keys[region] }, node, scenario, year ?? state.period)
+                  .base?.value ?? null)
               : null
           }
           unitLabel={unitWord(node)}

@@ -54,6 +54,8 @@ export interface MetricInfo {
   scored?: string
   scale?: {
     step?: string
+    /** How much change earns one point, in `step` units; 1 when not given. */
+    perPoint?: number
     axis: string
     lowerBetter?: boolean
     bands?: string[]

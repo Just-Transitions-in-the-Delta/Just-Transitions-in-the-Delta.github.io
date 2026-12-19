@@ -226,7 +226,7 @@ export function Pairs({ rows }: { rows: [string, string][] }) {
 }
 
 /**
- * The −5…+5 scale for a score set one point per `step` against Business as Usual:
+ * The −5…+5 scale for a score set one point per `perPoint` of `step` against Business as Usual:
  * each swatch over the difference that earns it. `axis` names that difference for
  * screen readers; the sentence after the scale says it on screen. Where more of the measure is worse,
  * the scale runs from +5 points' more at −5 to 5 points' fewer at +5. A score set by
@@ -236,6 +236,7 @@ export function Pairs({ rows }: { rows: [string, string][] }) {
  */
 export function ScoreScale({
   step = '',
+  perPoint = 1,
   axis,
   lowerBetter,
   bands,
@@ -243,6 +244,7 @@ export function ScoreScale({
   scores = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5],
 }: {
   step?: string
+  perPoint?: number
   axis: string
   lowerBetter?: boolean
   bands?: string[]
@@ -250,7 +252,7 @@ export function ScoreScale({
   scores?: number[]
 }) {
   const tick = (score: number) => {
-    const difference = lowerBetter ? -score : score
+    const difference = (lowerBetter ? -score : score) * perPoint
     const edge = Math.abs(score) === 5 ? (difference > 0 ? '≥' : '≤') : ''
     return `${edge}${fmtScore(difference)}${step}`
   }
