@@ -170,7 +170,7 @@ export const BAU_SALINITY = {
   ],
 } as const;
 
-/** What covers the land, as shares of the Delta read from the board's bars. */
+/** What covers the land, as the board's landscape maps color it. */
 export type LandCover =
   | "water"
   | "wetland"
@@ -178,16 +178,20 @@ export type LandCover =
   | "urban"
   | "agriculture";
 
+/** A class as its source data names it, and the land cover it is colored as. */
+export type LandscapeClass = { value: string; cover: LandCover };
+
 export const BAU_DRIVERS: {
   title: string;
   reclamation: {
     title: string;
     text: string;
-    landscapes: {
-      title: string;
-      image: string;
-    }[];
-    /** The key both landscape maps share. */
+    /** The swipe map's two sides, each with its source's own classes. */
+    landscapes: Record<
+      "early1800s" | "in2015",
+      { title: string; classes: LandscapeClass[] }
+    >;
+    /** The key both sides of the swipe map share. */
     covers: { cover: LandCover; label: string }[];
     credit: string;
   };
@@ -205,16 +209,39 @@ export const BAU_DRIVERS: {
   reclamation: {
     title: "Land reclamation: Turning wetlands into farmland",
     text: "Land reclamation transformed the Delta. More than 95% of its wetlands were lost, along with much of its transitional, riparian, and upland habitat. Much of this land is now used for agriculture or urban development.",
-    landscapes: [
-      {
+    landscapes: {
+      early1800s: {
         title: "Historical landscape",
-        image: "/images/scenarios/business-as-usual/historical-landscape.webp",
+        classes: [
+          { value: "Emergent Marsh", cover: "wetland" },
+          { value: "Seasonal Wetlands", cover: "natural" },
+          { value: "Riparian Mosaic", cover: "natural" },
+          { value: "Oak Savanna Grassland", cover: "natural" },
+          { value: "Open Water", cover: "water" },
+        ],
       },
-      {
+      in2015: {
         title: "Modern landscape",
-        image: "/images/scenarios/business-as-usual/modern-landscape.webp",
+        classes: [
+          { value: "P | PASTURE", cover: "agriculture" },
+          { value: "F | FIELD CROPS", cover: "agriculture" },
+          { value: "T | TRUCK NURSERY AND BERRY CROPS", cover: "agriculture" },
+          { value: "I | IDLE", cover: "agriculture" },
+          {
+            value: "S | SEMIAGRICULTURAL AND INCIDENTAL TO AGRICULTURE",
+            cover: "agriculture",
+          },
+          { value: "V | VINEYARD", cover: "agriculture" },
+          { value: "D | DECIDUOUS FRUITS AND NUTS", cover: "agriculture" },
+          { value: "R | RICE", cover: "agriculture" },
+          { value: "C | CITRUS AND SUBTROPICAL", cover: "agriculture" },
+          { value: "NV | NATIVE VEGETATION", cover: "natural" },
+          { value: "NR | RIPARIAN VEGETATION", cover: "natural" },
+          { value: "U | URBAN", cover: "urban" },
+          { value: "NW | WATER SURFACE", cover: "water" },
+        ],
       },
-    ],
+    },
     covers: [
       { cover: "wetland", label: "Freshwater emergent wetland" },
       { cover: "natural", label: "Other natural areas" },
@@ -222,7 +249,8 @@ export const BAU_DRIVERS: {
       { cover: "urban", label: "Urban" },
       { cover: "water", label: "Water" },
     ],
-    credit: "Historic habitat and land use mapping data courtesy of SFEI.",
+    credit:
+      "Historic habitat mapping data courtesy of SFEI. 2015 land use mapped by Land IQ (CDFW BIOS ds2791).",
   },
   subsidence: {
     title: "Subsidence: Losing the Delta’s peat soils",

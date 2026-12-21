@@ -1,7 +1,7 @@
 import { palette } from './palette'
 
 export const chart = {
-  // The Business as Usual page's Delta landscapes, in the colors of the landscape maps beside them.
+  // The Business as Usual landscape maps' land cover, in the colors of the board's landscape maps.
   landCover: {
     water: '#1a5bab',
     wetland: '#5aa088',

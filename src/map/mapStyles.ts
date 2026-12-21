@@ -10,6 +10,11 @@ export const LAND_SUBSIDENCE_SOURCE = {
   url: 'mapbox://justtransition.delta_land_subsidence_2017_res10',
   tileSize: 512,
 } as const
+/** Business as Usual's landscapes: SFEI's early 1800s habitats and Land IQ's 2015 land use. */
+export const BAU_LANDSCAPES_SOURCE = {
+  type: 'vector',
+  url: 'mapbox://justtransition.bau_landscapes',
+} as const
 export const HERO_MAP_STYLE = 'mapbox://styles/justtransition/cmtncuva000dx01sl6l106n20'
 
 export const fillParentStyle = {

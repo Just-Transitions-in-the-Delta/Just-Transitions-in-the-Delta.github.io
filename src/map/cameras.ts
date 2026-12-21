@@ -165,6 +165,11 @@ export const STORY_BOUNDS = {
     [-122.28, 37.65],
     [-121.15, 38.36],
   ],
+  /** Business as Usual's landscape swipe map: both years' layers whole. */
+  landscapes: [
+    [-121.95, 37.62],
+    [-121.18, 38.82],
+  ],
   /** Business as Usual's land elevation map: the Delta's land below sea level, Stockton in view. */
   landElevation: [
     [-121.95, 37.72],

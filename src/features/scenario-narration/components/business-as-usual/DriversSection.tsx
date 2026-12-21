@@ -2,10 +2,10 @@ import { Box, Stack, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 import { BAU_DRIVERS } from '@/content/businessAsUsual'
 import { chart, jtSpacing } from '@/theme'
-import { assetUrl } from '@/utils/baseUrl'
 import { highlightPhrases } from '@/utils/highlightText'
 import Chapter from './Chapter'
 import ElevationMap from './ElevationMap'
+import LandscapeSwipeMap from './LandscapeSwipeMap'
 import WhenNear from './WhenNear'
 
 const { reclamation, subsidence, climate } = BAU_DRIVERS
@@ -70,7 +70,7 @@ function MapFigure({
   )
 }
 
-/** The colors both landscape maps are drawn in. */
+/** The colors both sides of the landscape swipe map are drawn in. */
 function LandCoverKey() {
   return (
     <Box>
@@ -122,12 +122,10 @@ function ElevationScale() {
   )
 }
 
-const fullRow = { xs: '1 / -1', lg: 'auto' }
-
 /**
  * What is already changing the Delta: reclamation, sinking land, and the climate. From lg up
- * its three maps share one grid of three columns: the Delta before and after reclamation, then
- * its sunken land under the modern map, beside the text on subsidence and climate.
+ * it is one grid of three columns: the text spans the first two, and the two maps stack in the
+ * third, the landscape swipe map over the land elevation map, one width.
  */
 export default function DriversSection({ id }: { id: string }) {
   return (
@@ -150,26 +148,22 @@ export default function DriversSection({ id }: { id: string }) {
         >
           <Stack
             spacing={jtSpacing.component.lg}
-            sx={{ gridColumn: fullRow, justifyContent: 'space-between' }}
+            sx={{
+              gridColumn: { xs: '1 / -1', lg: '1 / 3' },
+              justifyContent: 'space-between',
+            }}
           >
             <Driver {...reclamation} />
             <LandCoverKey />
           </Stack>
-          {reclamation.landscapes.map(({ title, image }) => (
-            <MapFigure
-              key={title}
-              title={title}
-              map={
-                <Box
-                  component="img"
-                  src={assetUrl(image)}
-                  alt={`${title} map of the Delta`}
-                  loading="lazy"
-                  sx={{ display: 'block', width: 1, height: mapHeight, objectFit: 'contain' }}
-                />
-              }
-            />
-          ))}
+          <Box sx={{ gridColumn: { xs: '1 / -1', lg: '3' } }}>
+            <WhenNear
+              label="Swipe map of the Delta's land cover in the early 1800s and in 2015"
+              sx={{ height: mapHeight, borderRadius: 1, borderColor: 'base.400' }}
+            >
+              <LandscapeSwipeMap />
+            </WhenNear>
+          </Box>
 
           <Box sx={{ gridColumn: { xs: '1 / -1', lg: '1 / 3' } }}>
             <Driver {...subsidence} />
