@@ -1,7 +1,7 @@
 // The scenarios landing page's words: the hero, the four sticky panels, the adaptation
 // scenario cards and the next steps. src/features/scenario-narration keeps only layout.
 import { assetUrl } from '@/utils/baseUrl'
-import { scenarioName } from './names'
+import { scenarioName, scenarioSlug } from './names'
 
 export const LANDING_HERO = {
   title: 'Choose a future to explore',
@@ -12,9 +12,9 @@ export const LANDING_HERO = {
 export const LANDING_PANELS = [
   {
     id: 'current-operations',
-    railLabel: 'Current Operations',
-    title: 'Understand Current Operations',
-    body: 'Review the current operations and understand the key parameters that shape how we model the Delta.',
+    railLabel: scenarioName('bau'),
+    title: scenarioName('bau'),
+    body: 'Continue today’s water management, with emergency measures during drought. This is the starting point for comparing every other future.',
     bgcolor: 'base.700',
     image: '/images/scenarios/web/business-as-usual.webp',
   },
@@ -82,11 +82,11 @@ export const OUTFLOW_VARIATIONS: {
   },
 ]
 
-/** The Current Operations panel's two links; neither page is linked yet. */
-export const CURRENT_OPERATIONS_LINKS: { label: string; href?: string }[] = [
-  { label: 'Understand Key Parameters' },
-  { label: 'Understand Salinity Basics' },
-]
+/** The Business as Usual panel's button, to that scenario's story. */
+export const BUSINESS_AS_USUAL_LINK = {
+  label: `What is ${scenarioName('bau')}?`,
+  href: `/scenarios/${scenarioSlug('bau')}`,
+}
 
 export const ADAPTATION_CARDS = [
   {

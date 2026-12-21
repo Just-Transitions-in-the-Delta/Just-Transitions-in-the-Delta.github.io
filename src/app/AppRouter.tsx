@@ -10,6 +10,7 @@ import AboutPage from '../features/background/AboutPage'
 import CoLearningPage from '../features/co-learning/CoLearningPage'
 import LandingPage from '../features/scenario-narration/LandingPage'
 import BackgroundPage from '../features/scenario-narration/BackgroundPage'
+import BusinessAsUsualPage from '../features/scenario-narration/BusinessAsUsualPage'
 import KeyParametersPage from '../features/scenario-narration/KeyParametersPage'
 import StoryPage from '../features/scenario-narration/StoryPage'
 import MethodPage from '../features/scenario-modeling/MethodPage'
@@ -44,6 +45,7 @@ export default function AppRouter() {
       <Route path="/scenarios/ranking" element={deferred(<RankingPage />)} />
       <Route path="/scenarios/ranking/vote" element={deferred(<VotePage />)} />
       <Route path="/scenarios/ranking/:view" element={deferred(<RankingPage />)} />
+      <Route path="/scenarios/business-as-usual" element={<BusinessAsUsualPage />} />
       <Route path="/scenarios/:scenarioSlug" element={<StoryPage />} />
       <Route path="/pages/project-documentation" element={<ProjectDocumentation />} />
       <Route path="/pages/scenario-data" element={<ScenarioData />} />

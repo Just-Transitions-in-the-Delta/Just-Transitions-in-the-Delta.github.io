@@ -47,6 +47,20 @@ export const map = {
       elevationMinus20: 'rgba(20,29,31,0.6)',
       elevationMinus25: 'rgba(20,29,31,0.75)',
     },
+    // The Business as Usual board's marks: its stations, X2 markers and salinity intrusion lines.
+    businessAsUsual: {
+      // Salt reads pink and fresh reads teal, as everywhere else on the site
+      x2: palette.salinity.pink,
+      x2Label: palette.salinity.pinkText,
+      x2Line: palette.salinity.pink,
+      salinity: palette.salinity.teal,
+      monitoring: palette.common.white,
+      // Each water use is a dark icon on a white disc, told apart by shape
+      useDisc: palette.common.white,
+      useIcon: palette.base[900],
+      reclamation: palette.brand.primaryGreen,
+      management: palette.accent.pink,
+    },
     // Bolster and Fortify's three interventions, one hue each so the map and its chips match;
     // a selected one still turns cartography.highlight.
     bolsterAndFortify: {

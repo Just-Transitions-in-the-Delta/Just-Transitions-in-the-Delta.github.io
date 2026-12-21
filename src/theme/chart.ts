@@ -1,6 +1,16 @@
 import { palette } from './palette'
 
 export const chart = {
+  // The Business as Usual page's Delta landscapes, in the colors of the landscape maps beside them.
+  landCover: {
+    water: '#1a5bab',
+    wetland: '#5aa088',
+    natural: '#cddaac',
+    urban: '#7c89c4',
+    agriculture: '#f6a37b',
+  },
+  // The land subsidence map's ramp, lowest ground first.
+  subsidence: ['#c9a26b', '#eeea8f', '#7fb3a2'],
   axis: { text: palette.base[100], line: palette.base[300], grid: palette.translucent[400] },
   series: {
     primary: palette.brand.primaryGreen,

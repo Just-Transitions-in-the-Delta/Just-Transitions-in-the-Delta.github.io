@@ -7,7 +7,7 @@ import { Box, Stack, Typography, useTheme } from '@mui/material'
 import type { ReactNode } from 'react'
 import {
   ADAPTATION_CARDS,
-  CURRENT_OPERATIONS_LINKS,
+  BUSINESS_AS_USUAL_LINK,
   LANDING_PANELS,
   LANDING_SECTION_PHOTOS,
   OUTFLOW_VARIATIONS,
@@ -114,7 +114,7 @@ export default function MobileScenarioPanels() {
     <>
       <SectionTabs items={sectionTabs} ariaLabel="Scenario landing sections" />
 
-      {/* Current operations: its photo, then the panel's words and links. */}
+      {/* Business as Usual: its photo, then the panel's words and button. */}
       <LandingSection id={currentPanel.id} bgcolor={currentPanel.bgcolor}>
         {/* The baseline's photo gets the most room: its words are short. */}
         <SectionPhoto
@@ -124,18 +124,7 @@ export default function MobileScenarioPanels() {
         />
         <ScrollReveal sx={sectionPadding}>
           <SectionIntro id={currentPanel.id} title={currentPanel.title} body={currentPanel.body} />
-          <Stack
-            spacing={theme.jtSpacing.gap.sm}
-            sx={{ alignItems: 'flex-start', mt: theme.jtSpacing.component.lg }}
-          >
-            {CURRENT_OPERATIONS_LINKS.map((link, index) => (
-              <ActionButton
-                key={link.label}
-                {...link}
-                variant={index === 0 ? 'contained' : 'outlined'}
-              />
-            ))}
-          </Stack>
+          <ActionButton {...BUSINESS_AS_USUAL_LINK} sx={{ mt: theme.jtSpacing.component.lg }} />
         </ScrollReveal>
       </LandingSection>
 

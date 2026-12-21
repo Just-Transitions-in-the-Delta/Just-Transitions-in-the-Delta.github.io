@@ -160,6 +160,16 @@ export const STORY_BOUNDS = {
     [-121.72, 37.72],
     [-121.31, 38.44],
   ],
+  /** Business as Usual: Suisun Marsh to the south Delta, every compliance station in view. */
+  businessAsUsual: [
+    [-122.28, 37.65],
+    [-121.15, 38.36],
+  ],
+  /** Business as Usual's two maps of how far salt reached. */
+  salinityIntrusion: [
+    [-122.15, 37.72],
+    [-121.2, 38.45],
+  ],
   callingOnReserves: [
     [-122.85, 37.95],
     [-121.1, 41.4],

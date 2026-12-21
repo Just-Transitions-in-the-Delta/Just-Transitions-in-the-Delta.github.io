@@ -6,7 +6,7 @@ import { assetUrl } from '@/utils/baseUrl'
 import AdaptationPanels from './AdaptationPanels'
 import OutflowPanel from './OutflowPanel'
 import { navigation } from '@/theme'
-import { ADAPTATION_CARDS, CURRENT_OPERATIONS_LINKS, LANDING_PANELS } from '@/content/landing'
+import { ADAPTATION_CARDS, BUSINESS_AS_USUAL_LINK, LANDING_PANELS } from '@/content/landing'
 import MobileScenarioPanels from './MobileScenarioPanels'
 import WhatsNextPanel from './WhatsNextPanel'
 
@@ -166,15 +166,10 @@ function DesktopScenarioPanels() {
                       </Typography>
                       <Typography variant="bodyLarge">{panel.body}</Typography>
                       {index === 0 && (
-                        <Stack spacing={theme.jtSpacing.gap.sm} sx={{ alignItems: 'flex-start' }}>
-                          {CURRENT_OPERATIONS_LINKS.map((link, linkIndex) => (
-                            <ActionButton
-                              key={link.label}
-                              {...link}
-                              variant={linkIndex === 0 ? 'contained' : 'outlined'}
-                            />
-                          ))}
-                        </Stack>
+                        <ActionButton
+                          {...BUSINESS_AS_USUAL_LINK}
+                          sx={{ alignSelf: 'flex-start' }}
+                        />
                       )}
                     </Stack>
                   )}
