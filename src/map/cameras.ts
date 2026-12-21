@@ -165,6 +165,11 @@ export const STORY_BOUNDS = {
     [-122.28, 37.65],
     [-121.15, 38.36],
   ],
+  /** Business as Usual's land elevation map: the Delta's land below sea level, Stockton in view. */
+  landElevation: [
+    [-121.95, 37.72],
+    [-121.2, 38.48],
+  ],
   callingOnReserves: [
     [-122.85, 37.95],
     [-121.1, 41.4],

@@ -197,7 +197,6 @@ export const BAU_DRIVERS: {
     /** Phrases set in blue where they appear in the text. */
     highlights: string[];
     mapTitle: string;
-    image: string;
     scale: [string, string];
   };
   climate: { title: string; text: string; highlights: string[] };
@@ -233,7 +232,6 @@ export const BAU_DRIVERS: {
       "Because of this process, some areas of the Delta are as much as 25 feet below sea level",
     ],
     mapTitle: "Land elevation",
-    image: "/images/scenarios/business-as-usual/land-subsidence.webp",
     scale: ["25 feet below sea level", "Sea level"],
   },
   climate: {

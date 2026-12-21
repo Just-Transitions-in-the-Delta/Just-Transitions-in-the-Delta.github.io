@@ -4,6 +4,7 @@ import type { FeatureCollection } from 'geojson'
 import { chart, map } from '@/theme'
 import { assetUrl } from '@/utils/baseUrl'
 import { DELTA_START_VIEW, STORY_BOUNDS, STORY_MAX_BOUNDS, type MapBounds } from '../cameras'
+import { LAND_SUBSIDENCE_SOURCE } from '../mapStyles'
 import { HERO_MAP_STYLE } from '../mapStyles'
 import { flowArrows } from './flowArrows'
 import { scenarioMarkerIds, scenarioPatternIds, type ScenarioPattern } from './patterns'
@@ -508,9 +509,7 @@ const tunnelSources: SourceConfig[] = [
 
 const newGreenWatershedSubsidence: SourceConfig = {
   id: 'scenario-ngw-land-subsidence-2017',
-  type: 'raster-array',
-  url: 'mapbox://justtransition.delta_land_subsidence_2017_res10',
-  tileSize: 512,
+  ...LAND_SUBSIDENCE_SOURCE,
   visibilityScope: 'delta',
   layers: [
     {

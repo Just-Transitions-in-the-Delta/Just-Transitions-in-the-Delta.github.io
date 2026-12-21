@@ -5,6 +5,8 @@ import { chart, jtSpacing } from '@/theme'
 import { assetUrl } from '@/utils/baseUrl'
 import { highlightPhrases } from '@/utils/highlightText'
 import Chapter from './Chapter'
+import ElevationMap from './ElevationMap'
+import WhenNear from './WhenNear'
 
 const { reclamation, subsidence, climate } = BAU_DRIVERS
 
@@ -33,16 +35,17 @@ function Driver({
   )
 }
 
-/** A map of the Delta under its title. Every map is one height, so the outlines line up. */
-function DeltaMap({
+/** Every map is one height, so the landscapes' outlines line up. */
+const mapHeight = { xs: 380, sm: 520, xl: 580 }
+
+/** A map of the Delta under its title, with its key below. */
+function MapFigure({
   title,
-  image,
-  alt,
+  map,
   children,
 }: {
   title: string
-  image: string
-  alt: string
+  map: ReactNode
   children?: ReactNode
 }) {
   return (
@@ -61,19 +64,7 @@ function DeltaMap({
       >
         {title}
       </Typography>
-      <Box
-        component="img"
-        src={assetUrl(image)}
-        alt={alt}
-        loading="lazy"
-        sx={{
-          display: 'block',
-          width: 1,
-          height: { xs: 380, sm: 520, xl: 580 },
-          objectFit: 'contain',
-          my: jtSpacing.component.md,
-        }}
-      />
+      <Box sx={{ my: jtSpacing.component.md }}>{map}</Box>
       {children}
     </Box>
   )
@@ -165,20 +156,38 @@ export default function DriversSection({ id }: { id: string }) {
             <LandCoverKey />
           </Stack>
           {reclamation.landscapes.map(({ title, image }) => (
-            <DeltaMap key={title} title={title} image={image} alt={`${title} map of the Delta`} />
+            <MapFigure
+              key={title}
+              title={title}
+              map={
+                <Box
+                  component="img"
+                  src={assetUrl(image)}
+                  alt={`${title} map of the Delta`}
+                  loading="lazy"
+                  sx={{ display: 'block', width: 1, height: mapHeight, objectFit: 'contain' }}
+                />
+              }
+            />
           ))}
 
           <Box sx={{ gridColumn: { xs: '1 / -1', lg: '1 / 3' } }}>
             <Driver {...subsidence} />
           </Box>
           <Box sx={{ gridColumn: { xs: '1 / -1', lg: '3' }, gridRow: { lg: '2 / 4' } }}>
-            <DeltaMap
+            <MapFigure
               title={subsidence.mapTitle}
-              image={subsidence.image}
-              alt="Map of land elevation in the Delta, lowest on the central islands"
+              map={
+                <WhenNear
+                  label="Map of land elevation in the Delta, lowest on the central islands"
+                  sx={{ height: mapHeight, borderRadius: 1, borderColor: 'base.400' }}
+                >
+                  <ElevationMap />
+                </WhenNear>
+              }
             >
               <ElevationScale />
-            </DeltaMap>
+            </MapFigure>
           </Box>
           <Box sx={{ gridColumn: { xs: '1 / -1', lg: '1 / 3' } }}>
             <Driver {...climate} />
