@@ -37,10 +37,10 @@ export default function ScenarioChip({
         borderRadius: `${chipHeight / 2}px`,
         opacity: dimmed ? 0.5 : 1,
         transition: theme.transitions.create(['opacity', 'border-color']),
-        ...(symbol && symbolSwatchSx(symbol, selected)),
+        ...(symbol && !symbol.mark && symbolSwatchSx(symbol, selected)),
       })}
     >
-      {children}
+      {symbol?.mark ?? children}
     </Typography>
   )
 }

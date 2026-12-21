@@ -73,7 +73,7 @@ export default function StoryPage() {
       <Box component="main" sx={{ bgcolor: 'base.800', color: 'common.white' }}>
         <StoryHero
           scenario={scenario}
-          isTieredOutflows={isTieredOutflows}
+          numbered={!isTieredOutflows}
           scenarioSteps={isLgUp ? undefined : scenarioSteps}
         />
         {/* From lg to xl the sections ride under the scenario tabs; from xl up they're a rail. */}

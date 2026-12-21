@@ -1,6 +1,7 @@
 import type { Map as MapboxMap } from 'mapbox-gl'
 import { Layer, NavigationControl, Source, type LayerProps } from 'react-map-gl/mapbox'
 import BaseMap from '@/map/BaseMap'
+import type { BaselineTopic } from '@/content/businessAsUsual'
 import { STORY_BOUNDS } from '@/map/cameras'
 import { SALINITY_MAP_STYLE } from '@/map/mapStyles'
 import { map } from '@/theme'
@@ -104,8 +105,34 @@ const stationLayers: LayerProps[] = [
 const addStationIcons = (target: MapboxMap) =>
   registerStationIcons(target, { disc: colors.useDisc, icon: colors.useIcon })
 
+/** Every opacity a layer type draws with, so a dimmed layer fades whole, strokes and halos too. */
+const opacityProps: Record<string, string[]> = {
+  line: ['line-opacity'],
+  circle: ['circle-opacity', 'circle-stroke-opacity'],
+  symbol: ['icon-opacity', 'text-opacity'],
+}
+
+/** The layer at full strength, or faded back while another topic is picked out. */
+const withFocus = (layer: LayerProps, dimmed: boolean) => {
+  const strength = dimmed ? 0.15 : 1
+  // Mapbox keeps drawing icons at the last plain number it had, but follows a per-feature one
+  const opacity =
+    layer.type === 'symbol' ? ['case', ['==', ['geometry-type'], 'Point'], strength, 1] : strength
+  return {
+    ...layer,
+    paint: {
+      ...('paint' in layer ? layer.paint : {}),
+      ...Object.fromEntries((opacityProps[layer.type] ?? []).map((name) => [name, opacity])),
+    },
+  } as LayerProps
+}
+
+const stationTopic = (layer: LayerProps): BaselineTopic =>
+  layer.id === 'bau-uses' ? 'waterQuality' : 'salinity'
+
 /** The Delta today: every salinity and water quality station, and X2's distance up the rivers. */
-export default function BaselineMap() {
+export default function BaselineMap({ selected }: { selected: BaselineTopic | null }) {
+  const isDimmed = (topic: BaselineTopic) => selected !== null && selected !== topic
   return (
     <BaseMap
       initialViewState={{ bounds: STORY_BOUNDS.businessAsUsual }}
@@ -117,12 +144,12 @@ export default function BaselineMap() {
     >
       <Source id="bau-x2" type="geojson" data={dataUrl('x2-index.geojson')}>
         {x2Layers.map((layer) => (
-          <Layer key={layer.id} {...layer} />
+          <Layer key={layer.id} {...withFocus(layer, isDimmed('x2'))} />
         ))}
       </Source>
       <Source id="bau-stations" type="geojson" data={dataUrl('stations.geojson')}>
         {stationLayers.map((layer) => (
-          <Layer key={layer.id} {...layer} />
+          <Layer key={layer.id} {...withFocus(layer, isDimmed(stationTopic(layer)))} />
         ))}
       </Source>
       <NavigationControl position="bottom-right" showCompass={false} />

@@ -58,8 +58,6 @@ export const map = {
       // Each water use is a dark icon on a white disc, told apart by shape
       useDisc: palette.common.white,
       useIcon: palette.base[900],
-      reclamation: palette.brand.primaryGreen,
-      management: palette.accent.pink,
     },
     // Bolster and Fortify's three interventions, one hue each so the map and its chips match;
     // a selected one still turns cartography.highlight.

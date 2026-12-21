@@ -43,11 +43,12 @@ function StepArrow({ to, direction }: { to?: ScenarioContent; direction: 'previo
 /** The scenario's photo, number, title and plain-language premise. */
 export default function StoryHero({
   scenario,
-  isTieredOutflows,
+  numbered = true,
   scenarioSteps,
 }: {
   scenario: ScenarioContent
-  isTieredOutflows: boolean
+  /** Off for a story that isn't one of the numbered adaptation scenarios. */
+  numbered?: boolean
   /** Below lg, where the scenario tabs give way: its number among the five and arrows. */
   scenarioSteps?: ScenarioSteps
 }) {
@@ -100,10 +101,10 @@ export default function StoryHero({
           >
             All scenarios
           </Button>
-          {!isTieredOutflows && !scenarioSteps && (
+          {numbered && !scenarioSteps && (
             <Typography variant="numberArticle">{scenario.number}</Typography>
           )}
-          {!isTieredOutflows && scenarioSteps && (
+          {numbered && scenarioSteps && (
             <Stack
               direction="row"
               sx={{ alignItems: 'center', justifyContent: 'space-between', gap: jtSpacing.gap.sm }}

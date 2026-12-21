@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material'
 import { map } from '@/theme'
-import { layersBySlug, type MapScope } from './config'
+import { layersBySlug, type MapScope, type SourceConfig } from './config'
 import { symbolSwatchSx } from './symbolSwatch'
 
 interface LegendProps {
@@ -10,6 +10,7 @@ interface LegendProps {
   visibilityScope?: MapScope
 }
 
+/** A scenario's map key, listing the layers its map draws. */
 export default function Legend({
   scenarioSlug,
   visible = true,
@@ -23,6 +24,19 @@ export default function Legend({
 
   if (!legends.length) return null
 
+  return <LegendPanel legends={legends} visible={visible} selectedKey={selectedHabitatType} />
+}
+
+/** The key's panel over the map's top left corner; the items not selected dim. */
+export function LegendPanel({
+  legends,
+  visible = true,
+  selectedKey,
+}: {
+  legends: NonNullable<SourceConfig['legend']>[]
+  visible?: boolean
+  selectedKey?: string | null
+}) {
   return (
     <Stack
       spacing={2}
@@ -69,18 +83,18 @@ export default function Legend({
                   aria-hidden="true"
                   sx={{
                     width: 18,
-                    height: 14,
+                    height: item.mark ? 18 : 14,
                     flex: '0 0 auto',
-                    ...symbolSwatchSx(item, selectedHabitatType === item.selectionKey),
-                    opacity:
-                      selectedHabitatType && item.selectionKey !== selectedHabitatType ? 0.25 : 1,
+                    ...(!item.mark && symbolSwatchSx(item, selectedKey === item.selectionKey)),
+                    opacity: selectedKey && item.selectionKey !== selectedKey ? 0.25 : 1,
                   }}
-                />
+                >
+                  {item.mark}
+                </Box>
                 <Typography
                   variant="captionSmall"
                   sx={{
-                    opacity:
-                      selectedHabitatType && item.selectionKey !== selectedHabitatType ? 0.45 : 1,
+                    opacity: selectedKey && item.selectionKey !== selectedKey ? 0.45 : 1,
                   }}
                 >
                   {item.label}

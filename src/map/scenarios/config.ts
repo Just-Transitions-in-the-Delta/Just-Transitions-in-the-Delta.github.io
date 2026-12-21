@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { LayerProps } from 'react-map-gl/mapbox'
 import type { FeatureCollection } from 'geojson'
 import { chart, map } from '@/theme'
@@ -60,6 +61,8 @@ export interface LegendItem {
   dashed?: boolean
   pattern?: ScenarioPattern
   color?: string
+  /** Its own drawing, for a mark the kinds above can't make; it replaces the swatch. */
+  mark?: ReactNode
 }
 
 export interface SourceConfig {

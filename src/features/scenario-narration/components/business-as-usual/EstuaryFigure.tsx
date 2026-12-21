@@ -1,59 +1,54 @@
-import { Box } from '@mui/material'
+import { BAU_SALINITY } from '@/content/businessAsUsual'
 import { map } from '@/theme'
-import { assetUrl } from '@/utils/baseUrl'
+import WaterwaysMap, { MapLabel } from './WaterwaysMap'
 
-/** Where the water moves, traced over the waterways image in its own coordinates. */
+const { figureLabel, key } = BAU_SALINITY.preColonial
+
+/** Where the water moves, traced over the waterways drawing, each with its arrowhead. */
 const flows = [
-  // Saltwater, in through the Golden Gate and Carquinez Strait
-  'M55 500 H112 Q142 494 141 468 Q138 442 127 414 Q118 384 148 358 Q184 340 228 345 Q250 353 258 364 Q268 371 280 363 L288 355',
+  // Saltwater, in through Carquinez Strait
+  {
+    line: 'M262 672 Q338 626 419 635 Q460 650 475 670 Q493 683 510 670',
+    head: 'M500 657 L537 648 L522 683 Z',
+  },
   // The Sacramento
-  'M538 243 Q533 258 508 273 Q488 298 478 318 Q453 343 418 346 L392 353',
+  {
+    line: 'M990 447 Q981 475 935 502 Q898 548 880 585 Q833 631 769 637 L735 645',
+    head: 'M738 627 L702 652 L744 663 Z',
+  },
   // The San Joaquin
-  'M536 318 Q508 318 500 333 Q493 358 468 368 L436 369',
+  {
+    line: 'M986 585 Q935 585 920 613 Q907 659 861 677 L826 679',
+    head: 'M828 661 L788 680 L830 698 Z',
+  },
 ]
 
 /** The estuary before settlement: ocean and river water meeting in the low salinity zone. */
-export default function EstuaryFigure({ label }: { label: string }) {
+export default function EstuaryFigure() {
   const ink = map.labels.text
   return (
-    <Box
-      component="svg"
-      viewBox="0 0 761 548"
-      role="img"
-      aria-label={label}
-      sx={{ display: 'block', width: 1, height: 'auto' }}
-    >
-      <defs>
-        <marker
-          id="bau-flow-head"
-          viewBox="0 0 10 10"
-          refX="3"
-          refY="5"
-          markerWidth="22"
-          markerHeight="22"
-          markerUnits="userSpaceOnUse"
-          orient="auto"
-        >
-          <path d="M0 0 L10 5 L0 10 Z" fill={ink} />
-        </marker>
-      </defs>
-      <image
-        href={assetUrl('/images/scenarios/business-as-usual/delta-waterways.webp')}
-        width="761"
-        height="548"
+    <WaterwaysMap label={figureLabel}>
+      <circle
+        cx="649"
+        cy="614"
+        r="215"
+        fill="none"
+        stroke={ink}
+        strokeWidth="1.5"
+        vectorEffect="non-scaling-stroke"
       />
-      <circle cx="353" cy="334" r="117" fill="none" stroke={ink} strokeWidth="1.5" />
-      {flows.map((d) => (
-        <path
-          key={d}
-          d={d}
-          fill="none"
-          stroke={ink}
-          strokeWidth="11"
-          strokeDasharray="3 4"
-          markerEnd="url(#bau-flow-head)"
-        />
+      {flows.map(({ line, head }) => (
+        <g key={line}>
+          <path d={line} fill="none" stroke={ink} strokeWidth="16" strokeDasharray="5 7" />
+          <path d={head} fill={ink} />
+        </g>
       ))}
-    </Box>
+      <MapLabel x={270} y={735}>
+        {key.saltwater}
+      </MapLabel>
+      <MapLabel x={1015} y={432}>
+        {key.freshwater}
+      </MapLabel>
+    </WaterwaysMap>
   )
 }

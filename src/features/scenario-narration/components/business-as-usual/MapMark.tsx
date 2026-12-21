@@ -35,14 +35,14 @@ function markShape(mark: BaselineMark) {
   }
 }
 
-/** A mark from the baseline map, drawn beside the text that explains it. */
-export default function MapMark({ mark }: { mark: BaselineMark }) {
+/** A mark from the baseline map, for its key and the chips beside the text. */
+export default function MapMark({ mark, size = 24 }: { mark: BaselineMark; size?: number }) {
   return (
     <Box
       component="svg"
       viewBox="0 0 24 24"
       aria-hidden
-      sx={{ width: 24, height: 24, flex: 'none', display: 'block' }}
+      sx={{ width: size, height: size, flex: 'none', display: 'block' }}
     >
       {markShape(mark)}
     </Box>

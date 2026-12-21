@@ -1,43 +1,90 @@
 import { Box, Stack, Typography } from '@mui/material'
+import type { ReactNode } from 'react'
 import { BAU_DRIVERS } from '@/content/businessAsUsual'
 import { chart, jtSpacing } from '@/theme'
-import { ScrollReveal, SectionHead } from '@/ui'
 import { assetUrl } from '@/utils/baseUrl'
+import { highlightPhrases } from '@/utils/highlightText'
+import Chapter from './Chapter'
 
 const { reclamation, subsidence, climate } = BAU_DRIVERS
-type Landscape = (typeof reclamation.landscapes)[number]
 
-/** One landscape map with its land cover as a stacked bar and a key. */
-function LandscapeFigure({ landscape }: { landscape: Landscape }) {
+function Driver({
+  title,
+  text,
+  highlights = [],
+}: {
+  title: string
+  text: string
+  highlights?: string[]
+}) {
   return (
-    <Box component="figure" sx={{ m: 0 }}>
-      <Typography variant="chartTitle" component="figcaption">
-        {landscape.title}
+    <Box>
+      <Typography variant="h4" component="h3">
+        {title}
+      </Typography>
+      <Typography variant="body1" sx={{ mt: jtSpacing.component.md, color: 'base.100' }}>
+        {highlightPhrases(text, highlights, (phrase, key) => (
+          <Box component="strong" key={key} sx={{ color: 'secondary.main' }}>
+            {phrase}
+          </Box>
+        ))}
+      </Typography>
+    </Box>
+  )
+}
+
+/** A map of the Delta under its title. Every map is one height, so the outlines line up. */
+function DeltaMap({
+  title,
+  image,
+  alt,
+  children,
+}: {
+  title: string
+  image: string
+  alt: string
+  children?: ReactNode
+}) {
+  return (
+    <Box component="figure" sx={{ m: 0, minWidth: 0 }}>
+      <Typography
+        component="figcaption"
+        sx={{
+          typography: { xs: 'chartTitleCompact', sm: 'chartTitle' },
+          // On phones a title can wrap; room for two lines keeps neighboring maps level
+          minHeight: { xs: '2.4em', sm: 0 },
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'center',
+          textAlign: 'center',
+        }}
+      >
+        {title}
       </Typography>
       <Box
         component="img"
-        src={assetUrl(landscape.image)}
-        alt={`${landscape.title} map of the Delta`}
+        src={assetUrl(image)}
+        alt={alt}
         loading="lazy"
         sx={{
           display: 'block',
           width: 1,
-          height: { xs: 320, md: 520 },
+          height: { xs: 380, sm: 520, xl: 580 },
           objectFit: 'contain',
           my: jtSpacing.component.md,
         }}
       />
-      <Box aria-hidden sx={{ display: 'flex', gap: '2px', height: 16 }}>
-        {landscape.shares.map(({ cover, percent }) => (
-          <Box key={cover} sx={{ flex: percent, bgcolor: chart.landCover[cover] }} />
-        ))}
-      </Box>
-      <Stack
-        component="ul"
-        spacing={jtSpacing.gap.xs}
-        sx={{ m: 0, mt: jtSpacing.component.sm, p: 0, listStyle: 'none' }}
-      >
-        {landscape.shares.map(({ cover, label, percent }) => (
+      {children}
+    </Box>
+  )
+}
+
+/** The colors both landscape maps are drawn in. */
+function LandCoverKey() {
+  return (
+    <Box>
+      <Stack component="ul" spacing={jtSpacing.gap.xs} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+        {reclamation.covers.map(({ cover, label }) => (
           <Stack
             key={cover}
             component="li"
@@ -47,180 +94,97 @@ function LandscapeFigure({ landscape }: { landscape: Landscape }) {
           >
             <Box
               aria-hidden
-              sx={{ width: 12, height: 12, flex: 'none', bgcolor: chart.landCover[cover] }}
+              sx={{ width: 14, height: 14, flex: 'none', bgcolor: chart.landCover[cover] }}
             />
             <Typography variant="body2" component="span">
-              {label}, {percent}%
+              {label}
             </Typography>
           </Stack>
+        ))}
+      </Stack>
+      <Typography
+        variant="captionProse"
+        component="p"
+        sx={{ mt: jtSpacing.component.md, color: 'base.100' }}
+      >
+        {reclamation.credit}
+      </Typography>
+    </Box>
+  )
+}
+
+function ElevationScale() {
+  return (
+    <Box sx={{ maxWidth: 320, mx: 'auto' }}>
+      <Box
+        aria-hidden
+        sx={{ height: 12, background: `linear-gradient(90deg, ${chart.subsidence.join(', ')})` }}
+      />
+      <Stack direction="row" sx={{ mt: jtSpacing.gap.xs, justifyContent: 'space-between' }}>
+        {subsidence.scale.map((end) => (
+          <Typography key={end} variant="captionSmall">
+            {end}
+          </Typography>
         ))}
       </Stack>
     </Box>
   )
 }
 
-/** The tallest column's height, in px. */
-const columnHeight = 168
+const fullRow = { xs: '1 / -1', lg: 'auto' }
 
-/** Acres reclaimed each decade, one column a decade with its value on top. */
-function ReclaimedAcres() {
-  const { title, unit, decades } = reclamation.acres
-  const most = Math.max(...decades.map(({ value }) => value))
+/**
+ * What is already changing the Delta: reclamation, sinking land, and the climate. From lg up
+ * its three maps share one grid of three columns: the Delta before and after reclamation, then
+ * its sunken land under the modern map, beside the text on subsidence and climate.
+ */
+export default function DriversSection({ id }: { id: string }) {
   return (
-    <Box component="figure" sx={{ m: 0, mt: jtSpacing.section.sm }}>
-      <Box component="figcaption">
-        <Typography variant="chartTitle" component="p">
-          {title}
-        </Typography>
-        <Typography variant="chartUnit" component="p" sx={{ color: 'base.200' }}>
-          {unit}
-        </Typography>
-      </Box>
-      <Box
-        component="ul"
-        sx={{
-          m: 0,
-          mt: jtSpacing.component.md,
-          p: 0,
-          listStyle: 'none',
-          display: 'grid',
-          gridTemplateColumns: `repeat(${decades.length}, minmax(0, 1fr))`,
-          alignItems: 'end',
-        }}
-      >
-        {decades.map(({ label, value }) => (
-          <Stack key={label} component="li" sx={{ alignItems: 'center' }}>
-            <Typography variant="chartValueLarge" component="span" sx={{ mb: jtSpacing.gap.xs }}>
-              {value}
-            </Typography>
-            <Box
-              aria-hidden
-              sx={{
-                width: '64%',
-                maxWidth: 44,
-                height: (value / most) * columnHeight,
-                bgcolor: chart.series.highlight,
-                borderRadius: '3px 3px 0 0',
-              }}
-            />
-            <Typography
-              variant="captionSmall"
-              component="span"
-              sx={{
-                width: 1,
-                pt: jtSpacing.gap.xs,
-                borderTop: 1,
-                borderColor: 'border.strong',
-                textAlign: 'center',
-              }}
-            >
-              {label}
-            </Typography>
-          </Stack>
-        ))}
-      </Box>
-    </Box>
-  )
-}
-
-/** The sunken land map with its elevation scale, beside why it sinks. */
-function Subsidence() {
-  return (
-    <Box
-      sx={{
-        display: 'grid',
-        gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' },
-        gap: jtSpacing.section.md,
-        alignItems: 'center',
-      }}
-    >
-      <Box sx={{ order: { lg: 2 } }}>
-        <Typography variant="h3">{subsidence.title}</Typography>
-        <Typography variant="body1" sx={{ mt: jtSpacing.component.md, color: 'base.100' }}>
-          {subsidence.text}
-        </Typography>
-      </Box>
-      <Box component="figure" sx={{ m: 0 }}>
-        <Box
-          component="img"
-          src={assetUrl(subsidence.image)}
-          alt="Map of land elevation in the Delta, lowest on the central islands"
-          loading="lazy"
-          sx={{ display: 'block', width: 1, maxHeight: 560, objectFit: 'contain' }}
-        />
-        <Box component="figcaption" sx={{ maxWidth: 360, mx: 'auto', mt: jtSpacing.component.md }}>
-          <Box
-            aria-hidden
-            sx={{
-              height: 12,
-              background: `linear-gradient(90deg, ${chart.subsidence.join(', ')})`,
-            }}
-          />
-          <Stack direction="row" sx={{ mt: jtSpacing.gap.xs, justifyContent: 'space-between' }}>
-            {subsidence.scale.map((end) => (
-              <Typography key={end} variant="captionSmall">
-                {end}
-              </Typography>
-            ))}
-          </Stack>
-        </Box>
-      </Box>
-    </Box>
-  )
-}
-
-/** What is already changing the Delta: reclamation, sinking land, and the climate. */
-export default function DriversSection() {
-  return (
-    <Stack spacing={jtSpacing.section.lg}>
-      <Box>
-        <SectionHead title={BAU_DRIVERS.title} sx={{ mb: jtSpacing.section.sm }} />
+    <Chapter
+      id={id}
+      title={BAU_DRIVERS.title}
+      wide={
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 5fr) minmax(0, 7fr)' },
-            gap: jtSpacing.section.md,
-            alignItems: 'start',
+            gridTemplateColumns: {
+              xs: 'repeat(2, minmax(0, 1fr))',
+              lg: 'repeat(3, minmax(0, 1fr))',
+            },
+            // The elevation map spans the last two rows; the spare height goes under the text
+            gridTemplateRows: { lg: 'auto auto 1fr' },
+            columnGap: { xs: jtSpacing.gap.sm, sm: jtSpacing.section.sm },
+            rowGap: jtSpacing.section.md,
           }}
         >
-          <Box>
-            <Typography variant="h3">{reclamation.title}</Typography>
-            <Typography variant="body1" sx={{ mt: jtSpacing.component.md, color: 'base.100' }}>
-              {reclamation.text}
-            </Typography>
-            <ReclaimedAcres />
+          <Stack
+            spacing={jtSpacing.component.lg}
+            sx={{ gridColumn: fullRow, justifyContent: 'space-between' }}
+          >
+            <Driver {...reclamation} />
+            <LandCoverKey />
+          </Stack>
+          {reclamation.landscapes.map(({ title, image }) => (
+            <DeltaMap key={title} title={title} image={image} alt={`${title} map of the Delta`} />
+          ))}
+
+          <Box sx={{ gridColumn: { xs: '1 / -1', lg: '1 / 3' } }}>
+            <Driver {...subsidence} />
           </Box>
-          <Box>
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                gap: jtSpacing.gap.lg,
-              }}
+          <Box sx={{ gridColumn: { xs: '1 / -1', lg: '3' }, gridRow: { lg: '2 / 4' } }}>
+            <DeltaMap
+              title={subsidence.mapTitle}
+              image={subsidence.image}
+              alt="Map of land elevation in the Delta, lowest on the central islands"
             >
-              {reclamation.landscapes.map((landscape) => (
-                <LandscapeFigure key={landscape.title} landscape={landscape} />
-              ))}
-            </Box>
-            <Typography
-              variant="captionProse"
-              component="p"
-              sx={{ mt: jtSpacing.component.md, color: 'base.100' }}
-            >
-              {reclamation.credit}
-            </Typography>
+              <ElevationScale />
+            </DeltaMap>
+          </Box>
+          <Box sx={{ gridColumn: { xs: '1 / -1', lg: '1 / 3' } }}>
+            <Driver {...climate} />
           </Box>
         </Box>
-      </Box>
-
-      <Subsidence />
-
-      <ScrollReveal sx={{ maxWidth: jtSpacing.paragraphMaxWidth.default }}>
-        <Typography variant="h3">{climate.title}</Typography>
-        <Typography variant="body1" sx={{ mt: jtSpacing.component.md, color: 'base.100' }}>
-          {climate.text}
-        </Typography>
-      </ScrollReveal>
-    </Stack>
+      }
+    />
   )
 }
