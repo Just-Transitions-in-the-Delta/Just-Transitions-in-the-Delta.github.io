@@ -733,11 +733,11 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
       },
       scores: {
         // Environmental Justice (score)
-        environmentalJustice: 0,
+        environmentalJustice: -1,
 
         // Salinity impacts to in-Delta drinking water (score)
         'ej-drinking': {
-          all: { '2019': 0, '2020': 0, run: 0 },
+          all: { '2019': 0, '2020': 0, run: -1 },
           moderate: { '2019': 3, '2020': -1, run: 1 },
           high: { '2019': -1, '2020': 0, run: -1 },
           highest: { '2019': 0, '2020': 0, run: 0 },
@@ -984,7 +984,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
     bf: {
       scores: {
         // Environmental Justice (score)
-        environmentalJustice: 0,
+        environmentalJustice: 1,
 
         // Salinity impacts to in-Delta drinking water (score)
         'ej-drinking': {
