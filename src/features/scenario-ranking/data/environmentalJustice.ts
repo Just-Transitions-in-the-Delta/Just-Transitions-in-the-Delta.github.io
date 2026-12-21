@@ -79,7 +79,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
     provenance: 'reported',
     unit: 'score',
     betterHigher: true,
-    note: 'The unweighted mean of three metric scores, rounded to a whole point: drinking water (whole period), flood risk, and water age.',
+    note: 'Drinking water (whole period) counted twice, plus flood risk and water age, divided by three and rounded to a whole point.',
     places: [{ key: '*', label: 'Not broken out' }],
     periods: [{ key: '*', label: 'Not broken out' }],
     sources: [SOURCE_1],
@@ -231,14 +231,34 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
         },
         children: [
           {
-            id: 'ej-waterage-suisun',
-            label: 'Suisun Marsh',
+            id: 'ej-waterage-suisunWest',
+            label: 'Suisun Marsh: West',
             level: 'entity',
             edge: 'derives',
             provenance: 'reported',
             unit: 'days',
             betterHigher: false,
-            note: 'Change in average water age (days) from each scenario’s baseline, averaged over months reported by both runs. Eco Machine, Bolster & Fortify, and New Green Watershed use Base; Calling on Reserves and A Tunnel use CalSim base.',
+            note: 'Change in average water age (days) from each scenario’s baseline, averaged over October 2018, May–October 2019 and May–October 2020. Eco Machine, Bolster & Fortify, and New Green Watershed use Business as Usual; Calling on Reserves and A Tunnel use the CalSim baseline.',
+            places: [{ key: '*', label: 'Not broken out' }],
+            periods: [{ key: '*', label: 'Not broken out' }],
+            sources: [SOURCE_1],
+            forthcoming: false,
+            seaLevelRise: {
+              note: 'The same calculation with sea level rise, against each scenario’s sea-level-rise baseline.',
+              sources: [SOURCE_1],
+              places: [{ key: '*', label: 'Not broken out' }],
+              periods: [{ key: '*', label: 'Not broken out' }],
+            },
+          },
+          {
+            id: 'ej-waterage-suisunEast',
+            label: 'Suisun Marsh: East',
+            level: 'entity',
+            edge: 'derives',
+            provenance: 'reported',
+            unit: 'days',
+            betterHigher: false,
+            note: 'Change in average water age (days) from each scenario’s baseline, averaged over October 2018, May–October 2019 and May–October 2020. Eco Machine, Bolster & Fortify, and New Green Watershed use Business as Usual; Calling on Reserves and A Tunnel use the CalSim baseline.',
             places: [{ key: '*', label: 'Not broken out' }],
             periods: [{ key: '*', label: 'Not broken out' }],
             sources: [SOURCE_1],
@@ -258,7 +278,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
             provenance: 'reported',
             unit: 'days',
             betterHigher: false,
-            note: 'Change in average water age (days) from each scenario’s baseline, averaged over months reported by both runs. Eco Machine, Bolster & Fortify, and New Green Watershed use Base; Calling on Reserves and A Tunnel use CalSim base.',
+            note: 'Change in average water age (days) from each scenario’s baseline, averaged over October 2018, May–October 2019 and May–October 2020. Eco Machine, Bolster & Fortify, and New Green Watershed use Business as Usual; Calling on Reserves and A Tunnel use the CalSim baseline.',
             places: [{ key: '*', label: 'Not broken out' }],
             periods: [{ key: '*', label: 'Not broken out' }],
             sources: [SOURCE_1],
@@ -278,7 +298,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
             provenance: 'reported',
             unit: 'days',
             betterHigher: false,
-            note: 'Change in average water age (days) from each scenario’s baseline, averaged over months reported by both runs. Eco Machine, Bolster & Fortify, and New Green Watershed use Base; Calling on Reserves and A Tunnel use CalSim base.',
+            note: 'Change in average water age (days) from each scenario’s baseline, averaged over October 2018, May–October 2019 and May–October 2020. Eco Machine, Bolster & Fortify, and New Green Watershed use Business as Usual; Calling on Reserves and A Tunnel use the CalSim baseline.',
             places: [{ key: '*', label: 'Not broken out' }],
             periods: [{ key: '*', label: 'Not broken out' }],
             sources: [SOURCE_1],
@@ -298,7 +318,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
             provenance: 'reported',
             unit: 'days',
             betterHigher: false,
-            note: 'Change in average water age (days) from each scenario’s baseline, averaged over months reported by both runs. Eco Machine, Bolster & Fortify, and New Green Watershed use Base; Calling on Reserves and A Tunnel use CalSim base.',
+            note: 'Change in average water age (days) from each scenario’s baseline, averaged over October 2018, May–October 2019 and May–October 2020. Eco Machine, Bolster & Fortify, and New Green Watershed use Business as Usual; Calling on Reserves and A Tunnel use the CalSim baseline.',
             places: [{ key: '*', label: 'Not broken out' }],
             periods: [{ key: '*', label: 'Not broken out' }],
             sources: [SOURCE_1],
@@ -318,7 +338,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
             provenance: 'reported',
             unit: 'days',
             betterHigher: false,
-            note: 'Change in average water age (days) from each scenario’s baseline, averaged over months reported by both runs. Eco Machine, Bolster & Fortify, and New Green Watershed use Base; Calling on Reserves and A Tunnel use CalSim base.',
+            note: 'Change in average water age (days) from each scenario’s baseline, averaged over October 2018, May–October 2019 and May–October 2020. Eco Machine, Bolster & Fortify, and New Green Watershed use Business as Usual; Calling on Reserves and A Tunnel use the CalSim baseline.',
             places: [{ key: '*', label: 'Not broken out' }],
             periods: [{ key: '*', label: 'Not broken out' }],
             sources: [SOURCE_1],
@@ -342,16 +362,15 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
     provenance: 'reported',
     unit: 'score',
     betterHigher: true,
-    note: 'Only drinking water is assessed on the outflow runs, so it is the whole EJ score: +30% outflow +4, −10% outflow −2. The report’s table gives −1 for the whole run and both seasons, then an average of −1.5 rounded to −2; −2 is the score it states.',
+    note: 'Only drinking water is assessed on the outflow runs, so it is the whole EJ score: +30% outflow +4, −10% outflow −1.',
     places: [{ key: '*', label: 'Not broken out' }],
     periods: [{ key: '*', label: 'Not broken out' }],
     sources: [
       {
         doc: 'report',
         where:
-          'EJ “Story Behind the Criterion” report, Oct 2026 · Overall Comparative Scenario Performance, tiered outflow table',
-        quote:
-          '30% Outflow Increase | 4 | 4 | 4 | 4 | 4 · 10% Outflow Decrease | -1 | -1 | -1 | -1.5 | -2',
+          'EJ “Story Behind the Criterion” report · Overall Comparative Scenario Performance, Table 20',
+        quote: '30% Outflow Increase | 4 | 4 · 10% Outflow Decrease | -1 | -1',
       },
     ],
     children: [
@@ -439,8 +458,11 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 0,
 
         // Water age + temperature › Franks Tract (days)
         'ej-waterage-franksTract': 0,
@@ -515,20 +537,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 3.4,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0.7,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 3.6,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': -0.9,
+        'ej-waterage-franksTract': 5.5,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': -4.9,
+        'ej-waterage-southDelta': 0.9,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.4,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 0,
+        'ej-waterage-lindseyCache': 0.7,
       },
       steps: {
         // Flood risk attenuation › Flood risk descriptive change from Business as Usual (score)
@@ -578,20 +603,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 3.3,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0.3,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 3.5,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': -0.9,
+        'ej-waterage-franksTract': 5.5,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': -4.9,
+        'ej-waterage-southDelta': 1.1,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.5,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 3.6,
+        'ej-waterage-lindseyCache': 2.7,
       },
       steps: {
         // Flood risk attenuation › Flood risk descriptive change from Business as Usual (score)
@@ -645,20 +673,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0.1,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': -0.5,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': 2.4,
+        'ej-waterage-franksTract': 1.5,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': -1.1,
+        'ej-waterage-southDelta': -0.6,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 0,
+        'ej-waterage-lindseyCache': -0.2,
       },
       steps: {
         // Flood risk attenuation › Flood risk descriptive change from Business as Usual (score)
@@ -699,20 +730,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': -0.1,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': -0.1,
+        'ej-waterage-franksTract': 0,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': 0.1,
+        'ej-waterage-southDelta': 0.3,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.1,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 0,
+        'ej-waterage-lindseyCache': 0.2,
       },
       steps: {
         // Flood risk attenuation › Flood risk descriptive change from Business as Usual (score)
@@ -723,7 +757,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
     // A Tunnel
     tunnel: {
       takeaway: {
-        lead: 'A Tunnel **does not differ from baseline** for drinking water salinity threshold exceedances at all.',
+        lead: 'A Tunnel **has more drinking water salinity threshold exceedances than baseline** in the moderate and high vulnerability zones and over the whole run.',
         points: [
           {
             label: 'Flood risk',
@@ -752,26 +786,29 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
       measures: {
         // Salinity impacts to in-Delta drinking water › % of days with unsuitable water quality (share of days, 0 to 1)
         'ej-drinking-pct': {
-          all: { '2019': 0.1, '2020': 0.09, run: 0.11 },
-          moderate: { '2019': 0.11, '2020': 0.04, run: 0.11 },
+          all: { '2019': 0.1, '2020': 0.09, run: 0.12 },
+          moderate: { '2019': 0.11, '2020': 0.04, run: 0.13 },
           high: { '2019': 0.11, '2020': 0.11, run: 0.13 },
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0.1,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0.1,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': -1.5,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': -0.1,
+        'ej-waterage-franksTract': 0.3,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': 0.5,
+        'ej-waterage-southDelta': 3.8,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.2,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': -0.4,
+        'ej-waterage-lindseyCache': -0.7,
       },
       steps: {
         // Flood risk attenuation › Flood risk descriptive change from Business as Usual (score)
@@ -824,7 +861,7 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
     less: {
       scores: {
         // Environmental Justice (score)
-        environmentalJustice: -2,
+        environmentalJustice: -1,
 
         // Salinity impacts to in-Delta drinking water (score)
         'ej-drinking': {
@@ -858,8 +895,11 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 0,
 
         // Water age + temperature › Franks Tract (days)
         'ej-waterage-franksTract': 0,
@@ -917,20 +957,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 5.2,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 1.2,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 6.1,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': 0.7,
+        'ej-waterage-franksTract': 4.5,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': -4.1,
+        'ej-waterage-southDelta': 1,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.5,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': -0.3,
+        'ej-waterage-lindseyCache': 0.8,
       },
     },
 
@@ -963,20 +1006,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 5.2,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0.8,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 6.1,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': 0.7,
+        'ej-waterage-franksTract': 4.6,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': -4.1,
+        'ej-waterage-southDelta': 1.2,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.7,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 3.6,
+        'ej-waterage-lindseyCache': 2.6,
       },
     },
 
@@ -1009,20 +1055,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0.1,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 0,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': 2.4,
+        'ej-waterage-franksTract': 1.4,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': -0.9,
+        'ej-waterage-southDelta': -0.6,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 0,
+        'ej-waterage-lindseyCache': -0.3,
       },
     },
 
@@ -1055,20 +1104,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': 0.6,
 
         // Water age + temperature › Franks Tract (days)
         'ej-waterage-franksTract': 0,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': 0.2,
+        'ej-waterage-southDelta': 0.3,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.1,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': 0,
+        'ej-waterage-lindseyCache': 0.2,
       },
     },
 
@@ -1101,20 +1153,23 @@ export const ENVIRONMENTAL_JUSTICE: TeamData = {
           highest: { '2019': 0, '2020': 0, run: 0 },
         },
 
-        // Water age + temperature › Suisun Marsh (days)
-        'ej-waterage-suisun': 0,
+        // Water age + temperature › Suisun Marsh: West (days)
+        'ej-waterage-suisunWest': 0.3,
+
+        // Water age + temperature › Suisun Marsh: East (days)
+        'ej-waterage-suisunEast': -0.6,
 
         // Water age + temperature › Franks Tract (days)
-        'ej-waterage-franksTract': -0.1,
+        'ej-waterage-franksTract': 0.4,
 
         // Water age + temperature › South Delta (days)
-        'ej-waterage-southDelta': 0.3,
+        'ej-waterage-southDelta': 4.3,
 
         // Water age + temperature › McCormack-Williamson Tract (days)
         'ej-waterage-mcCormackWilliamson': 0.2,
 
         // Water age + temperature › Lindsey-Cache Slough (days)
-        'ej-waterage-lindseyCache': -0.3,
+        'ej-waterage-lindseyCache': -0.7,
       },
     },
   },
